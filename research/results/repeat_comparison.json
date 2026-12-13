@@ -1,0 +1,11 @@
+{
+  "exact_match": true,
+  "fields": [
+    "checks",
+    "loss_before_single_update",
+    "gamma_gradient_l2",
+    "earliest_input_gradient_l2",
+    "settings",
+    "seed"
+  ]
+}

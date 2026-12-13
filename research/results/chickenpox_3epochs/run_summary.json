@@ -1,0 +1,158 @@
+{
+  "timestamp": "2026-12-14T01:31:03.713313+06:00",
+  "commit": "69f6eb53316ef19296fce4fd25e0a57cb128c231",
+  "python": "3.11.18 (main, Nov 24 2026, 16:57:34) [Clang 23.1.3 ]",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "device": "cpu",
+  "torch_threads": 1,
+  "cuda_available": false,
+  "packages": {
+    "torch": "2.2.2+cpu",
+    "torch-geometric": "2.6.1",
+    "torch-geometric-temporal": "0.54.0",
+    "torch-scatter": "2.1.2+pt22cpu",
+    "torch-sparse": "0.6.18+pt22cpu",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.9.0",
+    "graphesn": "0.2.17"
+  },
+  "peak_rss_mib": 384.44921875,
+  "status": "completed",
+  "classification": "partial pipeline reproduction; shortened training",
+  "configuration": {
+    "Model": {
+      "name": "LAMP",
+      "xi": 2.0,
+      "gamma": 0.01,
+      "mu": 1.0,
+      "activation": "tanh",
+      "hidden_dim": 32,
+      "L": 1,
+      "beta": 0.1,
+      "epsilon": 0.1
+    },
+    "Optimizer": {
+      "name": "Adam",
+      "learning_rate": 0.01,
+      "weight_decay": 0.0001
+    },
+    "Override": {
+      "batch_size": 16,
+      "epochs": 3
+    },
+    "Validation": {
+      "monitor": "MSE"
+    }
+  },
+  "defaults": {
+    "seed": 42,
+    "criterion": "MSE",
+    "epochs": 1000,
+    "patience": 50,
+    "min_delta": 0.0001,
+    "batch_size": 16,
+    "N_REINIT": 10,
+    "metrics": [
+      "MSE",
+      "MAE"
+    ]
+  },
+  "seed": 11,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_batch_mean_loss": 0.7638909693520802,
+      "training_seconds": 0.4275005319996126,
+      "gamma_min": 0.012913979589939117,
+      "gamma_max": 0.012928375042974949,
+      "gamma_mean": 0.012919079512357712
+    },
+    {
+      "epoch": 2,
+      "train_batch_mean_loss": 0.6532818202215892,
+      "training_seconds": 0.4182531509995897,
+      "gamma_min": 0.016573255881667137,
+      "gamma_max": 0.01661423034965992,
+      "gamma_mean": 0.0165895726531744
+    },
+    {
+      "epoch": 3,
+      "train_batch_mean_loss": 0.6417500800811328,
+      "training_seconds": 0.4368693369997345,
+      "gamma_min": 0.021089492365717888,
+      "gamma_max": 0.021159473806619644,
+      "gamma_mean": 0.02112247236073017
+    }
+  ],
+  "split_snapshots": {
+    "train": 415,
+    "val": 51,
+    "test": 51
+  },
+  "nodes": 20,
+  "input_dim": 4,
+  "edge_count": 102,
+  "data_preparation_seconds": 0.13851239500036172,
+  "fit_seconds": 1.7980743959997199,
+  "training_epochs_seconds": 1.2826230199989368,
+  "total_seconds": 9.744032906000939,
+  "selected_checkpoint_gamma": [
+    0.021101923659443855,
+    0.021111732348799706,
+    0.0211500097066164,
+    0.021117275580763817,
+    0.02113969251513481,
+    0.021156497299671173,
+    0.021113693714141846,
+    0.021114885807037354,
+    0.021105580031871796,
+    0.021089492365717888,
+    0.021129481494426727,
+    0.021159473806619644,
+    0.021096842363476753,
+    0.021118981763720512,
+    0.02112560160458088,
+    0.021134132519364357,
+    0.02111160382628441,
+    0.0211159810423851,
+    0.021114928647875786,
+    0.021103844046592712,
+    0.021115994080901146,
+    0.021128319203853607,
+    0.0211049672216177,
+    0.02112017385661602,
+    0.02114921621978283,
+    0.02110925316810608,
+    0.02113722637295723,
+    0.021140342578291893,
+    0.021101437509059906,
+    0.021149087697267532,
+    0.021134713664650917,
+    0.021116778254508972
+  ],
+  "scores": [
+    {
+      "Set": "Train",
+      "Loss": 0.6337625980377197,
+      "MAE": 0.5261482000350952,
+      "MSE": 0.6337625980377197
+    },
+    {
+      "Set": "Validation",
+      "Loss": 0.5802131295204163,
+      "MAE": 0.5136793255805969,
+      "MSE": 0.5802131295204163
+    },
+    {
+      "Set": "Test",
+      "Loss": 0.7447159290313721,
+      "MAE": 0.5379112958908081,
+      "MSE": 0.7447159290313721
+    }
+  ],
+  "data_sha256": {
+    "test.pt": "a6ec13a1b376125bff227315a60a340755c0da23f8ea2af5079cf02f6dd4afda",
+    "train.pt": "e38906bf7e05b46182033086d8544e91e511f8ed738f08e03cdc6cd330aca61f",
+    "val.pt": "780bdb85ece5a651db8e450d573cfd5eb3a4c723aa2170d2564a6bebf69bf3ca"
+  }
+}

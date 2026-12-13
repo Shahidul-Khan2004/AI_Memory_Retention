@@ -1,0 +1,1639 @@
+                        Adaptive Memory Retention in Dynamic Graphs
+
+
+     Fabrizio De Castelli 1 Alessio Gravina 1 Moshe Eliasof 2 3 Carola-Bibiane Schönlieb 2 Davide Bacciu 1
+
+
+                         Abstract                                    tion networks with evolving traffic patterns (Li et al., 2018),
+                                                                     epidemic spreading over dynamic contact networks (Rozem-
+     Modeling graphs demands a careful balance be-
+                                                                     berczki et al., 2021), and emerging autonomous agentic
+     tween long-range propagation of information
+                                                                     AI systems operating in complex environments (Kurenkov
+     across nodes and the controlled dissipation of
+                                                                     et al., 2023; Bei et al., 2025). Modeling these systems re-
+     noisy or redundant signals to ensure stable learn-
+                                                                     quires extending static graph learning to dynamic settings.
+     ing and generalization. This challenge is exac-
+                                                                     In particular, some approaches disentangle spatial and tem-
+     erbated in dynamic graphs, where structural and
+                                                                     poral dynamics using a graph neural network (GNN) and
+     temporal information interact, leading to uncon-
+                                                                     a recurrent neural network (RNN) sequentially (Seo et al.,
+     trolled information accumulation and amplifying
+                                                                     2018; Li et al., 2018; Zhao et al., 2020; Bai et al., 2021),
+     noise, thereby affecting generalization. We intro-
+                                                                     while others integrate the GNN inside the RNN to jointly
+     duce LAMP, a dynamic graph model for snapshot-
+                                                                     capture the temporal evolution and spatial dependencies
+     based dynamic graphs that incorporates adaptive,
+                                                                     in the graph (Seo et al., 2018; Chen et al., 2022; Li et al.,
+     learned dissipation within a principled dynami-
+                                                                     2019; Micheli & Tortorella, 2022). Further approaches are
+     cal systems framework. Our architecture com-
+                                                                     extensions of static differential-equation-based GNNs (DE-
+     bines impulsive neural ODEs with an antisym-
+                                                                     GNNs) (Han et al., 2023; Hoover et al., 2023) to dynamic
+     metric parameterization to model conservative
+                                                                     graphs (Gravina et al., 2024b; Eliasof et al., 2024b).
+     information flow, alongside data-driven dissipa-
+     tive dynamics that regulate information retention               Fundamental issues extensively studied in GNNs for static
+     over space and time. This formulation yields sta-               graphs, such as over-smoothing (Cai & Wang, 2020; Rusch
+     ble yet expressive representations and enables ef-              et al., 2023), over-squashing (Alon & Yahav, 2021; Di Gio-
+     fective long-range dependency modeling while                    vanni et al., 2023a), and vanishing gradients (Arroyo et al.,
+     avoiding pathological information buildup. We                   2025), become far more severe when the temporal dimen-
+     provide a theoretical analysis establishing stability           sion comes into play (Marisca et al., 2025). In dynamic
+     guarantees and characterizing the representational              graphs, the model must propagate information not only
+     power. Extensive experiments on synthetic and                   across spatial neighbors but also through long temporal
+     real-world benchmarks demonstrate state-of-the-                 horizons. However, in contrast to the rich literature on
+     art performance, particularly on tasks requiring                effective information propagation in static graphs (Di Gio-
+     extended-range dependency modeling.                             vanni et al., 2023a; Gravina et al., 2023; Shi et al., 2023;
+                                                                     Arnaiz-Rodriguez & Errica, 2025; Arroyo et al., 2025), the
+                                                                     temporal counterpart has been far less explored. Therefore,
+1. Introduction                                                      addressing this gap is essential, as the inability to effectively
+                                                                     propagate information over long horizons directly limits a
+Many real-world systems are inherently dynamic, character-           model’s capacity to reason about spatially and temporally
+ized by data that evolve in both structure and attributes over       distant interactions.
+time (Kazemi et al., 2020; Longa et al., 2023; Gravina &
+Bacciu, 2024; Jin et al., 2024). Examples include transporta-        To tackle the challenge of long-range spatio-temporal propa-
+                                                                     gation, we introduce LAMP (Long-range Adaptive Memory
+     1
+       Department of Computer Science, University of Pisa,           Propagation), a novel DE-GNN for dynamic graphs with
+Pisa, Italy 2 Department of Applied Mathematics, University          evolving topology and node features, where temporal inputs
+of Cambridge, Cambridge, United Kingdom 3 Faculty of Com-            act as impulses driving the system dynamics. LAMP adap-
+puter and Information Science, Ben-Gurion University of the
+Negev, Israel. Correspondence to: Fabrizio De Castelli <fab-         tively balances dissipative and non-dissipative dynamics
+rizio.decastelli@phd.unipi.it>.                                      within its latent state evolution. Specifically, it provides a
+                                                                     flexible mechanism to modulate the trade-off between mem-
+Proceedings of the 43 rd International Conference on Machine         ory retention (conservation) and noise filtering (erasure).
+Learning, Seoul, South Korea. PMLR 306, 2026. Copyright 2026         We support this design with a theoretical analysis demon-
+by the author(s).
+
+                                                                 1
+                                          Adaptive Memory Retention in Dynamic Graphs
+
+strating that the model propagates information effectively              2.2. Modeling Graph Snapshots as Impulses
+in the joint spatio-temporal domain by construction.
+                                                                        To capture the underlying evolving dynamics of D-TDGs,
+Our main contributions are as follows: (i) We propose                   we combine the perspective of neural ordinary differen-
+LAMP, a novel DE-GNN that integrates non-dissipative                    tial equations (Haber & Ruthotto, 2017; Chen et al., 2018)
+dynamics with an adaptive dissipation term. This allows                 with that of the impulsive ordinary differential equations (I-
+the model to learn the optimal degree of information conser-            ODE) (Lakshmikantham et al., 1989), building upon (Grav-
+vation, seamlessly switching between long-range memory                  ina et al., 2024b). This formulation unifies the internal latent
+retention and noise filtering. (ii) We theoretically prove that         evolution of the graph features with the external arrival of
+LAMP ensures adaptive memory retention that allows the                  discrete graph snapshots, treating the system as a hybrid
+system to selectively filter information. Moreover, LAMP                dynamical system governed by both continuous flows and
+allows for long-range propagation in both space and time.               discrete events. Therefore, the evolution of H(t) is gov-
+We empirically demonstrate that LAMP preserves stability                erned by a neural impulsive differential equation. For any
+and keeps hidden states bounded. (iii) We introduce a novel             interval t ∈ (tk , tk+1 ), k = 1, . . . , T , the dynamics are
+set of benchmarks (i.e., 6 tasks) specifically designed to              conditioned on the graph topology Gtk observed at the last
+stress-test long-range propagation in both space and time.              impulse tk :
+(iv) We conduct extensive experiments to demonstrate that                    
+LAMP matches or outperforms state-of-the-art methods                         Ḣ(t) = Fθ (H(t); Gtk )
+                                                                                                                t ∈ (tk , tk+1 )
+across a wide variety of standard temporal graph tasks. No-                    H(t+ ) = Gϕ (H(t− ), X(t)) t ∈ {tk }1≤k≤T             (1)
+tably, in long-range tasks, LAMP significantly outperforms                   
+                                                                             
+                                                                               H(0) = H0                         t = t0
+existing baselines, validating its ability to model distant
+spatio-temporal interactions.                                           where H(t− ) and H(t+ ) denote the left and right limits of
+                                                                        the state trajectory. In this unified framework, Fθ : Rn×d →
+2. LAMP                                                                 Rn×d is a neural vector field parameterized by the set θ that
+                                                                        serves as spatial diffusive operator, while Gϕ : Rn×d ×
+In this section, we introduce LAMP (Long-range Adaptive                 Rn×dn → Rn×d is the impulse operator, a neural network
+Memory Propagation), a novel GNN architecture inspired                  with set of parameters ϕ responsible for incorporating the
+by differential equations, designed to adaptively balance               new observed features in the hidden state.
+the conservation and erasure of information within its latent
+state. Figure 1 provides a visual representation of the overall         Specifically, we define LAMP through a first-order neural
+architecture of LAMP.                                                   I-ODE that enables temporal diffusion at a pace dictated by
+                                                                        the sequence, and spatial propagation obtained by solving
+                                                                        Ḣ(t) = Fθ (H(t); Gtk ) in Equation (1) for each new incom-
+2.1. Notation and Preliminaries
+                                                                        ing snapshot in the interval between two graph snapshots,
+We focus on dynamic graphs with evolving topology and                   t ∈ [tk , tk+1 ].
+node features, a setting called Discrete-Time Dynamic
+                                                                        To effectively propagate information jointly in space and
+Graph (D-TDG) (Kazemi et al., 2020; Gravina & Bac-
+                                                                        time, we leverage the theory of non-dissipative neural ODEs
+ciu, 2024) or Snapshot-based Temporal Graphs (Longa
+                                                                        (Haber & Ruthotto, 2017; Chang et al., 2019; Gravina et al.,
+et al., 2023). We define a D-TDG as a sequence of
+                                                                        2023; 2025a), which links non-dissipative behavior to the
+graph snapshots G1:T = {G1 , . . . , GT }. Each snapshot
+                                                                        stability of the system and to the sensitivity of its solutions
+Gt = (V(t), E(t), X(t), E(t)) consists of a non-empty set
+                                                                        to initial conditions. This sensitivity is governed by the Ja-
+of nodes V(t), a time-varying edge set E(t) ⊆ V(t) × V(t),
+                                                                        cobian eigenvalues, with purely imaginary spectra ensuring
+a node feature matrix X(t) ∈ R|V(t)|×dn ,whose u-th row
+                                                                        stable dynamics that preserve information throughout the
+xu (t) ∈ Rdn represents the input features of node u at
+                                                                        evolution. Accordingly, we define Fθ as the following graph
+time t, and an edge feature matrix E(t) ∈ R|E(t)|×de . Ad-
+                                                                        neural ODE, with parameters θ = {Wsk , Vsk , Zsym , Γ}:
+ditionally, each node u is associated with a hidden state
+hu (t) ∈ Rd , stacked in a matrix H(t), which encodes the
+                                                                                                
+                                                                             Fθ (H(t); Gtk ) = σ H(t)Wsk
+node state evolution over time t. The structural informa-
+tion expressed by E(t) is encoded in the adjacency matrix                                          + S(A(tk ), H(t); Vsk )          (2)
+A(t) ∈ {0, 1}n×n , where n = |V(t)| and [A(t)]uv = 1 if                                                                    
+(u, v) ∈ E(t), and 0 otherwise.                                                                    + K(A(tk ), H(t); Zsym ) ,
+
+In the following, we use the subscripts ·sk and ·sym to denote          with σ the activation function. S and K are permutation-
+antisymmetric and symmetric matrices, respectively.1                    invariant neighborhood aggregation functions, which define
+   1
+       Antisymmetric (i.e., skew-symmetric) matrices satisfy M⊤ =       −M, while symmetric matrices satisfy M⊤ = M.
+
+                                                                    2
+                                            Adaptive Memory Retention in Dynamic Graphs
+
+
+
+                                                                                               +
+
+
+                                                                             +       +
+
+
+
+
+                                                                                 +
+
+
+
+
+                                    (a) High-level architecture.                                     (b) Adaptive channel-wise dissipativity.
+Figure 1. Overall architecture of LAMP. (a) On the left, a high-level block architecture showing components across space and time. On
+the top-right, visual explanation of the continuous flow Fθ of Equation (8). Finally, on the bottom-right, representation of the impulse
+operator Gϕ of Equation (5) at impulse timesteps. (b) The effect of adaptive dissipativity in LAMP, showing latent hidden state channels
+fading between times tk and tk+1 .
+
+
+the local message-passing dynamics over the graph. While                     the bottom of Figure 1. We discuss their role and theoretical
+S and K refer to generic aggregation functions, in this paper                implications in Section 2.3.
+we explore the following parameterizations that ensure that
+                                                                             Adaptive Dissipativity. To enable adaptive control over
+the Jacobian of Equation (2) has purely imaginary eigenval-
+                                                                             information preservation and decay, we relax the conser-
+ues and the system possesses a non-dissipative dynamics:
+                                                                             vative channel mixing in Equation (2) (i.e., H(t)Wsk ) by
+         S(A, H; Vsk ) = −Asym HVsk ,                              (3)       subtracting a learned diagonal matrix
+                                                 ⊤
+                                                     
+       K(A, H; Zsym ) = β Arw − (Arw )                   HZsym ,   (4)                         Γ = diag(sigmoid(γ))                       (6)
+                      1        1                                             with γ ∈ Rd . Therefore, Equation (2) can be rewritten as
+where Asym = D− 2 AD− 2 is the symmetrically normal-
+ized adjacency, Arw = D−1 A is the random-walk normal-
+                                                                                                    
+                                                                                 Fθ (H(t); Gtk ) = σ H(t)(Wsk − Γ)
+ized adjacency, and β ∈ R is a hyperparameter that controls
+the magnitude of K.2 We note that such formulation ensures                                              + S(A(tk ), H(t); Vsk )           (7)
+purely imaginary spectra of the Jacobian. For an in-depth                                                                       
+analysis of the Jacobian of our LAMP, we refer the reader                                               + K(A(tk ), H(t); Zsym ) .
+to Appendix A.1.
+                                                                             This mechanism (summarized visually in Figure 1) allows
+At observation time tk+1 , the continuous evolution is inter-
+                                                                             the model to continuously and dimension-wise balance dis-
+rupted by the instantaneous jump map Gϕ , which integrates
+                                                                             sipative and non-dissipative dynamics during latent-state
+newly arriving external information into the latent state.
+                                                                             evolution, effectively regulating how much information is
+Specifically, this operator fuses the latent state available just
+                                                                             preserved or attenuated as it propagates through time and
+before the new input H(t−  k ) with the new observed node fea-               across the graph. To control the dissipation rate at the begin-
+tures X(tk ). We implement this update as a linear injection
+                                                                             ning of training, we initialize γ as the inverse of the sigmoid
+with parameters ϕ = U:
+                                                                             function. A theoretical discussion on the impact of the
+                                   1                                       adaptive dissipative mechanism is provided in Section 2.3.
+       Gϕ (H(t−
+              k ), X(tk )) =          H(t−
+                                         k ) + µX(tk )U ,          (5)
+                                   ξ                                         Numerical Discretization and Implementation. To tran-
+                                                                             sition from the continuous I-ODE formulation to discrete
+where the scalars ξ, µ ∈ R act as normalization hyperpa-
+                                                                             latent state updates, we discretize the evolution over the
+rameters. The impulse operator is visually represented at
+                                                                             interval ∆t = tk+1 − tk using the forward Euler method
+   2
+     We observe that temporal edge features can be easily incor-             (Ascher, 2008) with a fixed step size ϵ. We perform L dis-
+porated into Equations (3) and (4), since scalar features can be             cretization steps over the interval [t, t + ∆t], thus assuming
+integrated in the adjacency matrix, while multivariate features can          ∆t ≈ ϵL.
+be projected to d-dimensions and summed during convolution, as
+with classical MPNNs (Gilmer et al., 2017; Hu et al., 2020).                 Denoting the discretized hidden state at step (layer) l and
+
+                                                                         3
+                                            Adaptive Memory Retention in Dynamic Graphs
+
+time t as H(l) (t), the Euler update rule reads:                             by providing the exact definition of the continuous flow Jaco-
+                                                                             bian at a fixed time t. Let h = vec (H(t)) be the vectorized
+          H(l+1) (t) = H(l) (t) + ϵFθ H(l) (t); Gt .
+                                                         
+                                                                  (8)        state. The Jacobian of the vector field is given by
+
+The boundary condition H(0) (t) is given by Equation (5),                                 JFθ (h) = D(h)(Msk − Γ ⊗ In ),               (9)
+which combines the current node input features X(t) with
+the latent node representations propagated from the previous                 where D(h) = diag(σ ′ (h)) is the matrix of activation
+snapshot at t − ∆t. This ensures that the node evolution                     derivatives, and Msk is the total skew-symmetric mixing,
+over the interval [t, t + ∆t] is initialized with both past                  defined as
+memory and newly observed information. We remark that                                             ⊤               ⊤
+                                                                                                                          
+                                                                                        Msk = Wsk    ⊗ In + Vsk     ⊗ Asym
+all weights in Fθ and Gϕ are shared across discretization                                                                        (10)
+                                                                                               + β Z⊤                 ⊤
+                                                                                                                        
+and time steps. An illustration of the interplay between Fθ                                           sym ⊗ Arw − Arw
+and Gϕ is provided in Figure 1.                                              with ⊗ denoting the Kronecker product. The exact deriva-
+Lastly, we note that our definition in Equation (7) ensures                  tion and spectral properties of the Jacobian are left to Ap-
+stability of the forward Euler method3 by construction, as                   pendix A.1. Now we bound the contraction rate of LAMP
+the eigenvalues of the Jacobian are imaginary but shifted on                 by analyzing the competition between the instantaneous ex-
+the stability region proportionally to the diagonal matrix Γ                 pansion induced by the state-dependent activations and the
+(see Appendix A.1.2).                                                        effective dissipation provided by the learned damping.
+                                                                             Theorem 2.1 (Adaptive Memory Retention). Let G = Γ ⊗
+2.3. Theoretical properties of LAMP                                          In . The instantaneous rate of change of LAMP, µ2 (JFθ ), is
+                                                                             strictly bounded by:
+We now provide theoretical statements about information
+conservation, dissipation, and stability of LAMP, showing                             µ2 (JFθ ) ≤ ν(h) − min ([D(h)]ii [G]ii ) ,      (11)
+that our model effectively performs long-range propagation                                                  i
+between nodes while controlling the amount of information
+                                                                             where the coupling expansion rate ν(h) is defined by the
+to conserve in each channel.
+                                                                             symmetric interaction between the activation derivatives
+Adaptive Memory Retention.             While strictly non-                   and the mixing matrix:
+dissipative propagation preserves the system information                                                                 
+indefinitely, a property advantageous in deep learning for                                          D(h)Msk − Msk D(h)
+                                                                                     ν(h) = λmax                             .   (12)
+both time series and static graphs (Haber & Ruthotto, 2017;                                                   2
+Chang et al., 2019; Gravina et al., 2023; 2025a; Hariri et al.,
+                                                                             Consequently, strict contraction (µ2 < 0) is guaranteed
+2025), it poses distinct challenges in temporal settings. In
+                                                                             whenever the dissipation is stronger than the expansion
+sequence learning, strictly conservative dynamics retain all
+                                                                             rate.
+historical interactions with equal magnitude, leading to an
+unbounded accumulation of noise that obscures recent sig-                    The proof is in Appendix A.2. This result highlights the
+nals (Pascanu et al., 2013). Similarly, it has been shown                    dual role of the damping term Γ. First, it provides a theo-
+that contractivity can help in graph learning (Eliasof et al.,               retical guarantee of stability: by strictly bounding the Ja-
+2024c). Conversely, uncontrolled dissipation causes prema-                   cobian’s spectrum in the negative half-plane, Γ prevents
+ture memory collapse, preventing the capture of long-range                   the pathological signal explosion often seen in conservative
+dependencies (Hochreiter & Schmidhuber, 1997), that is                       systems. Second, and crucially, it allows the model to learn
+also apparent in graph learning (Eliasof et al., 2023; Di Gio-               a task-driven timescale of information retention. The term
+vanni et al., 2023b).                                                        mini ([D(h)]ii [G]ii ) effectively sets a lower bound on the
+LAMP addresses this trade-off via the learnable damping                      forgetting rate. When this term sufficiently counterbalances
+term Γ in Equation (6), which allows the system to selec-                    the expansion rate, LAMP shifts the system dynamics ar-
+tively filter information. To formalize this behavior, we                    bitrarily close to the imaginary axis, thereby controlling
+utilize contraction theory (Lohmiller & Slotine, 1998). A                    the preservation of long-range dependencies while retaining
+nonlinear system ḣ = f (h) is contracting if all trajectories               the ability to locally increase damping to suppress noise.
+converge towards each other exponentially fast, a property                   In Appendix B.1 we provide empirical evidence that this
+guaranteed if the logarithmic norm of the Jacobian, µ2 (JFθ ),               property holds.
+is uniformly negative. To apply this to LAMP, we first start                 Boundedness and Stability. To strengthen our analysis, we
+   3
+    The forward Euler method is stable if the spectra of the sys-            now derive the conditions required for a globally stable dis-
+tem’s Jacobian, scaled by the step size, reside within the unit circle       crete process. While an optimal balance between memory
+centered at (−1, 0) (Ascher & Petzold, 1998).                                retention and erasure can be achieved by tuning Γ arbitrarily
+
+                                                                         4
+                                        Adaptive Memory Retention in Dynamic Graphs
+
+close to the coupling expansion rate, the previous analysis            leading distant nodes to become progressively less effec-
+was restricted to the continuous integration interval. Since           tive at sharing new information. To quantify sensitivity for
+our system is open and constantly receives information injec-          our LAMP, we are interested in exploring how previously
+tions from new graph snapshots X(tk ), we must establish               computed representations affect information propagation
+a global boundedness property. To guarantee that the la-               across time and space. In particular, we measure how the
+tent state does not diverge over infinitely long sequences,            hidden representation of a node v at time t can be affected
+we leverage the framework of Input-to-State Stability (ISS)            by the representation of another node u at an arbitrary time
+(Sontag, 1989). ISS extends classical stability to open sys-           s < t, such that there exists a time-respecting path between
+tems, requiring that the state magnitude remains bounded               u and v. We incorporate this analysis into our model, which
+by a function of the input magnitude (the asymptotic gain)             can process D-TDGs in which both the topology and node
+plus a decaying transient term.                                        features evolve over time. In the following theorem, we
+                                                                       present the sensitivity bound for LAMP, indicating effective
+Because LAMP processes inputs via discrete steps, we ana-
+                                                                       propagation between nodes.
+lyze the asymptotic gain property for discrete-time nonlinear
+systems (Jiang & Wang, 2001). We derive the precise con-               Theorem 2.3 (Sensitivity Bound). Let [s, t] ⊆ [t1 , tT ] be
+dition under which this property is guaranteed.                        an arbitrary sub-interval of the input sequence times and
+                                                                       let s ≤ ti , . . . , tj ≤ t ∈ T be the discrete times at which
+Proposition 2.2 (Global Boundedness). Assume bounded
+                                                                       impulses occur in the interval. Then, the LAMP sensitivity
+inputs such that supt ∥X(t)∥F ≤ B and a fixed sampling
+                                                                       of node v with respect to node u is bounded by:
+interval ∆t ≈ ϵL. Let ω = suph µ2 (JFθ ) be the maximum
+logarithmic norm of the vector field over the sequence. If                    ∂hv (t)
+the memory normalization satisfies the stability condition                             ≤ ξ −(j−i+1) (cσ wd)t−s Ψuv .                (14)
+                                                                              ∂hu (s) 2 |         {z         } |{z}
+ξ > eωϵL , the latent state H(t) remains globally bounded                                              model          topology
+
+as t → ∞, satisfying:                                                  Here, cσ is the Lipschitz constant of the activation σ and
+                                     µ∥U∥F B                           w ∈ R is the maximal entry-value over all weight matrices.
+              lim sup ∥H(t)∥F ≤               .            (13)        The matrix Ψ ∈ Rn×n is the chain multiplication of each
+                t→∞                  ξ − eωϵL
+                                                                       message passing matrix adopted at impulse times:
+                                                                                                
+The proof is in Appendix A.3. This inequality represents                                 i+1
+                                                                                  t−t
+                                                                                         Y
+the discrete asymptotic gain of the system, quantifying the                Ψ = Sj+1j        S∆t
+                                                                                              k
+                                                                                                  Stii −s ,
+trade-off between stability and memory capacity. The nu-                                  k=j
+merator represents the input energy injection, scaled by the                                      
+                                                                                                                          ⊤
+                                                                                                                            
+encoder amplification µ∥U∥F . The denominator, ξ − eωϵL ,                  Sk = I + Asym (tk ) + β Arw (tk ) − (Arw (tk )) .
+defines the effective boundedness margin. Thus, the sys-
+tem’s behavior is governed by the interplay between the                We leave the proof to Appendix A.4. Importantly, in Equa-
+memory normalization ξ and the maximum expansion rate                  tion (14) the maximal weight value w incorporates the dissi-
+ω. Whenever ξ > eωϵL , LAMP guarantees boundedness                     pation term Γ. This suggests that the model’s sensitivity is
+over infinite sequences. Specifically, when capturing long-            not limited by a rigid, pre-defined decay. The architecture
+range temporal dependencies, the model can locally learn               allows for lossless propagation by default, restricting infor-
+the optimal erasure rate during spatial diffusion, preserv-            mation flow only when the dissipation weights are learned
+ing signal magnitude across impulses without risking diver-            to be the dominant factor in the system. Unlike standard
+gence. Since the memory normalization condition explicitly             recurrent architectures where information loss is often in-
+depends on learned weights, we empirically demonstrate                 herent to stability constraints, LAMP effectively decouples
+in Appendix B.2 that our model maintains bounded trajec-               stability from memory capacity. The information-retention
+tories in practice, without requiring weight normalization,            potential is determined solely by the topology Ψ and the
+gradient clipping (Pascanu et al., 2013), or scheduling of             sequence length, implying that the underlying dynamics
+any term in the bound.                                                 can preserve signals indefinitely. In this framework, the
+                                                                       learned dissipation Γ (analyzed in Theorem 2.1) acts not as
+Sensitivity Analysis. Over-squashing, and, more gener-
+                                                                       a structural bottleneck, but as an adaptive filter: it selectively
+ally, effective propagation between nodes, has been stud-
+                                                                       removes specific signals deemed noisy or redundant, while
+ied in static GNNs through sensitivity analysis (Topping
+                                                                       leaving the intrinsic long-range propagation paths intact.
+et al., 2022; Di Giovanni et al., 2023a), as well as for spatio-
+temporal GNNs where only node features evolve in time                  Complexity Analysis. The computational complexity of
+(Marisca et al., 2025). In the static case, this analysis shows        LAMP is determined by the numerical integration of the
+that classical GNNs typically exhibit an exponentially de-             vector field Fθ . A single evaluation of Equation (8) ex-
+caying information-propagation rate (Gravina et al., 2025a),           hibits runtime and memory consumption comparable to a
+
+                                                                   5
+                                         Adaptive Memory Retention in Dynamic Graphs
+
+standard MPNN (Gilmer et al., 2017). Consequently, it                   2025). To address these complex spatio-temporal dependen-
+scales linearly with the number of nodes (n) and edges                  cies, recent works have proposed extending positional and
+(|E|), yielding to a cost of O(|E|d + nd2 ), where d is the             structural encodings to the time domain, such as adapting
+latent dimension. Performing L Euler steps per input snap-              Laplacian Positional Encodings to capture temporal evolu-
+shot across T timestamps, the total time complexity results             tion (Galron et al., 2026), leveraging purely conservative
+O(T (L(|E|d + nd2 ) + m)) with m the complexity of Equa-                dynamics to learn long-range dependencies in continuous-
+tion (5). Therefore, LAMP’s complexity remains strictly                 time dynamic graphs (C-TDGs) (Gravina et al., 2024a), or
+below that of Transformer-based spatio-temporal models                  exploiting transition graphs to favor long-range informa-
+(Gao et al., 2024; Jiang et al., 2023; Liu et al., 2023) since          tion propagation (Zheng et al., 2024). In contrast, LAMP
+it does not introduce costly global operations (i.e., attention         achieves long-range propagation in D-TDGs with evolving
+over all node pairs). Concerning memory consumption, we                 topology and features by adaptively regulating information
+note that LAMP has a total complexity of O(3d2 +d+d·dn ),               preservation and decay, while remaining scalable with re-
+arising from the three hidden-state transformations in Equa-            spect to the number of nodes and edges.
+tion (7), the adaptive dissipative term in Equation (6), and
+                                                                        Adaptive Dissipativity. Although dissipativity is a foun-
+the input transformation in Equation (5). Lastly, we observe
+                                                                        dational concept in control theory for analyzing system
+that since the three hidden-state transformations involve
+                                                                        stability (Willems, 1972), its explicit integration into deep
+symmetric or antisymmetric matrices, only half of each ma-
+                                                                        learning architectures remains under-explored. In the realm
+trix can be stored, further reducing the memory footprint.
+                                                                        of RNNs and GNNs, stability is often sought via contrac-
+We report the empirical evaluation of LAMP’s runtimes in
+                                                                        tivity analysis (Miller & Hardt, 2019; Revay & Manchester,
+Appendix B.3.
+                                                                        2020), which guarantees that input or state perturbations
+                                                                        vanish over time, thereby preventing gradient explosion.
+3. Related Work                                                         However, strict contraction can hinder effective learning and
+                                                                        is directly correlated with vanishing gradients (Bengio et al.,
+Long-Range Propagation in Graphs. While GNNs ef-
+                                                                        1994; Pascanu et al., 2013). Existing methods typically nav-
+fectively model local graph structures via message passing,
+                                                                        igate this trade-off through static architectural constraints,
+their localized nature may hinder capturing interactions be-
+                                                                        such as orthogonal (Arjovsky et al., 2016; Vorontsov et al.,
+tween distant nodes (Shi et al., 2023; Arroyo et al., 2025;
+                                                                        2017; Helfrich et al., 2018) or antisymmetric (Chang et al.,
+Miglior et al., 2026). In static graphs, this limitation often
+                                                                        2019) parameterizations. Similarly, sequence models like
+manifests as over-squashing (Alon & Yahav, 2021; Topping
+                                                                        in (Feldman et al., 2025) seek to balance this trade-off by
+et al., 2022; Di Giovanni et al., 2023a) and over-smoothing
+                                                                        adaptively sampling historical data to filter interactions, to
+(Cai & Wang, 2020; Oono & Suzuki, 2020; Rusch et al.,
+                                                                        modulate the information flow. While adaptive diffusion
+2023), both of which are closely linked to the vanishing gra-
+                                                                        rates have been explored in static graph learning (Choi et al.,
+dient problem (Arroyo et al., 2025). To mitigate these issues,
+                                                                        2023; Eliasof et al., 2023; 2024a), to the best of our knowl-
+a wide range of approaches has been proposed, including
+                                                                        edge, no prior work has investigated a mechanism capable
+graph rewiring techniques (Gasteiger et al., 2019; Topping
+                                                                        of dynamically controlling the degree of dissipation within
+et al., 2022; Karhadkar et al., 2023; Barbero et al., 2024) and
+                                                                        DE-GNNs for dynamic graph learning.
+Graph Transformers (Rampášek et al., 2022; Shi et al., 2021;
+Shirzad et al., 2023; Ying et al., 2021) which alter the graph
+topology to facilitate communication between nodes either               4. Experiments
+by rewiring or attention mechanisms. Alternative methods
+                                                                        In this section, we discuss the empirical assessment of
+propose filtering messages during information flow (Errica
+                                                                        LAMP. In Section 4.1, we evaluate our method on a novel
+et al., 2024; Finkelshtein et al., 2024), designing stable archi-
+                                                                        synthetic benchmark called ColoredLeafCounting
+tectures (Gravina et al., 2023; 2025b;a; Leeney et al., 2025),
+                                                                        specifically designed to stress-test the effectiveness of mod-
+learning adaptive graph filtering operators (Eliasof et al.,
+                                                                        els in long-range propagation over space and time, as well
+2025), exploiting port-Hamiltonian dynamics (Heilig et al.,
+                                                                        as reporting an ablation on the importance of the adap-
+2025; Trenta et al., 2025; Hoang et al., 2026), or introducing
+                                                                        tive dissipativity. To further show the effectiveness of
+virtual nodes to ease long-range communication (Southern
+                                                                        LAMP, we evaluate it on popular real-world D-TDG fore-
+et al., 2025). However, these approaches are restricted to
+                                                                        casting benchmarks in Section 4.2.1, and link prediction
+static graphs. When graphs evolve, these challenges are fur-
+                                                                        tasks in Section 4.2.2. An additional ablation regarding
+ther exacerbated. Even in the simplified setting of dynamic
+                                                                        runtimes is reported in Appendix B.3, while regarding step
+graphs with time-varying node features only, recent work
+                                                                        size, number of discretization steps, and additional hyper-
+has shown that the temporal dimension introduces additional
+                                                                        parameters in Appendix B.5. Details regarding baselines,
+information propagation issues, amplifying the dissipative
+                                                                        dataset statistics, and hyperparameter grid search configu-
+effects already observed in static graphs (Marisca et al.,
+
+                                                                    6
+                                        Adaptive Memory Retention in Dynamic Graphs
+
+rations can be found in Appendix C. All experiments were               Table 1. Test MSE (↓) on the ColoredLeafCounting bench-
+                                                                       mark for the binary color setting, averaged over 5 runs. First,
+performed on a server with NVIDIA V100 GPUs. We                        second, and third results are color-coded.
+openly release the code to reproduce our experiments at
+https://github.com/FabriDeCastelli/LAMP.                                 Model             T = 200        T = 400        T = 600
+The ColoredLeafCounting benchmark is also avail-                         A3T-GCN     0.792±0.002        0.774±0.018    1.374±0.001
+able at https://huggingface.co/datasets/Fa                               DCRNN       0.817±0.038        0.779±0.025    1.373±0.003
+brizioDeCastelli/ColoredLeafCounting.                                    DynGESN     0.806±0.009        0.771±0.004    1.373±0.000
+                                                                         EvolveGCN-H 0.806±0.037        0.767±0.013    1.375±0.001
+4.1. Colored Leaf Counting Long-Range Benchmark                          EvolveGCN-O 0.801±0.028        0.767±0.015    1.375±0.001
+                                                                         GC-LSTM     0.791±0.019        0.768±0.017    1.374±0.001
+To rigorously evaluate long-range propagation jointly in                 GCRN-GRU    0.806±0.017        0.765±0.007    1.374±0.003
+                                                                         GCRN-LSTM 0.799±0.011          0.770±0.012    1.376±0.004
+time and space, we introduce a novel synthetic benchmark:                T-GCN       0.792±0.002        0.764±0.001    1.374±0.002
+ColoredLeafCounting. Specifically, the benchmark
+considers a rooted tree where the root node and all leaf                 LAMP            0.467±0.083 0.394±0.130 0.831±0.136
+nodes are colored, while internal nodes act solely as inter-
+mediaries for message passing. Over a sequence of discrete             Table 2. Test MSE (↓) on the ColoredLeafCounting bench-
+timesteps, each leaf node may emit a signal (i.e., a “blink”),         mark for the three-color setting, averaged over 5 runs. First,
+independently across time. At the end of the temporal se-              second, and third results are color-coded.
+quence, the objective is to predict the total number of blinks           Model             T = 200        T = 400        T = 600
+produced over time by leaf nodes whose color matches that
+of the root. Solving this task requires the model to prop-               A3T-GCN     1.304±0.009        1.003±0.002    0.836±0.003
+                                                                         DCRNN       1.283±0.023        0.811±0.177    0.675±0.043
+agate information across long spatial paths (from leaves                 DynGESN     1.303±0.008        1.010±0.008    0.838±0.002
+to the root) while simultaneously aggregating signals over               EvolveGCN-H 1.305±0.017        0.991±0.000    0.868±0.001
+multiple timesteps, making it a challenging testbed for joint            EvolveGCN-O 1.307±0.018        0.991±0.000    0.868±0.001
+spatio-temporal propagation.                                             GC-LSTM     1.293±0.020        1.004±0.013    0.837±0.004
+                                                                         GCRN-GRU    1.303±0.003        1.003±0.010    0.830±0.017
+We consider three different sequence lengths T ∈                         GCRN-LSTM 1.248±0.078          1.012±0.008    0.837±0.002
+{200, 400, 600} and two sets of node colors, i.e., the binary            T-GCN       1.307±0.010        1.004±0.005    0.838±0.002
+color setting {black, white} or the three color setting {red,            LAMP            0.057±0.015 0.264±0.199 0.223±0.071
+green, blue}. Therefore, ColoredLeafCounting con-
+sists of a total of 6 different tasks with increased complexity.
+                                                                       tive dissipation (LAMPadaptive , learned Γ); (ii) fixed dissipa-
+Additional details about ColoredLeafCounting are re-
+                                                                       tion (LAMPfixed , Γ fixed); (iii) no dissipation (LAMPΓ=0 ,
+ported in Appendix C.4.
+                                                                       Γ = 0); (iv) no dissipation and no weight constraints
+Results. In Tables 1 and 2, we report the mean and standard            on Wsk , Vsk , Zsym (LAMPNoWC ); and (v) no dissipation,
+deviation of the test MSE. Remarkably, our model signifi-              no weight constraints, and no antisymmetric aggregation
+cantly outperforms baselines across all configurations.                (LAMPNoWC,β=0 ). Table 3 reports the mean and standard
+                                                                       deviation of the test MSE across these configurations. The
+In the binary color setting (Table 1), which reduces to global
+                                                                       results isolate the contribution of each theoretical compo-
+signal counting since the root node should count all blinks
+                                                                       nent of LAMP. Removing both the weight constraints and
+in the timeseries, LAMP achieves the best performance.
+                                                                       the antisymmetric aggregation produces the largest degrada-
+Notably, baselines exhibit performance degradation as T in-
+                                                                       tion, confirming that the non-dissipative parameterization
+creases, indicating difficulty propagating leaf signals to the
+                                                                       is the dominant driver of long-range propagation. Without
+root over long sequences. When task complexity increases
+                                                                       the non-dissipative parametrization, the model fails to retain
+(Table 2), i.e., in the multi-color setting, the model must
+                                                                       leaf signals across long horizons. Among the top three con-
+implicitly filter signals from mismatched colors. As shown
+                                                                       figurations (adaptive, fixed, Γ = 0), the differences remain
+in the results, baselines fail to filter this noise effectively,
+                                                                       within standard deviation margins on most settings. Notably,
+leading to high error rates. In contrast, LAMP maintains
+                                                                       the fully non-dissipative variant (Γ = 0) performs favorably
+low error even at T = 600. This validates the importance of
+                                                                       in some tasks, as they inherently favor information retention
+the adaptive dissipation mechanism, allowing the LAMP to
+                                                                       over dissipation.
+selectively filter noise (wrong colors) while the conservative
+dynamics preserve the target signal over long horizons.
+                                                                       4.2. Real-World Benchmarks
+Ablation on the Adaptive Dissipativity. We analyze the
+role of the dissipation mechanism by progressively relax-              We evaluate LAMP on real-world benchmarks spanning
+ing LAMP into five variants: (i) the full model with adap-             both node-level and link-level tasks. In the former, the
+                                                                       objective is to forecast future node values, while in the latter,
+
+                                                                   7
+                                        Adaptive Memory Retention in Dynamic Graphs
+
+Table 3. Test MSE (↓) on ColoredLeafCounting (5 runs).                Table 4. Test MSE (↓) on Wikipedia Math, ChickenPox Hungary,
+Best scores in green. Variants progressively relax the model:         and Twitter Tennis, averaged over 10 runs. First, second, and
+adaptive (full LAMP), fixed (Γ fixed), Γ = 0 (non-dissipative),       third best results are color-coded. Baseline results are reported
+NoWC (no weight constraints, Γ = 0), and NoWC, β = 0 (no              from (Micheli & Tortorella, 2022; Errica et al., 2023).
+weight constraints, Γ = 0, and no antisymmetric aggregation).
+                                                                        Model             Wiki Math        Tennis      Chickenpox
+ Model               T = 200       T = 400       T = 600
+                                                                        Mean baseline        0.843          0.482          1.117
+ Three-colors                                                           Linear baseline      0.663          0.356          0.952
+  LAMPadaptive 0.057±0.015 0.264±0.199 0.223±0.071
+                                                                        DCRNN       0.679±0.007         0.478±0.004    1.097±0.006
+  LAMPfixed    0.065±0.030 0.523±0.291 0.235±0.080
+                                                                        GCRN-GRU    0.680±0.021         0.477±0.007    1.103±0.004
+  LAMPΓ=0      0.051±0.008 0.520±0.145 0.212±0.064
+                                                                        GCRN-LSTM 0.678±0.008           0.477±0.006    1.097±0.006
+  LAMPNoWC     1.327±0.020 1.071±0.017 0.650±0.257
+                                                                        GC-LSTM     0.677±0.009         0.475±0.010    1.095±0.005
+  LAMPNoWC,β=0 1.330±0.021 1.053±0.026 0.718±0.178
+                                                                        DyGrAE      0.621±0.012         0.480±0.005    1.102±0.013
+ Binary-color                                                           EvolveGCN-H 0.779±0.031         0.481±0.003    1.137±0.026
+  LAMPadaptive 0.467±0.083 0.394±0.130 0.831±0.136                      EvolveGCN-O 0.807±0.047         0.484±0.002    1.135±0.011
+  LAMPfixed    0.421±0.063 0.432±0.105 1.135±0.239                      A3T-GCN     0.618±0.008         0.477±0.005    1.078±0.009
+  LAMPΓ=0      0.438±0.054 0.438±0.091 0.983±0.422                      T-GCN       0.616±0.011         0.478±0.004    1.083±0.011
+  LAMPNoWC     0.848±0.017 0.797±0.003 1.373±0.000                      MPNN LSTM 0.856±0.021           0.482±0.001    1.125±0.005
+  LAMPNoWC,β=0 0.847±0.018 0.793±0.009 1.373±0.001                      DynGESN     0.610±0.003         0.300±0.003    0.907±0.007
+                                                                        HMM4G       0.542±0.008         0.333±0.004    0.939±0.013
+                                                                        LAMP              0.444±0.003 0.304±0.001 0.748±0.006
+the goal is to predict the time-evolving graph topology.
+
+4.2.1. N ODE -L EVEL P REDICTION                                      representing the communication network of autonomous
+                                                                      systems over a 26-month span derived from BGP logs; and
+For the node-level prediction tasks, we consider five popular
+                                                                      Bitcoin-α (Kumar et al., 2016; 2018), a ”who-trusts-whom”
+benchmarks, i.e., Wikipedia Math, ChickenPox Hungary,
+                                                                      network of Bitcoin traders. We use the experimental settings
+and Twitter Tennis (Rozemberczki et al., 2021), as well as
+                                                                      and data splits from Gravina & Bacciu (2024).
+Metr-LA and PeMS-Bay (Li et al., 2018). These datasets
+capture diverse dynamics involving web activity, public               Results. We report the link prediction performance (F1
+health, social network interactions, and traffic forecasting.         score) in Table 6 (additional metrics are reported in Ap-
+In all these tasks, the goal is to predict future node val-           pendix B.4). LAMP consistently achieves state-of-the-art
+ues from time-series data. We note that both the topology             results across both benchmarks, yielding an improvement of
+and node features evolve in Twitter Tennis, whereas in the            more than 8% on AS-733 compared to the strongest baseline.
+other datasets only the latter change over time. For all ex-          These results further reinforce the benefits of explicitly mod-
+periments, we adhere to the data splits and experimental              eling the evolution of D-TDGs as a dynamical system that
+protocols established in the original works.                          can adaptively balance conservative and non-conservative
+                                                                      behaviors within its latent dynamics.
+Results. Tables 4 and 5 report the forecasting performance
+of LAMP on the five tasks. Our model outperforms all
+baselines on ChickenPox Hungary and Wikipedia Math,                   5. Conclusions
+and on par with the best-performing baselines on Twitter
+                                                                      In this work, we introduce LAMP, a differential-equation-
+Tennis. On traffic forecasting benchmarks (i.e., PeMS-Bay
+                                                                      based GNN architecture for learning on discrete-time dy-
+and METR-LA), it achieves competitive performance, out-
+                                                                      namic graphs (D-TDGs). LAMP models spatio-temporal
+performing both temporal graph SSMs and classical tem-
+                                                                      propagation through a neural impulsive differential equation,
+poral graph neural networks (such as DCRNN and Graph
+                                                                      combining conservative dynamics with a learned, channel-
+WaveNet), while remaining comparable to attention-based
+                                                                      wise dissipative mechanism that adaptively regulates infor-
+methods, which are known to incur higher computational
+                                                                      mation retention over time and space.
+cost. Overall, these results show that LAMP is highly com-
+petitive and suggest that explicitly modeling continuous-             We provide a theoretical analysis showing how this adaptive
+time dynamics with adaptive dissipativity is advantageous             dissipativity enables stable latent evolution while preserving
+in real-world settings where filtering and preserving relevant        long-range propagation capabilities, allowing the model to
+information over spatio-temporal horizons is critical.                selectively retain or attenuate information based on the task
+                                                                      across both space and time, addressing key limitations of
+4.2.2. L INK -L EVEL P REDICTION                                      existing temporal GNNs in long-range settings.
+We evaluate LAMP on two popular link prediction datasets              Empirically, LAMP achieves strong performance on a newly
+with evolving topology: AS-733 (Leskovec et al., 2005),               proposed synthetic benchmark designed to stress-test long-
+
+                                                                  8
+                                           Adaptive Memory Retention in Dynamic Graphs
+
+Table 5. Forecasting errors (↓) on Metr-LA and PeMS-Bay (Hori-           Impact Statement
+zon 12, Window 12). First, second, third best color-coded. Base-
+lines from (Shao et al., 2022; Liu et al., 2023; Gao et al., 2024;       This paper presents work whose goal is to advance the field
+Fan et al., 2024; Zhang et al., 2024; Ceni et al., 2025).                of Machine Learning. There are many potential societal
+                         Metr-LA                  PeMS-Bay               consequences of our work, none of which we feel must be
+Model                                                                    specifically highlighted here.
+                  MAE RMSE MAPE MAE RMSE MAPE
+HA                6.99   13.89     17.54   3.31    7.54    7.65
+FC-LSTM           4.37    8.69     14.00   2.37    4.96    5.70          Acknowledgements
+SVR               6.72   13.76     16.70   3.28    7.08    8.00
+VAR               6.52   10.11     15.80   2.93    5.44    6.50          FDC, AG, and DB acknowledge funding from EU-EIC
+AdpSTGCN          3.40    7.21      9.45   1.92    4.49    4.62          EMERGE (Grant No. 101070918). ME acknowledges
+ASTGCN            6.51   12.52     11.64   2.61    5.42    6.00          support from the Israeli Ministry of Innovation, Science &
+DCRNN             3.60    7.60     10.50   2.07    4.74    4.90          Technology.
+GMAN              3.44    7.35     10.07   1.86    4.32    4.37
+Graph WaveNet     3.53   7.37      10.01   1.95    4.52    4.63
+GTS               3.46    7.31      9.98   1.95    4.43    4.58          References
+MTGNN             3.49    7.23      9.87   1.94    4.49    4.53
+RGDAN             3.26    7.02      9.73   1.82    4.20    4.28          Alon, U. and Yahav, E. On the Bottleneck of Graph Neural
+STAEformer        3.34    7.02      9.70   1.88    4.20    4.41            Networks and its Practical Implications. In International
+STD-MAE           3.40    7.07      9.59   1.77    4.20    4.17
+PDFormer          3.62   7.47      10.91   1.91    4.43    4.51            Conference on Learning Representations, 2021. URL
+STEP              3.37    6.99      9.61   1.79    4.20    4.18            https://openreview.net/forum?id=i80O
+STGCN             4.59    9.40     12.70   2.49    5.69    5.79            PhOCVH2.
+STSGCN            5.06   11.66     12.91   2.26    5.21    5.40
+GGRNN             3.88    8.14     10.59   2.34    5.14    5.21          Arjovsky, M., Shah, A., and Bengio, Y. Unitary evolution
+GraphSSM-S4       3.74   7.90      10.37   1.98    4.45    4.77            recurrent neural networks. In International Conference
+LAMP              3.48    7.43     10.65   1.89    4.39    4.48            on Machine Learning (ICML), pp. 1120–1128, 2016.
+                                                                         Arnaiz-Rodriguez, A. and Errica, F. Oversmoothing, over-
+Table 6. Test F1 (↑) scores on real-world link prediction tasks,           squashing, heterophily, long-range, and more: Demysti-
+averaged over 5 runs. First, second, and third best results are            fying common beliefs in graph machine learning. arXiv
+color-coded. Baselines results are from (Gravina & Bacciu, 2024).          preprint arXiv:2505.15547, 2025.
+         Model                AS-733         Bitcoin α                   Arroyo, Á., Gravina, A., Gutteridge, B., Barbero, F., Gallic-
+         DynGESN           79.83±5.27       69.98±1.57                     chio, C., Dong, X., Bronstein, M. M., and Vandergheynst,
+         EvolveGCN-H       39.85±34.24      29.55±30.58                    P. On Vanishing Gradients, Over-Smoothing, and Over-
+         EvolveGCN-O       29.99±37.10      31.74±29.98                    Squashing in GNNs: Bridging Recurrent and Graph
+         GC-LSTM           91.22±0.13       91.22±1.38                     Learning. In The Thirty-ninth Annual Conference on
+         LRGCN             89.59±0.33       91.33±0.08
+                                                                           Neural Information Processing Systems, 2025.
+         LAMP              96.20±0.57       93.71±0.09
+                                                                         Ascher, U. M. Numerical Methods for Evolutionary Dif-
+                                                                           ferential Equations. Society for Industrial and Applied
+                                                                           Mathematics, USA, 2008. ISBN 0898716527.
+range propagation jointly in space and time, as well as on               Ascher, U. M. and Petzold, L. R. Computer Methods for Or-
+multiple real-world node- and link-level prediction tasks.                 dinary Differential Equations and Differential-Algebraic
+Overall, LAMP consistently matches or outperforms state-                   Equations. Society for Industrial and Applied Mathemat-
+of-the-art GNNs for D-TDGs, highlighting the importance                    ics, USA, 1st edition, 1998. ISBN 0898714125.
+of adaptive control over information retention in dynamic
+graph learning.                                                          Bai, J., Zhu, J., Song, Y., Zhao, L., Hou, Z., Du, R., and Li,
+                                                                           H. A3T-GCN: Attention Temporal Graph Convolutional
+Future work will include extending the LAMP framework to
+                                                                           Network for Traffic Forecasting. ISPRS International
+irregularly sampled dynamic graphs (Gravina et al., 2024b),
+                                                                           Journal of Geo-Information, 10(7), 2021. ISSN 2220-
+where observation times are not uniformly spaced; investi-
+                                                                           9964. doi: 10.3390/ijgi10070485.
+gating alternative discretization strategies, such as adaptive
+multi-step integration schemes (Ascher & Petzold, 1998) ;                Barbero, F., Velingker, A., Saberi, A., Bronstein, M. M., and
+and extending LAMP to higher-order graph shift operators                   Di Giovanni, F. Locality-aware graph rewiring in GNNs.
+(Defferrard et al., 2016; Wu et al., 2019a), which would                   In The Twelfth International Conference on Learning
+decouple instantaneous spatial propagation from the ODE                    Representations, 2024. URL https://openreview
+solver depth.                                                              .net/forum?id=4Ua4hKiAJX.
+
+                                                                     9
+                                        Adaptive Memory Retention in Dynamic Graphs
+
+Bei, Y., Zhang, W., Wang, S., Chen, W., Zhou, S., Chen, H.,             Di Giovanni, F., Rowbottom, J., Chamberlain, B. P.,
+  Li, Y., Bu, J., Pan, S., Yu, Y., King, I., Karray, F., and Yu,          Markovich, T., and Bronstein, M. M. Understanding
+  P. S. Graphs meet ai agents: Taxonomy, progress, and                    convolution on graphs via energies. Transactions on Ma-
+  future opportunities. arXiv preprint arXiv:2506.18019,                  chine Learning Research, 2023b. ISSN 2835-8856. URL
+  2025.                                                                   https://openreview.net/forum?id=v5ew
+                                                                          3FPTgb.
+Bengio, Y., Simard, P., and Frasconi, P. Learning long-term
+  dependencies with gradient descent is difficult. IEEE                 Eliasof, M., Ruthotto, L., and Treister, E. Improving graph
+  Transactions on Neural Networks, 5(2):157–166, 1994.                    neural networks with learnable propagation operators.
+  doi: 10.1109/72.279181.                                                 In International Conference on Machine Learning, pp.
+Cai, C. and Wang, Y. A note on over-smoothing for graph                   9224–9245. PMLR, 2023.
+  neural networks. arXiv preprint arXiv:2006.13318, 2020.
+                                                                        Eliasof, M., Haber, E., and Treister, E. Graph neural reaction
+Ceni, A., Gravina, A., Gallicchio, C., Bacciu, D., Schon-                 diffusion models. SIAM Journal on Scientific Computing,
+  lieb, C.-B., and Eliasof, M. Message-Passing State-Space                46(4):C399–C420, 2024a.
+  Models: Improving Graph Learning with Modern Se-
+  quence Modeling. arXiv preprint arXiv:2505.18728,                     Eliasof, M., Haber, E., Treister, E., and B Schönlieb, C.-
+  2025.                                                                   B. On The Temporal Domain of Differential Equation
+                                                                          Inspired Graph Neural Networks. In Proceedings of The
+Chang, B., Chen, M., Haber, E., and Chi, E. H. Antisymmet-                27th International Conference on Artificial Intelligence
+  ricRNN: A dynamical system view on recurrent neural                     and Statistics, volume 238 of Proceedings of Machine
+  networks. In International Conference on Learning Rep-                  Learning Research, pp. 1792–1800. PMLR, 02–04 May
+  resentations, 2019. URL https://openreview.n                            2024b.
+  et/forum?id=ryxepo0cFX.
+                                                                        Eliasof, M., Murari, D., Sherry, F., and Schönlieb, C.-B.
+Chen, J., Wang, X., and Xu, X. GC-LSTM: Graph convolu-
+                                                                          Resilient graph neural networks: A coupled dynamical
+  tion embedded LSTM for dynamic network link predic-
+                                                                          systems approach. In European Conference on Artificial
+  tion. Applied Intelligence, pp. 1–16, 2022.
+                                                                          Intelligence, 2024c.
+Chen, R. T. Q., Rubanova, Y., Bettencourt, J., and Duve-
+  naud, D. K. Neural Ordinary Differential Equations. In                Eliasof, M., Gravina, A., Ceni, A., Gallicchio, C., Bacciu,
+  Bengio, S., Wallach, H., Larochelle, H., Grauman, K.,                   D., and Schönlieb, C.-B. Graph Adaptive Autoregressive
+  Cesa-Bianchi, N., and Garnett, R. (eds.), Advances in                   Moving Average Models. In Forty-second International
+  Neural Information Processing Systems, volume 31. Cur-                  Conference on Machine Learning, 2025. URL https:
+  ran Associates, Inc., 2018.                                             //openreview.net/forum?id=UFlyLkvyAE.
+
+Choi, J., Hong, S., Park, N., and Cho, S.-B. GREAD: Graph               Errica, F., Gravina, A., Bacciu, D., and Micheli, A. Hid-
+  neural reaction-diffusion networks. In Proceedings of the               den Markov Models for Temporal Graph Representation
+  40th International Conference on Machine Learning, vol-                 Learning. In Proceedings of the 31st European Sym-
+  ume 202 of Proceedings of Machine Learning Research,                    posium on Artificial Neural Networks, Computational
+  pp. 5722–5747. PMLR, 23–29 Jul 2023.                                    Intelligence and Machine Learning (ESANN), 2023.
+Coppel, W. Stability and Asymptotic Behavior of Differen-               Errica, F., Christiansen, H., Zaverkin, V., Maruyama,
+  tial Equations. Heath mathematical monographs. Heath,                   T., Niepert, M., and Alesiani, F. Adaptive message
+ 1965.                                                                    passing: A general framework to mitigate oversmooth-
+Defferrard, M., Bresson, X., and Vandergheynst, P. Convo-                 ing, oversquashing, and underreaching. arXiv preprint
+  lutional Neural Networks on Graphs with Fast Localized                  arXiv:2312.16560, 2024.
+  Spectral Filtering. In Advances in Neural Information
+  Processing Systems, volume 29. Curran Associates, Inc.,               Fan, J., Weng, W., Tian, H., Wu, H., Zhu, F., and Wu, J.
+  2016.                                                                   Rgdan: A random graph diffusion attention network for
+                                                                          traffic prediction. Neural networks, pp. 106093, 2024.
+Di Giovanni, F., Giusti, L., Barbero, F., Luise, G., Liò, P.,
+  and Bronstein, M. On over-squashing in message passing                Feldman, O., Mantri, K. S. I., Schönlieb, C.-B., Baskin,
+  neural networks: the impact of width, depth, and topology.              C., and Eliasof, M. Flash: Flexible learning of adaptive
+  In Proceedings of the 40th International Conference on                  sampling from history in temporal graph neural networks,
+  Machine Learning, ICML’23. JMLR.org, 2023a.                             2025.
+
+                                                                   10
+                                      Adaptive Memory Retention in Dynamic Graphs
+
+Finkelshtein, B., Huang, X., Bronstein, M. M., and Ceylan,           Gravina, A., Eliasof, M., Gallicchio, C., Bacciu, D., and
+  I. I. Cooperative Graph Neural Networks. In Forty-first              Schönlieb, C.-B. On Oversquashing in Graph Neural Net-
+  International Conference on Machine Learning, 2024.                  works Through the Lens of Dynamical Systems. Proceed-
+  URL https://openreview.net/forum?id=                                 ings of the AAAI Conference on Artificial Intelligence, 39
+  ZQcqXCuoxD.                                                          (16):16906–16914, Apr. 2025a. doi: 10.1609/aaai.v39i1
+                                                                       6.33858.
+Galron, Y., Frasca, F., Maron, H., Treister, E., and Eliasof,
+  M. Understanding and improving laplacian positional                Gravina, A., Gallicchio, C., and Bacciu, D. Non-dissipative
+  encodings for temporal gnns. In Ribeiro, R. P., Pfahringer,          Propagation by Randomized Anti-symmetric Deep Graph
+  B., Japkowicz, N., Larrañaga, P., Jorge, A. M., Soares,             Networks. In Machine Learning and Principles and Prac-
+  C., Abreu, P. H., and Gama, J. (eds.), Machine Learning              tice of Knowledge Discovery in Databases, pp. 25–36,
+  and Knowledge Discovery in Databases. Research Track,                Cham, 2025b. Springer Nature Switzerland. ISBN 978-3-
+  pp. 420–437, Cham, 2026. Springer Nature Switzerland.                031-74643-7.
+  ISBN 978-3-032-05981-9.
+                                                                     Guo, S., Lin, Y., Feng, N., Song, C., and Wan, H. Attention
+Gao, H., Jiang, R., Dong, Z., Deng, J., Ma, Y., and Song,              Based Spatial-Temporal Graph Convolutional Networks
+  X. Spatial-temporal-decoupled masked pre-training for                for Traffic Flow Forecasting. Proceedings of the AAAI
+  spatiotemporal forecasting. In Proceedings of the Thirty-            Conference on Artificial Intelligence, 33(01):922–929,
+ Third International Joint Conference on Artificial Intelli-           Jul. 2019. doi: 10.1609/aaai.v33i01.3301922.
+  gence, pp. 3998–4006, 2024.
+                                                                     Haber, E. and Ruthotto, L. Stable architectures for deep
+Gasteiger, J., Weiß enberger, S., and Günnemann, S. Diffu-            neural networks. Inverse Problems, 34(1), 2017.
+  sion Improves Graph Learning. In Advances in Neural
+  Information Processing Systems, volume 32. Curran As-              Han, A., Shi, D., Lin, L., and Gao, J. From continuous
+  sociates, Inc., 2019.                                                dynamics to graph neural networks: Neural diffusion and
+                                                                       beyond. arXiv preprint arXiv:2310.10121, 2023.
+Gilmer, J., Schoenholz, S. S., Riley, P. F., Vinyals, O., and
+  Dahl, G. E. Neural message passing for Quantum chem-               Hariri, A., Arroyo, A., Gravina, A., Eliasof, M., Schönlieb,
+  istry. In Proceedings of the 34th International Confer-              C.-B., Bacciu, D., Dong, X., Azizzadenesheli, K., and
+  ence on Machine Learning, volume 70 of ICML’17, pp.                  Vandergheynst, P. Return of chebnet: Understanding
+  1263–1272. JMLR.org, 2017.                                           and improving an overlooked GNN on long range tasks.
+                                                                       In The Thirty-ninth Annual Conference on Neural In-
+Gravina, A. and Bacciu, D. Deep Learning for Dynamic                   formation Processing Systems, 2025. URL https:
+  Graphs: Models and Benchmarks. IEEE Transactions                    //openreview.net/forum?id=oLyfML1Qze.
+  on Neural Networks and Learning Systems, 35(9):11788–
+  11801, 2024. doi: 10.1109/TNNLS.2024.3379735.                      Heilig, S., Gravina, A., Trenta, A., Gallicchio, C., and Bac-
+                                                                       ciu, D. Port-Hamiltonian Architectural Bias for Long-
+Gravina, A., Bacciu, D., and Gallicchio, C. Anti-Symmetric             Range Propagation in Deep Graph Networks. In The
+  DGN: a stable architecture for Deep Graph Networks.                  Thirteenth International Conference on Learning Repre-
+  In The Eleventh International Conference on Learning                 sentations, 2025. URL https://openreview.net
+  Representations, 2023. URL https://openreview                       /forum?id=03EkqSCKuO.
+  .net/forum?id=J3Y7cgZOOS.
+                                                                     Helfrich, K., Willmott, D., and Ye, Q. Orthogonal recurrent
+Gravina, A., Lovisotto, G., Gallicchio, C., Bacciu, D., and            neural networks with scaled cayley transform. In Inter-
+  Grohnfeldt, C. Long Range Propagation on Continuous-                 national Conference on Machine Learning (ICML), pp.
+  Time Dynamic Graphs. In Proceedings of the 41st In-                 1969–1978. PMLR, 2018.
+  ternational Conference on Machine Learning, volume
+  235 of Proceedings of Machine Learning Research, pp.               Hoang, T., Trenta, A., Gravina, A., Freymuth, N., Becker,
+  16206–16225. PMLR, 21–27 Jul 2024a.                                  P., Bacciu, D., and Neumann, G. Improving long-range
+                                                                       interactions in graph neural simulators via hamiltonian
+Gravina, A., Zambon, D., Bacciu, D., and Alippi, C. Tempo-             dynamics. In The Fourteenth International Conference
+  ral graph odes for irregularly-sampled time series. In               on Learning Representations, 2026. URL https://op
+  Larson, K. (ed.), Proceedings of the Thirty-Third In-                enreview.net/forum?id=x66u6TEDUw.
+  ternational Joint Conference on Artificial Intelligence,
+  IJCAI-24, pp. 4025–4034. International Joint Confer-               Hochreiter, S. and Schmidhuber, J. Long short-term memory.
+  ences on Artificial Intelligence Organization, 8 2024b.              Neural Computation, 9:1735–1780, 11 1997. doi: 10.116
+  doi: 10.24963/ijcai.2024/445.                                        2/neco.1997.9.8.1735.
+
+                                                                11
+                                      Adaptive Memory Retention in Dynamic Graphs
+
+Hoover, B., Liang, Y., Pham, B., Panda, R., Strobelt, H.,              Martı́n-Martı́n, R. Modeling dynamic environments with
+  Chau, D. H., Zaki, M., and Krotov, D. Energy trans-                  scene graph memory. In Proceedings of the 40th Interna-
+  former. In Oh, A., Naumann, T., Globerson, A., Saenko,               tional Conference on Machine Learning, volume 202 of
+  K., Hardt, M., and Levine, S. (eds.), Advances in Neural             Proceedings of Machine Learning Research, pp. 17976–
+ Information Processing Systems, volume 36, pp. 27532–                 17993. PMLR, 23–29 Jul 2023.
+  27559. Curran Associates, Inc., 2023.
+                                                                     Lakshmikantham, V., Bainov, D., and Simeonov, P. Theory
+Hu, W., Liu, B., Gomes, J., Zitnik, M., Liang, P., Pande, V.,          of Impulsive Differential Equations, volume 6 of Series
+  and Leskovec, J. Strategies for Pre-training Graph Neu-              in Modern Applied Mathematics. World Scientific, 1989.
+  ral Networks. In International Conference on Learning
+  Representations, 2020. URL https://openreview                      Leeney, W., Gravina, A., and Bacciu, D. Non-dissipative
+  .net/forum?id=HJlWWJSFDH.                                            graph propagation for non-local community detection. In
+                                                                       2025 International Joint Conference on Neural Networks
+Jiang, J., Han, C., Zhao, W. X., and Wang, J. Pdformer:                (IJCNN), pp. 1–8, 2025. doi: 10.1109/IJCNN64981.202
+   Propagation delay-aware dynamic long-range transformer              5.11228363.
+   for traffic flow prediction. In AAAI. AAAI Press, 2023.
+                                                                     Leskovec, J., Kleinberg, J., and Faloutsos, C. Graphs over
+Jiang, Z.-P. and Wang, Y. Input-to-state stability for                 time: densification laws, shrinking diameters and possi-
+   discrete-time nonlinear systems. Automatica, 37(6):857–             ble explanations. In Proceedings of the Eleventh ACM
+   869, 2001. ISSN 0005-1098. doi: https://doi.org/                    SIGKDD International Conference on Knowledge Discov-
+   10.1016/S0005- 1098(01)00028-0. URL https:                          ery in Data Mining, KDD ’05, pp. 177–187. Association
+   //www.sciencedirect.com/science/arti                                for Computing Machinery, 2005. ISBN 159593135X.
+   cle/pii/S0005109801000280.                                          doi: 10.1145/1081870.1081893.
+
+Jin, M., Koh, H. Y., Wen, Q., Zambon, D., Alippi, C.,                Li, J., Han, Z., Cheng, H., Su, J., Wang, P., Zhang, J.,
+   Webb, G. I., King, I., and Pan, S. A survey on graph                and Pan, L. Predicting Path Failure In Time-Evolving
+   neural networks for time series: Forecasting, classifica-           Graphs. In Proceedings of the 25th ACM SIGKDD In-
+   tion, imputation, and anomaly detection. arXiv preprint             ternational Conference on Knowledge Discovery & Data
+   arXiv:2307.03759, 2024.                                             Mining, KDD ’19, pp. 1279–1289, New York, NY, USA,
+                                                                       2019. Association for Computing Machinery. ISBN
+Karhadkar, K., Banerjee, P. K., and Montufar, G. FoSR:                 9781450362016. doi: 10.1145/3292500.3330847.
+  First-order spectral rewiring for addressing oversquashing
+  in GNNs. In The Eleventh International Conference on               Li, J., Wu, R., Jin, X., Ma, B., Chen, L., and Zheng, Z. State
+  Learning Representations, 2023. URL https://open                      space models on temporal graphs: A first-principles study.
+  review.net/forum?id=3YjQfCLdrzz.                                     Advances in Neural Information Processing Systems, 37:
+                                                                       127030–127058, 2024.
+Kazemi, S. M., Goel, R., Jain, K., Kobyzev, I., Sethi, A.,
+  Forsyth, P., and Poupart, P. Representation Learning for           Li, Y., Yu, R., Shahabi, C., and Liu, Y. Diffusion Convo-
+  Dynamic Graphs: a Survey. J. Mach. Learn. Res., 21(1),               lutional Recurrent Neural Network: Data-Driven Traffic
+  jan 2020. ISSN 1532-4435.                                            Forecasting. In International Conference on Learning
+                                                                       Representations, 2018. URL https://openreview
+Kumar, S., Spezzano, F., Subrahmanian, V. S., and Falout-              .net/forum?id=SJiHXGWAZ.
+  sos, C. Edge weight prediction in weighted signed
+  networks. In 2016 IEEE 16th International Confer-                  Liu, H., Dong, Z., Jiang, R., Deng, J., Deng, J., Chen,
+  ence on Data Mining (ICDM), pp. 221–230, 2016. doi:                  Q., and Song, X. Spatio-temporal adaptive embedding
+ 10.1109/ICDM.2016.0033.                                               makes vanilla transformer sota for traffic forecasting. In
+                                                                       Proceedings of the 32nd ACM International Conference
+Kumar, S., Hooi, B., Makhija, D., Kumar, M., Faloutsos, C.,            on Information and Knowledge Management, pp. 4125–
+  and Subrahmanian, V. REV2: Fraudulent User Predic-                   4129, 2023.
+  tion in Rating Platforms. In Proceedings of the Eleventh
+  ACM International Conference on Web Search and Data                Lohmiller, W. and Slotine, J.-J. E. On contraction analy-
+  Mining, WSDM ’18, pp. 333–341. Association for Com-                  sis for non-linear systems. Automatica, 34(6):683–696,
+  puting Machinery, 2018. ISBN 9781450355810. doi:                     1998.
+ 10.1145/3159652.3159729.
+                                                                     Longa, A., Lachi, V., Santin, G., Bianchini, M., Lepri,
+Kurenkov, A., Lingelbach, M., Agarwal, T., Jin, E., Li,                B., Lio, P., Scarselli, F., and Passerini, A. Graph
+  C., Zhang, R., Fei-Fei, L., Wu, J., Savarese, S., and                neural networks for temporal graphs: State of the art,
+
+                                                                12
+                                       Adaptive Memory Retention in Dynamic Graphs
+
+  open challenges, and opportunities.         arXiv preprint           Rozemberczki, B., Scherer, P., He, Y., Panagopoulos, G.,
+  arXiv:2302.01018, 2023.                                                Riedel, A., Astefanoaei, M., Kiss, O., Beres, F., López, G.,
+                                                                         Collignon, N., and Sarkar, R. PyTorch Geometric Tem-
+Lu, Z., Zhou, C., Wu, J., Jiang, H., and and, S. C. Integrating          poral: Spatiotemporal Signal Processing with Neural Ma-
+  granger causality and vector auto-regression for traffic               chine Learning Models. In Proceedings of the 30th ACM
+  prediction of large-scale wlans. KSII Transactions on In-              International Conference on Information & Knowledge
+  ternet and Information Systems, 10(1):136–151, January                 Management, CIKM ’21, pp. 4564–4573. Association for
+  2016. doi: 10.3837/tiis.2016.01.008.                                   Computing Machinery, 2021. ISBN 9781450384469. doi:
+                                                                        10.1145/3459637.3482014.
+Marisca, I., Bamberger, J., Alippi, C., and Bronstein, M. M.
+ Over-squashing in spatiotemporal graph neural networks.               Ruiz, L., Gama, F., and Ribeiro, A. Gated graph recurrent
+ In The Thirty-ninth Annual Conference on Neural In-                     neural networks. IEEE Transactions on Signal Process-
+ formation Processing Systems, 2025. URL https:                          ing, 68:6303–6318, 2020.
+ //openreview.net/forum?id=CVp0WCw4a1.
+                                                                       Rusch, T. K., Bronstein, M. M., and Mishra, S. A Survey
+Micheli, A. and Tortorella, D. Discrete-time dynamic graph               on Oversmoothing in Graph Neural Networks. arXiv
+ echo state networks. Neurocomputing, 496(C):85–95, jul                  preprint arXiv:2303.10993, 2023.
+ 2022. ISSN 0925-2312. doi: 10.1016/j.neucom.2022.05                   Seo, Y., Defferrard, M., Vandergheynst, P., and Bresson, X.
+ .001.                                                                   Structured sequence modeling with graph convolutional
+                                                                         recurrent networks. In 25th International Conference on
+Miglior, L., Tolloso, M., Gravina, A., and Bacciu, D. Can
+                                                                         Neural Information Processing, ICONIP, pp. 362–373.
+ you hear me now? a benchmark for long-range graph
+                                                                         Springer, 2018.
+ propagation. In The Fourteenth International Conference
+ on Learning Representations, 2026. URL https://op                     Shang, C., Chen, J., and Bi, J. Discrete graph structure
+ enreview.net/forum?id=DgkWFPZMPp.                                       learning for forecasting multiple time series. In Inter-
+                                                                         national Conference on Learning Representations, 2021.
+Miller, J. and Hardt, M. Stable recurrent models. In Interna-            URL https://openreview.net/forum?id=
+ tional Conference on Learning Representations (ICLR),                   WEHSlH5mOk.
+ 2019.
+                                                                       Shao, Z., Zhang, Z., Wang, F., and Xu, Y. Pre-training
+Oono, K. and Suzuki, T. Graph Neural Networks Exponen-                   enhanced spatial-temporal graph neural network for mul-
+  tially Lose Expressive Power for Node Classification. In               tivariate time series forecasting. In KDD ’22: The 28th
+  International Conference on Learning Representations,                  ACM SIGKDD Conference on Knowledge Discovery and
+  2020. URL https://openreview.net/forum                                 Data Mining, Washington, DC, USA, August 14 - 18,
+  ?id=S1ldO2EFPr.                                                        2022, pp. 1567–1577. ACM, 2022.
+
+Pareja, A., Domeniconi, G., Chen, J., Ma, T., Suzumura,                Shi, D., Han, A., Lin, L., Guo, Y., and Gao, J. Exposition
+  T., Kanezashi, H., Kaler, T., Schardl, T. B., and Leiser-              on over-squashing problem on GNNs: Current Methods,
+  son, C. E. EvolveGCN: Evolving Graph Convolutional                     Benchmarks and Challenges, 2023.
+  Networks for Dynamic Graphs. In Proceedings of the                   Shi, Y., Huang, Z., Feng, S., Zhong, H., Wang, W., and
+  Thirty-Fourth AAAI Conference on Artificial Intelligence,              Sun, Y. Masked Label Prediction: Unified Message
+  2020.                                                                  Passing Model for Semi-Supervised Classification. In
+                                                                         Proceedings of the Thirtieth International Joint Confer-
+Pascanu, R., Mikolov, T., and Bengio, Y. On the difficulty
+                                                                         ence on Artificial Intelligence, IJCAI-21, pp. 1548–1554.
+  of training recurrent neural networks, 2013.
+                                                                         International Joint Conferences on Artificial Intelligence
+Rampášek, L., Galkin, M., Dwivedi, V. P., Luu, A. T., Wolf,            Organization, 8 2021. doi: 10.24963/ijcai.2021/214.
+  G., and Beaini, D. Recipe for a General, Powerful, Scal-             Shirzad, H., Velingker, A., Venkatachalam, B., Sutherland,
+  able Graph Transformer. Advances in Neural Information                 D. J., and Sinop, A. K. Exphormer: Sparse transform-
+  Processing Systems, 35, 2022.                                          ers for graphs. In International Conference on Machine
+                                                                         Learning, pp. 31613–31632. PMLR, 2023.
+Revay, M. and Manchester, I. R. Contracting implicit re-
+  current neural networks: Stable models with improved                 Smola, A. J. and Schölkopf, B. A tutorial on support vector
+  trainability. In Proceedings of the 2nd Conference on                  regression. Statistics and Computing, 14(3):199–222,
+  Learning for Dynamics and Control, pp. 393–403. PMLR,                  Aug 2004. ISSN 1573-1375. doi: 10.1023/B:STCO.000
+  2020.                                                                  0035301.49549.88.
+
+                                                                  13
+                                       Adaptive Memory Retention in Dynamic Graphs
+
+Sofianos, T., Sampieri, A., Franco, L., and Galasso, F. Space-          In Chaudhuri, K. and Salakhutdinov, R. (eds.), Proceed-
+  time-separable graph convolutional network for pose fore-             ings of the 36th International Conference on Machine
+  casting. arXiv preprint arXiv:2110.04573, 2021.                       Learning, volume 97 of Proceedings of Machine Learn-
+                                                                        ing Research, pp. 6861–6871. PMLR, 09–15 Jun 2019a.
+Sontag, E. Smooth stabilization implies coprime factoriza-
+  tion. IEEE Transactions on Automatic Control, 34(4):                Wu, Z., Pan, S., Long, G., Jiang, J., and Zhang, C. Graph
+  435–443, 1989. doi: 10.1109/9.28018.                                 wavenet for deep spatial-temporal graph modeling. In
+                                                                       Proceedings of the 28th International Joint Conference on
+Southern, J., Di Giovanni, F., Bronstein, M. M., and                   Artificial Intelligence, IJCAI’19, pp. 1907–1913. AAAI
+  Lutzeyer, J. F. Understanding virtual nodes: Oversquash-             Press, 2019b. ISBN 9780999241141.
+  ing and node heterogeneity. In The Thirteenth Interna-
+  tional Conference on Learning Representations, 2025.                Wu, Z., Pan, S., Long, G., Jiang, J., Chang, X., and Zhang,
+  URL https://openreview.net/forum?id=                                 C. Connecting the dots: Multivariate time series fore-
+  NmcOAwRyH5.                                                          casting with graph neural networks. In Proceedings of
+                                                                       the 26th ACM SIGKDD International Conference on
+Sutskever, I., Vinyals, O., and Le, Q. V. Sequence to se-              Knowledge Discovery & Data Mining, KDD ’20, pp.
+  quence learning with neural networks. In Proceedings                 753–763. Association for Computing Machinery, 2020.
+  of the 28th International Conference on Neural Infor-                ISBN 9781450379984. doi: 10.1145/3394486.3403118.
+  mation Processing Systems, volume 2 of NIPS’14, pp.
+  3104–3112, Cambridge, MA, USA, 2014. MIT Press.                     Ying, C., Cai, T., Luo, S., Zheng, S., Ke, G., He, D., Shen, Y.,
+                                                                        and Liu, T.-Y. Do transformers really perform badly for
+Taheri, A. and Berger-Wolf, T. Predictive temporal embed-               graph representation? Advances in Neural Information
+  ding of dynamic graphs. In Proceedings of the 2019                    Processing Systems, 34:28877–28888, 2021.
+  IEEE/ACM International Conference on Advances in
+  Social Networks Analysis and Mining, ASONAM ’19,                    Yu, B., Yin, H., and Zhu, Z. Spatio-temporal graph convo-
+  pp. 57–64. Association for Computing Machinery, 2020.                 lutional networks: a deep learning framework for traffic
+  ISBN 9781450368681. doi: 10.1145/3341161.3342872.                     forecasting. In Proceedings of the 27th International
+                                                                        Joint Conference on Artificial Intelligence, IJCAI’18, pp.
+Topping, J., Di Giovanni, F., Chamberlain, B. P., Dong, X.,             3634–3640. AAAI Press, 2018. ISBN 9780999241127.
+  and Bronstein, M. M. Understanding over-squashing and
+  bottlenecks on graphs via curvature. In International               Zhang, X., Chen, X., Tang, H., Wu, Y., Shen, H., and
+  Conference on Learning Representations, 2022. URL                     Li, J. Adpstgcn: Adaptive spatial–temporal graph con-
+  https://openreview.net/forum?id=7Umj                                  volutional network for traffic forecasting. Knowledge-
+  RGzp-A.                                                               Based Systems, 301:112295, 2024. ISSN 0950-7051. doi:
+                                                                        https://doi.org/10.1016/j.knosys.2024.112295.
+Trenta, A., Gravina, A., and Bacciu, D. Sonar: Long-range
+  graph propagation through information waves. In Bel-                Zhao, L., Song, Y., Zhang, C., Liu, Y., Wang, P., Lin, T.,
+  grave, D., Zhang, C., Lin, H., Pascanu, R., Koniusz, P.,              Deng, M., and Li, H. T-GCN: A Temporal Graph Convo-
+  Ghassemi, M., and Chen, N. (eds.), Advances in Neural                 lutional Network for Traffic Prediction. IEEE Transac-
+  Information Processing Systems, volume 38, pp. 145054–                tions on Intelligent Transportation Systems, 21(9):3848–
+  145087. Curran Associates, Inc., 2025. URL https:                     3858, 2020. doi: 10.1109/TITS.2019.2935152.
+  //proceedings.neurips.cc/paper_files
+                                                                      Zheng, C., Fan, X., Wang, C., and Qi, J. Gman: A graph
+  /paper/2025/file/d5aacfaffff63c4d9d7
+                                                                        multi-attention network for traffic prediction. Proceed-
+  d139f24530ee5-Paper-Conference.pdf.
+                                                                        ings of the AAAI Conference on Artificial Intelligence, 34
+Vorontsov, E., Trabelsi, C., Kadoury, S., and Pal, C. On                (01):1234–1241, Apr. 2020. doi: 10.1609/aaai.v34i01.54
+  orthogonality and learning recurrent networks with long               77.
+  term dependencies. In Proceedings of the 34th Inter-                Zheng, T., Feng, Z., Zhang, T., Hao, Y., Song, M., Wang,
+  national Conference on Machine Learning (ICML), vol-                  X., Wang, X., Zhao, J., and Chen, C. Transition propaga-
+  ume 70, pp. 3570–3578. PMLR, 2017.                                    tion graph neural networks for temporal networks. IEEE
+Willems, J. C. Dissipative dynamical systems part i: General            Transactions on Neural Networks and Learning Systems,
+ theory. Archive for Rational Mechanics and Analysis, 45                35(4):4567–4579, 2024. doi: 10.1109/TNNLS.2022.322
+ (5):321–351, 1972.                                                     0548.
+
+Wu, F., Souza, A., Zhang, T., Fifty, C., Yu, T., and Wein-
+ berger, K. Simplifying Graph Convolutional Networks.
+
+                                                                 14
+                                       Adaptive Memory Retention in Dynamic Graphs
+
+A. Proofs
+A.1. Jacobian Derivation and Spectral Properties
+In this section, we formally derive the Jacobians for the continuous and discrete dynamics of LAMP and analyze the spectral
+properties of the neural vector field. We proceed in two steps: we first analyze the purely conservative variant of our LAMP
+obtained from Equation (2), and then the full version (i.e., Equation (7)), which incorporates the learnable diagonal damping
+Γ. These results serve as the foundation for the sensitivity and stability proofs presented in the subsequent sections.
+Let h = vec(H(t)) ∈ Rnd denote the vectorized latent state at time t, where we omit the time dependence for notational
+simplicity. Throughout the derivation, we use the identity vec(AXB) = (B⊤ ⊗ A) vec(X), where ⊗ represents the
+Kronecker product.
+
+A.1.1. JACOBIAN OF THE C ONSERVATIVE BACKBONE
+We first consider the purely conservative vector field defined in Equation (2). Substituting the spatial operators S and K
+from Equations (3) and (4) into Equation (2), the dynamics can be written as:
+
+                                Ḣ = σ HWsk − Asym HVsk + β(Arw − A⊤
+                                                                                        
+                                                                              rw )HZsym .                              (15)
+
+Applying the vectorization operator yields:
+                                                                                         
+                                    ⊤               ⊤
+                                                      ⊗ Asym h + β Z⊤                 ⊤
+                                                             
+                       ḣ = σ Wsk     ⊗ In h − Vsk                     sym ⊗ (Arw − Arw ) h
+                                                                                      
+                                     ⊤            ⊤
+                          = σ (Wsk     ⊗ In ) − (Vsk ⊗ Asym ) + β(Z⊤              ⊤
+                                                                   sym ⊗ (Arw − Arw )) h .                                 (16)
+
+We identify the total skew-symmetric weight matrix Msk that aggregates the channel mixing and spatial diffusion compo-
+nents:
+                                      ⊤             ⊤
+                                                      ⊗ Asym +β Z⊤                   ⊤
+                                                                                       
+                             Msk = Wsk   ⊗ In − Vsk                  sym ⊗ Arw − Arw .                            (17)
+                                    | {z }        |   {z     }     |         {z        }
+                                      Channel Mixing   Symmetric Diffusion   Antisymmetric Diffusion
+
+Since Msk is a sum of skew-symmetric matrices (recalling that Wsk , Vsk are skew-symmetric and Zsym is symmetric), it
+satisfies M⊤
+           sk = −Msk . The dynamics thus simplify to ḣ = σ(Msk h), and the Jacobian of the conservative vector field is
+obtained via the chain rule:
+                                                        ∂ ḣ
+                                           Jcons
+                                            Fθ (h) =         = D(h)Msk ,                                           (18)
+                                                        ∂h
+where D(h) = diag(vec(σ ′ (H))) contains the non-negative scalar derivatives of the activation function. As shown in
+(Gravina et al., 2025a), the product between D(h) and Msk ensures
+
+                                                        Re(λ(Jcons
+                                                              Fθ )) = 0.                                                   (19)
+
+This spectral property guarantees non-dissipativity, thus trajectories neither contract nor expand exponentially, so information
+injected at any time is preserved as it propagates through the latent state. This conservative behavior is the building block on
+top of which the adaptive damping is introduced.
+
+A.1.2. JACOBIAN WITH A DAPTIVE DAMPING
+We now extend the derivation to the full vector field in Equation (7), which includes the learnable diagonal matrix Γ.
+Repeating the substitution of S and K and the vectorization step, the dynamics become
+                                                                                                
+                                 ⊤            ⊤
+                  ḣ = σ (Wsk      ⊗ In ) − (Vsk ⊗ Asym ) + β(Z⊤                 ⊤
+                                                                 sym ⊗ (Arw − Arw )) − (Γ ⊗ In ) h .              (20)
+
+Reusing the skew-symmetric matrix Msk from Equation (17), we define the total linear coupling matrix M as the sum of the
+conservative skew-symmetric term and the dissipative diagonal damping:
+
+                                                       M = Msk − Γ ⊗ In .                                                  (21)
+
+                                                                 15
+                                      Adaptive Memory Retention in Dynamic Graphs
+
+The dynamics simplify to ḣ = σ(Mh). Therefore the Jacobian of the full continuous vector field is
+                                            ∂ ḣ
+                                   JFθ (h) =     = D(h)M = D(h)(Msk − Γ ⊗ In ).                                         (22)
+                                            ∂h
+Here, D(h) = diag(vec(σ ′ (H))) contains the non-negative scalar derivatives of the activation function, as in Section A.1.1.
+A key property of this formulation is the explicit control over the spectrum of JFθ induced by Γ. Let λ ∈ C be an eigenvalue
+of JFθ at any state h. As shown in Section A.1.1, the skew-symmetric contribution D(h)Msk alone places the spectrum
+on the imaginary axis. The diagonal term −D(h)(Γ ⊗ In ) shifts this spectrum into the left half-plane by a channel-wise
+amount proportional to the entries of Γ weighted by the activation derivatives:
+                                                                        
+                                     −1 ≤ Re(λ(JFθ )) ≤ − min σk′ · λmin (Γ) ≤ 0.                                       (23)
+                                                                   k
+
+
+Complementary to the continuous flow, the Jacobian of the discrete jump map Gϕ in Equation (5) is linear:
+                                                        ∂ vec(H(t+
+                                                                 k ))  1
+                                               JG ϕ =                 = Ind .                                           (24)
+                                                        ∂ vec(H(t−
+                                                                 k ))  ξ
+
+A.2. Adaptive Memory Retention
+Theorem A.1 (Adaptive Memory Retention). Let G = Γ ⊗ In . The instantaneous rate of change of LAMP, µ2 (JFθ ), is
+strictly bounded by:
+                                  µ2 (JFθ ) ≤ ν(h) − min ([D(h)]ii [G]ii ) ,                                (25)
+                                                               i
+where the coupling expansion rate ν(h) is defined by the symmetric interaction between the activation derivatives and the
+mixing matrix:                                                                
+                                                       D(h)Msk − Msk D(h)
+                                       ν(h) = λmax                               .                                    (26)
+                                                                 2
+Consequently, strict contraction (µ2 < 0) is guaranteed whenever the dissipation is stronger than the expansion rate.
+
+Proof. We compute the symmetric part of the Jacobian JFθ = D(h)(Msk − Γ ⊗ In ). For brevity, let G = Γ ⊗ In .
+                           JF θ + J ⊤
+                                    Fθ    1
+                                             (D(h)Msk − D(h)G) + (D(h)Msk − D(h)G)⊤
+                                                                                                  
+                                        =
+                                 2        2                                                                             (27)
+                                          1                              ⊤            ⊤
+                                                                                             
+                                        =    D(h)Msk − D(h)G + Msk D(h) − G D(h) .
+                                          2
+Using the properties that D(h) and G are diagonal matrices, while Msk is skew-symmetric:
+                              JF θ + J ⊤
+                                       Fθ    1                                               
+                                          =     D(h)Msk − D(h)G − Msk D(h) − GD(h)
+                                   2         2
+                                             1                                      
+                                                                                                                        (28)
+                                          =     D(h)Msk − Msk D(h) − 2D(h)G
+                                             2
+                                             1                         
+                                          =     D(h)Msk − Msk D(h) − D(h)G.
+                                             2
+Substituting this back into the logarithmic norm definition µ2 (JFθ ) and applying the sub-additivity property µ2 (A + B) ≤
+µ2 (A) + µ2 (B):
+                                                                                    
+                                                 D(h)Msk − Msk D(h)
+                             µ2 (JFθ ) = λmax                             − D(h)G
+                                                            2
+                                                                                                                      (29)
+                                                 D(h)Msk − Msk D(h)
+                                       ≤ λmax                               + λmax (−D(h)G) .
+                                                            2
+Identifying the first term as the coupling expansion ν(h) and the second term as the negative of the minimum dissipation
+(using λmax (−A) = −λmin (A) for diagonal A):
+                                         µ2 (JFθ ) ≤ ν(h) − min ([D(h)]ii [G]ii ) .                                     (30)
+                                                               i
+
+
+
+
+                                                             16
+                                       Adaptive Memory Retention in Dynamic Graphs
+
+A.3. Boundedness and Stability
+Proposition A.2 (Global Boundedness). Assume bounded inputs such that supt ∥X(t)∥F ≤ B and a fixed sampling
+interval ∆t ≈ ϵL. Let ω = suph µ2 (JFθ ) be the maximum logarithmic norm of the vector field over the sequence. If the
+memory normalization satisfies the stability condition ξ > eωϵL , the latent state H(t) remains globally bounded as t → ∞,
+satisfying:
+                                                                    µ∥U∥F B
+                                              lim sup ∥H(t)∥F ≤                .                                       (31)
+                                                t→∞                 ξ − eωϵL
+
+Proof. By the Coppel’s Inequality (Coppel, 1965), for any continuous interval [tk−1 , tk ), the state magnitude evolves
+according to the logarithmic norm of the Jacobian JFθ . Given ω = suph µ2 (JFθ ), the growth is bounded by:
+
+                                              ∥H(t−
+                                                  k )∥F ≤ e
+                                                           ωϵL
+                                                               ∥H(t+
+                                                                   k−1 )∥F .                                              (32)
+
+The stability of the system is determined by the interplay between this continuous evolution and the discrete normalization ξ
+applied at each impulse. We define the recurrence for the post-jump state magnitude yk = ∥H(t+       k )∥F . Substituting the
+continuous growth bound into the discrete jump equation:
+
+                                 1                       1            µ∥U∥F
+                                   H(t−                 ≤ ∥H(t−
+                                                    
+                         yk =         k ) + µUX(tk )          k )∥F +       ∥X(tk )∥F
+                                 ξ                    F  ξ              ξ
+                                                                                                                          (33)
+                                                                eωϵL        µ∥U∥F
+                                                              ≤      yk−1 +       B.
+                                                                 ξ            ξ
+
+Let ρ = ξ −1 eωϵL denote the contraction factor. The condition ξ > eωϵL implies ρ < 1, establishing a contractive recurrence
+relation. Summing the resulting geometric series for k → ∞, we obtain:
+                                                           µ∥U∥F B         µ∥U∥F B
+                                                              ξ               ξ
+                                            lim sup yk ≤               =        ωϵL .                                     (34)
+                                             k→∞            1−ρ            1− eξ
+
+Multiplying the numerator and denominator by ξ yields the final bound:
+
+                                                                      µ∥U∥F B
+                                              lim sup ∥H(t)∥F ≤                .                                          (35)
+                                                t→∞                   ξ − eωϵL
+
+
+
+A.4. Sensitivity Bound
+Theorem A.3 (Sensitivity Bound). Let [s, t] ⊆ [t1 , tT ] be an arbitrary sub-interval of the input sequence times and let
+s ≤ ti , . . . , tj ≤ t ∈ T be the discrete times at which impulses occur in the interval. Then, the LAMP sensitivity of node v
+with respect to node u is bounded by:
+
+                                          ∂hv (t)
+                                                   ≤ ξ −(j−i+1) (cσ wd)t−s Ψuv .                                          (36)
+                                          ∂hu (s) 2 |         {z         } |{z}
+                                                                   model         topology
+
+
+Here, cσ is the Lipschitz constant of the activation σ and w ∈ R is the maximal entry-value over all weight matrices. The
+matrix Ψ ∈ Rn×n is the chain multiplication of each message passing matrix adopted at impulse times:
+                                                           
+                                                   i+1
+                                            t−t
+                                                   Y
+                                     Ψ = Sj+1j        S∆t
+                                                        k
+                                                           k
+                                                              Stii −s ,
+                                                   k=j
+                                                                                    
+                                                                                   ⊤
+                                    Sk = I + Asym (tk ) + β Arw (tk ) − (Arw (tk )) .
+
+                                                              17
+                                          Adaptive Memory Retention in Dynamic Graphs
+
+Proof. By applying the chain rule over the sequence of impulse times ti , . . . , tj in the interval [s, t], we express this
+derivative as a product of Jacobians across continuous flows and discrete updates. To capture the total node-to-node
+influence, we sum over all possible sequences of intermediate nodes pk through the network:
+                                                                                         
+                                                            i+1
+                                                            Y ∂hp (t+ ) ∂hp (t− )                      −
+                         ∂hv (t)       X ∂hv (t)
+                                                                   k   k        k    k     ∂hpi (ti )
+                                 =                    +
+                                                          
+                                                                       −             +
+                        ∂hu (s) p ,...,p ∂hpj (tj )             ∂hpk (tk ) ∂hpk−1 (tk−1 ) ∂hu (s)
+                                      j      i             k=j
+                                                                                                                      (37)
+                                                            i+1                     −                −
+                                       X ∂hv (t)            Y               ∂hpk
+                                                                                 (t k )     ∂hp i
+                                                                                                  (t i  )
+                                 =                         [JGϕ ]pk pk                   
+                                     p ,...,p
+                                          j
+                                               ∂hpj (t+
+                                                i     j )         k=j
+                                                                          ∂hpk−1 (t+k−1 )
+                                                                                             ∂hu (s)
+
+
+We analyze the discrete and continuous components of this sum separately. First, at each impulse time tk , we use the
+Jacobian of the impulse map of Equation (24), which is diagonal. This implies that the jumps do not mix information
+between nodes, but simply scale the gradients uniformly by ξ −1 , independently of any node.
+Second, for any continuous interval (ta , tb ) between impulses, we re-use the structural bound from (Gravina et al., 2025a),
+noting that we have constant residual and aggregation terms ca = cb = 1. The sensitivity between intermediate nodes p and
+q is bounded by the corresponding entry in the structural operator S:
+                            ∂hp (tb )
+                                        ≤ (cσ wd)tb −ta [Stb −ta ]pq ,                                                               (38)
+                            ∂hq (ta ) 2
+                                                                                    tb −ta 
+                                                 tb −ta                              ⊤
+                                        = (cσ wd)           I + Asym + β Arw − (Arw )                            .
+                                                                                                            pq
+
+
+Substituting the impulse Jacobian from Equation (24) and the structural flow bounds from Equation (38) back into the chain
+rule expansion, we proceed to bound the total sum. We apply the triangle inequality to the sum over all intermediate nodes
+pk ∈ V. We perform the algebraic simplification in steps, first grouping the scalar constants and then factoring them out of
+the node summation:
+                               X 1                                i+1
+                                                                    Y 1                                 
+       ∂hv (t)       X                                  t−t                                                           ti −s ti −s
+                  ≤        ···            (cσ wd)t−tj [Sj+1j ]vpj            (cσ wd)∆t [S∆t    ]
+                                                                                            k pk pk−1 (cσ wd)              [Si ]pi u
+       ∂hu (s) 2                       ξ                                   ξ
+                    pj ∈V      pi ∈V                                k=j
+                                                                                              
+                               X 1 i+1     Y1                      i+1                                                                
+                                                                                                          t−t
+                     X                                             Y
+                  =        ···                   (cσ wd)t−tj         (cσ wd)∆t (cσ wd)ti −s  [Sj+1j ]vpj . . . [Stii −s ]pi u
+                                        ξ      ξ
+                    pj ∈V      pi ∈V       k=j                     k=j
+                                                                                                                                      
+                          i+1
+                       1  Y    1                  P                X        X        t−t                                  ti −s
+                  =                  (cσ wd)t−tj + ∆t+ti −s              ···       [Sj+1j ]vpj . . . [S∆t
+                                                                                                         k ]pk pk−1 . . . [Si      ]pi u 
+                       ξ       ξ
+                         k=j                                         pj ∈V     pi ∈V
+                                                                                                                         
+                                                      X         X t−t
+                                                                                                              ti −s
+                  = ξ −1 · ξ −(j−i) (cσ wd)t−s              ···      [Sj+1j ]vpj . . . [S∆t
+                                                                                          k ]pk pk−1 . . . [Si      ]pi u 
+                                                          pj ∈V       pi ∈V
+                                                                                
+                                                              i+1
+                                                    t−t
+                                                              Y
+                   = ξ −(j−i+1) (cσ wd)t−s Sj+1j ·                S∆t
+                                                                     k
+                                                                         · Stii −s 
+                                                            k=j
+                                                                                    vu
+                        −(j−i+1)          t−s
+                   =ξ              (cσ wd)      [Ψ]vu .                                                                              (39)
+This confirms the bound stated in the theorem.
+
+B. Additional Results and Comparisons
+In this section, we provide empirical verification of the theoretical properties derived in Section 2.3, specifically the Adaptive
+Retention (Theorem 2.1) and Input-to-State Stability (Proposition 2.2). We first demonstrate that the eigenvalues of the
+Jacobian fall in the stable left half of the plane, and then we conduct three distinct analyses to demonstrate how LAMP
+manages the trade-off between stability and memory capacity in practice.
+
+                                                                        18
+                                                                          Adaptive Memory Retention in Dynamic Graphs
+
+  B.1. Spectral Analysis of LAMP
+  We provide an extended analysis of the properties induced by the definition of LAMP by studying the spectrum of the
+  model’s Jacobian. Specifically, we take the best weights of LAMP after training on ChickenPox, and plot the Jacobian
+  eigenvalues at the first three snapshots of the sequence in Figure 2.
+
+                 8                              max Re(λ) = −1.86e − 06
+                                                                                              8                                                                        8
+                                                                                                                              max Re(λ) = −0.000166                                                max Re(λ) = −2.95e − 05
+
+                 6                                                                            6                                                                        6
+
+                 4                                                                            4                                                                        4
+
+                 2                                                                            2                                                                        2
+
+
+Imaginary Part                                                               Imaginary Part                                                           Imaginary Part
+                 0                                                                            0                                                                        0
+
+                 2                                                                            2                                                                        2
+                 4                                                                            4                                                                        4
+                 6                                                                            6                                                                        6
+                 8                                                                            8                                                                        8
+                     0.4      0.3        0.2           0.1          0.0                           0.4       0.3         0.2         0.1         0.0                        0.4       0.3     0.2          0.1          0.0
+                                    Real Part                                                                     Real Part                                                            Real Part
+                           (a) 1st snapshot                                                             (b) 2nd snapshot                                                         (c) 3rd snapshot
+                       Figure 2. Evolution of LAMP’s Jacobian eigenvalues across the first three snapshots on the ChickenPox dataset.
+
+
+  The figure displays all Jacobian’s eigenvalues. This visually confirms that they strictly reside in the stable left-half plane.
+  Furthermore, the figure shows that the real parts of the eigenvalues, which govern stability and adaptive memory retention,
+  are bounded below by −0.5. This lower bound directly correlates with the theory in Equation (23) and the learned values of
+  the diagonal damping matrix Γ (0.6194 on average).
+
+  B.2. Global Stability and Boundedness
+  We quantify the adaptability of the dissipative mechanism to the task via the stability ratio Rt , defined as the competition
+  between the instantaneous rate of expansion or contraction (i.e., the logarithmic norm of the Jacobian µ2 (JFθ )) and the
+  discrete memory normalization ξ:
+                                                          eµ2 (JFθ (h(t)))ϵL
+                                                    Rt =                     .                                             (40)
+                                                                  ξ
+  The condition Rt < 1 implies strict linear contraction, a sufficient condition for stability that typically entails expo-
+  nential memory decay. Conversely, Rt ≳ 1 indicates a regime where linear stability is violated locally to preserve
+  information. We validate these distinct operating modes by comparing the inferred dynamics on a real-world task, Chick-
+  enPox, against a chosen task requiring long-range dependency modeling by design, namely the three-colors setting of
+  ColoredLeafCounting with T = 400. We show that instability arises when the ratio increases over time.
+  As illustrated in Figure 3, the model exhibits a sharp phase transition depending on the task. On the ChickenPox dataset
+  (Figure 3a), the system maintains a contractive profile with Rt ≈ 0.65, since the contraction is stronger than the expansion.
+  This confirms that, when needed, the model defaults to a controlled, contractive dynamic capable of filtering out irrelevant
+  data. In contrast, for the long-range task (Figure 3b), the dynamics shift into a conservation regime. Here, conservation
+  refers to a state where the model minimizes internal dissipation to sustain the hidden state magnitude near its contractive
+  boundary (Rt ≲ 1), effectively building up relevant information. The system relies on its nonlinearities to dampen internal
+  expansion, preserving the hidden state’s information across the sequence without requiring the dynamics to be strictly
+  contractive. This balance ensures that memory remains persistent yet stable, showcasing Γ’s ability to adapt the system’s
+  dissipation to the temporal demands of the task.
+  To ensure that operating in this conservation regime does not compromise global stability, we verify the Input-to-State
+  Stability (ISS) property discussed in Proposition 2.2. ISS requires that the system’s state magnitude ∥H(∞)∥F remains
+  bounded by a function of the constant input magnitudes ∥X(tk )∥F . We simulate the system response when perturbing each
+  input at impulse time tk by a factor α ∈ [1, 50]. Figure 4 shows the linear relationship between the controlled perturbation of
+
+                                                                                                                  19
+                                                                   Adaptive Memory Retention in Dynamic Graphs
+
+                                      Conservation (Rt > 1)           Limit       Rt                                                 Conservation (Rt > 1)         Limit          Rt
+                                      Contraction (Rt < 1)                                                                           Contraction (Rt < 1)
+                      1.2                                                                                          1.2
+
+
+
+Ratio Rt = e ω²L /ξ                                                                          Ratio Rt = e ω²L /ξ
+                      0.9                                                                                          0.9
+                      0.6                                                                                          0.6
+                      0.3                                                                                          0.3
+                      0.0                                                                                          0.0
+                                0       80         160        240         320     400                                    0             80         160        240        320        400
+                                                    Time Step t                                                                                   Time Step t
+                                            (a) Contractive Regime                                                                      (b) Conservative Regime
+Figure 3. (a) On the ChickenPox dataset, the model maintains a safe stability ratio (Rt ≈ 0.65), actively dissipating history to prioritize
+recent signal. (b) On the the three-colors setting of ColoredLeafCounting (i.e., a long-range task), the model reaches a state
+preserving information in its memory (Rt ≳ 1) without exploding.
+
+
+                                        Peak supkH(t)k F      Terminal kH(T)k F                                                         Peak supkH(t)k F      Terminal kH(T)k F
+                                               t                                                                                              t
+                                2                                                                                                4
+                      ×10                                                                                                ×10
+                                                                                                              1.00
+                 4                                                                                            0.75
+kH(t)k F                                                                                     kH(t)k F         0.50
+                 2
+                                                                                                              0.25
+                 0                                                                                            0.00
+                            0          10          20         30          40      50                                         0          10         20        30            40      50
+                                              Input Scaling Factor α                                                                         Input Scaling Factor α
+(a) Input-to-State Stability of LAMP on the ChickenPox dataset.                              (b) Input-to-State Stability of LAMP on the three-colors
+                                                                                             ColoredLeafCounting task with T = 400.
+                                Figure 4. ISS of LAMP on two selected datasets, i.e., ChickenPox and the three-colors ColoredLeafCounting.
+
+
+the input signal and the magnitude of the hidden state at the final timestep of each sequence, as expected from Equation (13).
+In Figure 4a, we observe that system contraction causes the latent state to reach its maximum magnitude at an intermediate
+timestep, rather than at the final step. In contrast, Figure 4b suggests that LAMP integrates information until the sequence
+concludes, given that ∥H(400)∥F exhibits peak magnitude at that point.
+This empirical evidence shows that our model learns to maintain its latent state magnitude bounded. In particular, LAMP
+exhibits a bounded growth rate (measured by µ(JFθ )) in tasks having a different nature. Moreover, this analysis showed that
+our model satisfies the ISS property, even under large perturbations to the input features.
+Lastly, we observe that in all the experiments in Section 4 we restricted our search to ξ ∈ {1, 2} to to ensure system stability,
+avoiding ξ < 1 to prevent energy amplification.
+
+B.3. Runtimes
+We analyze the training and inference runtimes of LAMP compared to other methods by collecting the mean and standard
+deviation of execution times over 10 selected epochs on the ColoredLeafCounting task, restricted to the three-color
+setting (refer to Table 10 for graph size details). For computational fairness, all models are evaluated on a single NVIDIA
+V100 GPU with a fixed batch size of 64 to assess how runtime scales with increasing sequence length T . The first epoch is
+excluded to ensure that GPU memory allocation overhead is not counted in the statistics. As shown in Table 7, we observe
+distinct trade-offs between computational efficiency and predictive performance across the evaluated methods.
+Regarding computational efficiency, DynGESN, EvolveGCN-O, and EvolveGCN-H consistently demonstrate the lowest
+
+                                                                                        20
+                                        Adaptive Memory Retention in Dynamic Graphs
+
+training and inference latencies across all sequence lengths (T ). These methods effectively minimize the computational
+overhead, likely due to their lighter architectural designs. Our proposed LAMP immediately follows the fastest models,
+aligning closely with A3T-GCN and T-GCN; it scales linearly with sequence length but remains significantly faster than the
+heavier recurrent baselines like DCRNN, GC-LSTM, and GCRN-GRU.
+However, the advantages of the fastest models diminish when analyzing predictive accuracy. While DynGESN provides the
+fastest execution, it fails to capture the complex temporal dynamics required for this task, resulting in high MSE scores
+comparable to the lower-performing baselines. In contrast, LAMP achieves a massive reduction in error, outperforming the
+second-best method (DCRNN) by a substantial margin in terms of Test MSE (for instance, 0.057 vs. 1.283 at T = 200).
+Furthermore, LAMP achieves this superior performance while requiring approximately one-third of the training time
+of DCRNN (10.86s vs. 29.71s at T = 200). This indicates that LAMP offers the most favorable balance, delivering
+state-of-the-art accuracy without the prohibitive computational costs associated with other state-of-the-art models.
+
+Table 7.      Mean and standard deviation of the training and inference runtime (seconds) and obtained MSE on the
+ColoredLeafCounting task for the three-color setting. All metrics are shown by increasing sequence length T . First, second, and
+third best results are color-coded, for each metric.
+
+                                                                         Sequence Length
+                       Metrics             Method
+                                                           T = 200          T = 400          T = 600
+                       Epoch Time (s)                     11.35 ± 0.33     25.17 ± 1.49    35.36 ± 2.80
+                       Inf. Time (s)      A3T-GCN         1.14 ± 0.01       2.53 ± 0.23     3.52 ± 0.27
+                       Test MSE                          1.304 ± 0.009    1.003 ± 0.002    0.836 ± 0.003
+                       Epoch Time (s)                    29.71 ± 0.92     58.46 ± 3.57     84.75 ± 0.36
+                       Inf. Time (s)       DCRNN          2.24 ± 0.02      4.60 ± 0.38      6.58 ± 0.01
+                       Test MSE                          1.283 ±0.023     0.811 ±0.177     0.675 ±0.043
+                       Epoch Time (s)                     6.03 ±0.29       12.46 ±0.70      18.36 ±0.92
+                       Inf. Time (s)      DynGESN         0.74 ±0.05        1.52 ±0.11       2.24 ±0.13
+                       Test MSE                          1.303 ± 0.008    1.010 ± 0.008    0.838 ± 0.002
+                       Epoch Time (s)                     8.44 ±0.15       16.58 ±0.32      25.74 ±0.36
+                       Inf. Time (s)     EvolveGCN-H      1.03 ±0.00        2.00 ±0.03       3.13 ±0.03
+                       Test MSE                          1.305 ± 0.017    0.991 ± 0.000    0.868 ± 0.001
+                       Epoch Time (s)                     7.49 ±0.36       13.91 ±0.84      25.69 ±1.12
+                       Inf. Time (s)     EvolveGCN-O      0.87 ±0.06        1.63 ±0.11       2.96 ±0.18
+                       Test MSE                          1.307 ± 0.018    0.991 ±0.000     0.868 ± 0.001
+                       Epoch Time (s)                     19.36 ± 0.37     32.99 ± 0.45    53.87 ± 3.84
+                       Inf. Time (s)      GC-LSTM         1.90 ± 0.01       3.18 ± 0.01     5.32 ± 0.52
+                       Test MSE                          1.293 ± 0.020    1.004 ± 0.013    0.837 ± 0.004
+                       Epoch Time (s)                     12.89 ± 0.24     38.15 ± 0.79    57.33 ± 1.67
+                       Inf. Time (s)     GCRN-GRU         1.45 ± 0.01       3.83 ± 0.07     5.70 ± 0.05
+                       Test MSE                          1.303 ± 0.003    1.003 ± 0.010    0.830 ±0.017
+                       Epoch Time (s)                    25.54 ± 0.80      47.43 ± 0.77    46.92 ± 0.61
+                       Inf. Time (s)     GCRN-LSTM        2.52 ± 0.19       4.61 ± 0.03     5.11 ± 0.08
+                       Test MSE                          1.248 ±0.078     1.012 ± 0.008    0.837 ± 0.002
+                       Epoch Time (s)                     11.06 ± 0.42     22.93 ± 1.82    32.25 ± 0.53
+                       Inf. Time (s)        T-GCN         1.15 ± 0.07       2.34 ± 0.23     3.38 ± 0.23
+                       Test MSE                          1.307 ± 0.010    1.004 ± 0.005    0.838 ± 0.002
+                       Epoch Time (s)                    10.86 ± 0.16     21.59 ± 0.25     31.80 ± 0.12
+                       Inf. Time (s)      LAMP (our)      1.18 ± 0.02      2.33 ± 0.00      3.49 ± 0.01
+                       Test MSE                          0.057 ±0.015     0.264 ±0.199     0.223 ±0.071
+
+
+
+
+                                                              21
+                                         Adaptive Memory Retention in Dynamic Graphs
+
+B.4. Extended Evaluation Metrics
+In this section we report additional evaluation metrics (i.e., AUROC and F1 score) for link prediction in Table 8. Even under
+different metrics, LAMP consistently maintains state-of-the-art performance.
+
+           Table 8. Results for link prediction on real world datasets. First, second, and third best results are color-coded.
+
+                                                          AS-733                                Bitcoin α
+                            Model              AUROC ↑                F1 ↑           AUROC ↑                F1 ↑
+                            DynGESN            95.34±0.04          79.83±5.27       97.68±0.12          69.98±1.57
+                            EvolveGCN-H        59.52±17.53         39.85±34.24      51.35±2.88          29.55±30.58
+                            EvolveGCN-O        58.90±17.80         29.99±37.10      51.42±2.84          31.74±29.98
+                            GC-LSTM            96.35±0.01          91.22±0.13       97.75±0.17          91.22±1.38
+                            LRGCN              94.77±0.23          89.59±0.33       98.05±0.03          91.33±0.08
+                            LAMP               99.00±0.22          96.20±0.57       98.24±0.03          93.71±0.09
+
+
+
+B.5. Ablations
+We study the sensitivity of LAMP to its hyperparameters ϵ, L and β. Starting from the best configuration on Twitter Tennis,
+we perform a grid search over each hyperparameter while fixing the others to their optimal values. Test MSE is reported in
+Table 9.
+Table 9. Performance of LAMP on Twitter Tennis, when varying one among ϵ, L, and β, and fixing the others to their optimal values.
+
+                                           ϵ           0.01          0.1          0.5          1.0
+                                           MSE       0.3003        0.2985        0.3415       0.3359
+
+                                     L           1             2             4            8            16
+                                     MSE       0.3065     0.3033        0.3035       0.2985       0.2995
+
+                                     β          -1.0          -0.1         0.0          0.1          1.0
+                                     MSE       0.2985     0.3036        0.3072       0.3026       0.3005
+
+
+The step size ϵ is the most influential hyperparameter: performance is stable for small values (ϵ ≤ 0.1) but degrades
+markedly for larger ones (ϵ ≥ 0.5), with MSE rising from 0.2985 to 0.3415. This mirrors the behavior of classical numerical
+solvers for differential equations, where large step sizes introduce integration error and instability. In contrast, performance
+is largely insensitive to both the number of layers/iterations L and the parameter β: across their respective ranges the MSE
+varies by less than 0.01, indicating the model is robust to these choices.
+
+C. Experimental Details
+In this section, we provide additional details regarding our experiments, including employed baselines, datasets, and
+hyperparameter space.
+
+C.1. Employed Baselines
+To evaluate the effectiveness of LAMP, we compare it against a comprehensive set of baselines. Specifically:
+A3T-GCN (Bai et al., 2021), AdpSTGCN (Zhang et al., 2024), ASTGCN (Guo et al., 2019), DCRNN (Li et al., 2018),
+DynGESN (Micheli & Tortorella, 2022), DyGrAE (Taheri & Berger-Wolf, 2020), EvolveGCN-H and EvolveGCN-O
+(Pareja et al., 2020), FC-LSTM (Sutskever et al., 2014), GC-LSTM (Chen et al., 2022), GCRN-GRU and GCRN-LSTM
+(Seo et al., 2018), GMAN (Zheng et al., 2020), Graph WaveNet (Wu et al., 2019b), GTS (Shang et al., 2021), HMM4G
+(Errica et al., 2023), LRGCN (Li et al., 2019), MPNN-LSTM (Gilmer et al., 2017), MTGNN (Wu et al., 2020), RGDAN
+(Fan et al., 2024), STAEformer (Liu et al., 2023), PDformer (Jiang et al., 2023), STD-MAE (Gao et al., 2024), STEP
+
+                                                                      22
+                                       Adaptive Memory Retention in Dynamic Graphs
+
+(Shao et al., 2022), STGCN (Yu et al., 2018), STSGCN (Sofianos et al., 2021), T-GCN (Zhao et al., 2020), GGRNN (Ruiz
+et al., 2020), GraphSSM (Li et al., 2024), HA (Historical Average), SVR (Smola & Schölkopf, 2004), and VAR (Lu et al.,
+2016).
+
+C.2. Employed Datasets
+In our experiments, we evaluate LAMP on a variety of dynamic graph benchmarks and a novel spatio-temporal task. We
+utilize the ColoredLeafCounting benchmark to test joint spatio-temporal propagation over long horizons (T = 200
+to 600). For node-level forecasting, we employ Wikipedia Math, which tracks daily page views; ChickenPox Hungary,
+representing epidemiological spread across counties; Twitter Tennis, modeling social interaction intensity; and the large-
+scale traffic datasets Metr-LA and PeMS-Bay, which require capturing fine-grained correlations in sensor networks. Finally,
+for link prediction, we use AS-733, a 26-month span of BGP logs representing autonomous system communications, and
+Bitcoin α, which captures evolving trust relationships between cryptocurrency traders. In Table 10, we report the statistics
+of the employed datasets.
+
+                                             Table 10. Employed datasets statistics
+
+        Dataset                          #Graphs      #Nodes        #Edges   Sequence Length      Evolving Topology
+        Twitter Tennis                       1          1000        40839           120                     ✓
+        ChickenPox                           1            20          102           517                     ✗
+        Wikipedia Math                       1          1068        27079           723                     ✗
+        Bitcoin α                            1          3783        24186         24186                     ✓
+        AS-733                               1          7716        13895           733                     ✓
+        Metr-LA                              1           207         1515         34272                     ✗
+        PeMS-Bay                             1           325         2369         52116                     ✗
+        ColoredLeafCounting                 600           51           50      200, 400, 600                ✗
+
+
+
+C.3. Hyperparameter Space
+The hyperparameter space employed by LAMP across all tasks is reported in Table 11.
+
+Table 11. The grid of hyperparameters employed by LAMP during model selection for all evaluated tasks. Datasets include: Traffic
+Forecasting (PeMS-Bay, Metr-LA), Node Prediction (ChickenPox, Wikipedia Math, Twitter Tennis), and Link Prediction (AS-733,
+Bitcoin α).
+
+                                                                          Values
+  Hyperparameters
+                         Traffic Forecasting      Node Prediction            Link Prediction    ColoredLeafCounting
+  Optimizer              Adam                     Adam                       Adam               Adam
+  Learning rate          0.001, 0.0001            0.01, 0.001                0.01, 0.001        0.01, 0.001
+  Weight decay           0                        10−4                       10−4               10−4
+  d                      512                      32, 64, 128                32, 64, 128        32
+  L                      window + horizon         1, 3                       1, 3               1
+  γ                      0.1                      0.01, 0.1                  0.01, 0.1          0.01, 0.1
+  ϵ                      0.01, 0.05, 0.1, 0.3     0.1, 0.15, 0.2, 0.25, 0.3 0.1                 0.1
+  β                      0.1                      -1, -0.5, 0.1, 0.5, 1      -0.5, 0.1, 0.5     -1, 0.1, 1
+  µ                      1                        1                          1                  1
+  ξ                      1                        1, 2                       1, 2               1
+  σ                      tanh                     tanh                       tanh               tanh
+
+
+
+
+                                                               23
+                                          Adaptive Memory Retention in Dynamic Graphs
+
+
+
+
+Figure 5. Illustration of the colored leaf-counting task over 3 timesteps on a rooted-tree of depth 3 and 4 branches. The root and all leaf
+nodes are assigned with a color from the set red, green, blue. At each timestep, leaf nodes may emit a binary signal (“blink”) that is
+propagated through the graph. At the end of the sequence, the root node must count the total number of blinks produced by leaves that
+share its color. In the figure, the number of blinks from leaf nodes sharing the same root color is y = 3.
+
+
+C.4. ColoredLeafCounting Benchmark
+In this section, we introduce the ColoredLeafCounting benchmark, a novel synthetic task specifically designed to
+stress-test effective long-range information propagation across both space and time.
+The benchmark is defined over sequences of graph snapshots whose topology is a rooted tree, with all (i.e., five) leaf nodes
+located at a fixed distance of 10 hops from the root. For illustrative purposes, Figure 5 depicts an example consisting of a
+rooted tree with four leaf nodes at distance three from the root. The root node and all leaf nodes are randomly assigned a
+color from a predefined set.
+Over a sequence of discrete timesteps, leaf nodes may emit a binary signal (“blink”) that is propagated through the graph.
+Each leaf node independently emits a blink at each timestep with probability 0.5. When a leaf node emits a blink, its input
+feature is given by the one-hot encoding of its assigned color, while all other nodes receive a zero vector. The root node,
+instead, receives a constant input encoding its target color throughout the sequence.
+At the final timestep T , the learning objective is to predict the total number of blinks emitted over time by leaf nodes whose
+color matches that of the root. Successfully solving this task requires the model to propagate information over long spatial
+paths (from leaves to root) while simultaneously aggregating signals over extended temporal horizons, selectively filtering
+irrelevant inputs, and accumulating only those that are both temporally and semantically relevant. Figure 5 illustrate the
+ColoredLeafCounting benchmark.
+We consider three different sequence lengths, T ∈ {200, 400, 600}, and two color configurations: a binary setting
+black, white and a three-class setting red, green, blue. These settings induce increasing levels of difficulty by extending the
+temporal aggregation horizon and increasing the diversity of node attributes to be filtered out. Overall, this results in a total
+of six distinct task configurations. For each configuration, we consider a dataset of 600 sequences.
+All models are trained using an MSE loss, Adam optimizer with a maximum of 250 epochs and early stopping patience of
+50 epochs, following an 80/10/10 train/validation/test split. Reported results are averaged over five random initializations.
+
+
+
+
+                                                                    24
+

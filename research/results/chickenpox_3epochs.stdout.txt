@@ -1,0 +1,8 @@
+{'epoch': 1, 'train_batch_mean_loss': 0.7638909693520802, 'training_seconds': 0.4275005319996126, 'gamma_min': 0.012913979589939117, 'gamma_max': 0.012928375042974949, 'gamma_mean': 0.012919079512357712}
+{'epoch': 2, 'train_batch_mean_loss': 0.6532818202215892, 'training_seconds': 0.4182531509995897, 'gamma_min': 0.016573255881667137, 'gamma_max': 0.01661423034965992, 'gamma_mean': 0.0165895726531744}
+{'epoch': 3, 'train_batch_mean_loss': 0.6417500800811328, 'training_seconds': 0.4368693369997345, 'gamma_min': 0.021089492365717888, 'gamma_max': 0.021159473806619644, 'gamma_mean': 0.02112247236073017}
+       Set     Loss      MAE      MSE
+     Train 0.633763 0.526148 0.633763
+Validation 0.580213 0.513679 0.580213
+      Test 0.744716 0.537911 0.744716
+Fit: 1.798s; peak RSS: 384.4 MiB

@@ -1,0 +1,8 @@
+Observed setup issues, resolved:
+1. Initial sandboxed git clone: Could not resolve host: github.com. Retried with approved network access; clone succeeded.
+2. /snap/bin/uv launcher: snap-confine elevated-permissions/confinement error and read-only user-data symlink. Invoked installed /snap/astral-uv/current/bin/uv directly; succeeded.
+3. Default uv pip freeze cache lock: read-only ~/.cache/uv. Retried with UV_CACHE_DIR=/tmp/lamp-uv-cache; succeeded.
+4. Host Python 3.14.4 is incompatible with upstream Python >=3.11,<3.12. uv installed isolated CPython 3.11.18.
+5. nvidia-smi exit 9: could not communicate with NVIDIA driver. Used CPU only.
+6. Web PDF opening returned an accessibility error. Official PDF downloaded using curl and inspected locally.
+No runtime errors occurred in the synthetic smoke tests, three-epoch training, or audit.

@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Reproducible third-party checkout and local research runtimes.
+# Exact upstream commit and tracked-file hashes live in research/results/provenance.json.
+upstream/
+research/.python-runtime/
+research/.uv-cache/

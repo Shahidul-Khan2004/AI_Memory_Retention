@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-12-14T01:32:07.061650+06:00",
+  "commit": "69f6eb53316ef19296fce4fd25e0a57cb128c231",
+  "python": "3.11.18 (main, Nov 24 2026, 16:57:34) [Clang 23.1.3 ]",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "device": "cpu",
+  "torch_threads": 1,
+  "cuda_available": false,
+  "packages": {
+    "torch": "2.2.2+cpu",
+    "torch-geometric": "2.6.1",
+    "torch-geometric-temporal": "0.54.0",
+    "torch-scatter": "2.1.2+pt22cpu",
+    "torch-sparse": "0.6.18+pt22cpu",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.9.0",
+    "graphesn": "0.2.17"
+  },
+  "peak_rss_mib": 377.48046875,
+  "status": "passed",
+  "seed": 11,
+  "classification": "synthetic smoke test, not benchmark reproduction",
+  "settings": {
+    "nodes": 4,
+    "timesteps": 3,
+    "input_dim": 2,
+    "hidden_dim": 8,
+    "L": 2
+  },
+  "checks": [
+    "initial Gamma and constrained channel matrices",
+    "normalized symmetric/antisymmetric adjacency on irregular graph",
+    "dense reference agrees with upstream impulse and Euler message passing",
+    "finite forward/backward; final loss reaches first input and learns Gamma",
+    "state carry differs from reset; node permutation equivariance",
+    "fixed and zero dissipation supported without upstream edits",
+    "link readout shape"
+  ],
+  "loss_before_single_update": 0.5839370489120483,
+  "gamma_gradient_l2": 0.0007294896640814841,
+  "earliest_input_gradient_l2": 0.014423836022615433,
+  "elapsed_seconds": 7.91018064400123
+}
