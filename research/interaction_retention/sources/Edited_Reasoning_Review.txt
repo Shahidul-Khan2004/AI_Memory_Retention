@@ -1,0 +1,1726 @@
+RE SE ARCH RE VIE W      /   D E C I S I ON B R I E F                                                         14 DE C 2026
+
+
+
+
+Which computations survive a
+problem edit?
+The broad novelty claim fails. Existing systems already learn what to copy,
+repair selected hidden computations and process repeated edits. The
+strongest next experiment asks whether a collection of old states can be
+trusted together before the solver pays to recompute them.
+
+
+   50                                               122 / 1,000                         0 / 1,000
+   studies and manuscripts in the                   paired weight decreases broke       matched increases broke it under
+   comparison matrix                                joint reuse in a symbolic control   the same rule
+
+
+
+Three results that change the project
+DeltaNAR is the nearest prior work. It already takes an edited graph and a previous solution,
+predicts affected regions and copy safety, and tests rollout and transfer. Its reference processor
+constructs dense messages before applying a gate. [10]
+
+InterLat already edits completed workspaces. Given a graph of dependencies, it can replay only
+descendants. CacheWeave learns which cached blocks to refresh from oracle supervision.
+PatchKV predicts damage after an actual edit. [02] [11] [15]
+
+LAMP is a useful experimental control. Its learned dissipation regulates how strongly signals
+persist. It does not decide which old node computations to bypass on a particular edit. [01]
+
+
+   Recommended project
+   Measure when individually harmless stale states become harmful in combination. Test whether a
+   small group-aware selector beats local refresh and independent scoring at fixed work. Only claim
+   acceleration after timing the complete update.
+
+
+How to use this report
+Pages 2–6 define the claim and audit the evidence. Pages 7–8 give a reproducible diagnostic.
+Pages 9–14 rank six hypotheses and specify three experiments. Pages 15–18 cover code, reading
+order, research decisions and search limits. The matrix is on pages 19–28. Pages 29–30 give
+training details and a non-graph test.
+
+Evidence cutoff requested and applied: 14 December 2026, Dhaka. Same-day indexing can be incomplete. Bracketed
+numbers are clickable primary sources keyed to the matrix. The pilot ran on exact scalar distances. No neural result is
+claimed.
+
+
+
+C OM P U TAT I ON A L M E M OR Y     /   E D I T E D P R OB L E M S                                                        01
+RE SE ARCH RE VIE W      /   A / D E FI N I T I ON S                                                        14 DE C 2026
+
+
+
+
+What exactly is being reused?
+A retained state can be different from a fresh state, yet still give the right answer. A correct
+answer today can also leave the cache unsafe for the next edit.
+
+ Object                            What survives                      What the experiment must show
+
+ Input information                 Tokens, retrieved documents,       Can they be read again? A fresh neural pass
+                                   observations                       may still be required. [09] [18]
+
+ Knowledge                         Parameters or a durable store      Do revised facts propagate to other questions?
+                                   of facts                           This concerns persistence beyond one instance.
+                                                                      [45]
+
+ Previous solution                 Tour edges, a predecessor          Can valid parts be fixed or copied after a
+                                   tree, distances                    change? [10] [23]
+
+ Intermediate                      Layer buffers, key/value           Does a saved computation replace a new
+ computation                       tensors, partial results           executed operation? [05] [09] [36]
+
+ Latent reasoning state            A hidden vector indexed by         Can it be kept, corrected or reset while
+                                   step, node or slot                 downstream reasoning remains accurate? [01]
+                                                                      [04] [41] [42]
+
+ Actual work avoided               No memory type in itself           Do skipped kernels or operations reduce total
+                                                                      cost after selection, movement, checking and
+                                                                      fallback? [16] [37]
+
+
+A precise intervention
+Let x be a solved input, x′ its revision and Z the old trace. A frozen solver run from scratch on x′
+produces a fresh answer and trace. Let F(x′, Z, S) run that same solver, replacing the states in S
+with their old values at the matching steps. Other states consume the resulting mixed inputs.
+
+  H(S) = loss(F(x′, Z, S), truth(x′)) − loss(F(x′, Z, ∅), truth(x′))
+
+
+With exact-match loss, H(S) = 1 marks a correct fresh solve broken by reuse. Record fresh errors
+and cases rescued by reuse separately. Compare with the oracle answer and with the fresh model.
+They measure different failures.
+
+   Four different labels
+   A state can be structurally downstream, numerically changed, individually harmful if reused, or
+   harmful only with other stale states. A fifth question asks whether recomputing it using the
+   available parents actually repairs the answer. [12] [15] [29]
+
+Here a slot means one aligned unit of saved computation, such as one node at one iteration. The task graph encodes
+problem data. A dependency graph records which operations relied on each other. Access to one does not imply
+access to the other.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y     /   E D I T E D P R OB L E M S                                                   02
+RE SE ARCH RE VIE W      /   A / S TA R T I N G PA P E R                                   14 DE C 2026
+
+
+
+
+What LAMP actually learns
+LAMP models a stream of graph snapshots. The research question instead revisits a
+completed instance. A new observation and a correction to an earlier observation
+have different meanings. [01]
+
+The mechanism, in three operations
+Inject. For aligned nodes, the incoming feature matrix X modifies hidden memory H through a
+learned projection U. The impulse scale μ and divisor ξ determine how much is added and retained.
+See Eq. 5 and Fig. 1 of the proceedings PDF.
+
+  H₀ = (Hprevious + μ X U) / ξ           Γ = diag(sigmoid(γ))
+  Hnext = H + ε σ(mix(H, W − Wᵀ − Γ) + S(H) + β K(H) + b)
+
+
+Propagate. The second line summarizes the code, suppressing transpose conventions. The skew
+channel mixer and paired graph couplings support long-range propagation. The diagonal Γ damps
+feature channels. S and K use differently normalized graph operators. L explicit Euler steps apply
+shared weights. [01] Eqs. 3–8.
+
+Read out. The task head decodes the resulting memory. Learning can reserve slowly fading
+channels for persistent signals and more strongly damp others. The diagonal can be shared across
+all nodes and times while activations vary with the input. This is the distinction that matters for an
+edit gate.
+
+What the analysis guarantees, and under which assumptions
+Theorem 2.1 bounds the instantaneous logarithmic norm using an expansion term and a damping
+term. Strict contraction needs the latter to dominate. Proposition 2.2 and Appendix A assume
+bounded inputs and fixed spacing, with ξ > exp(ω ε L) for the stated sufficient bound. The sensitivity
+result controls propagation, not answer correctness. [01] §2.3, Eqs. 11–14 and App. A.
+
+A continuous-time stability argument does not automatically hold for every Euler step. For a linear
+imaginary mode iλ, the Euler multiplier has magnitude √(1 + ε²λ²), greater than one for ελ ≠ 0. This
+elementary check explains why discretization and empirical stability need separate scrutiny. [01] p.
+4, App. B.2.
+
+
+   An extension needs additional semantics
+   Adding a corrected snapshot as another impulse can double-count the original evidence. Encode
+   a replacement explicitly, roll back to a checkpoint, or define the edited computation from scratch
+   before evaluating retention.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y    /   E D I T E D P R OB L E M S                                  03
+RE SE ARCH RE VIE W      /   A / I M P L E M E N TAT I ON                                                    14 DE C 2026
+
+
+
+
+The ablation is more useful than the headline
+The ColoredLeafCounting task asks for a cumulative count of leaf blinks matching a root color. It
+varies sequence length and color conditions. Real tasks cover node prediction on Wikipedia Math,
+ChickenPox and Twitter Tennis, traffic forecasting on METR-LA and PeMS-Bay, and link prediction
+on AS-733 and Bitcoin-α. [01] §4, Tables 1–6.
+
+Three-color test MSE, five runs per setting
+ Variant                                   T = 200                    T = 400                     T = 600
+
+ Learned Γ                                 0.057 ± 0.015              0.264 ± 0.199               0.223 ± 0.071
+
+ Fixed Γ                                   0.065 ± 0.030              0.523 ± 0.291               0.235 ± 0.080
+
+ Zero Γ                                    0.051 ± 0.008              0.520 ± 0.145               0.212 ± 0.064
+
+ Unconstrained, Γ = 0                      1.327 ± 0.020              1.071 ± 0.017               0.650 ± 0.257
+
+[01] Table 3, lower is better. Bold identifies the lowest mean among these four variants. Different seed lists and large
+spread at T = 400 preclude a paired significance claim from this table.
+
+The T = 400 result motivates a replication. Zero damping has the lower mean at 200 and 600. The
+unconstrained variant also changes weight structure, so its loss cannot isolate the effect of γ. At T
+= 200, Table 7 reports 1.18 s for LAMP inference, 0.74 s for DynGESN and 2.24 s for DCRNN on
+V100, batch 64. Those are epoch timings, not the cost of revising one answer.
+
+Static code audit at commit 69f6eb5
+ Pinned source                                What was inspected
+
+ LAMP.forward                                 Accepts prior h or starts from zeros, then returns a prediction and updated
+                                              h. No earlier trace is identified by edit.
+
+ AdaptiveDissipativity and                    A learned vector becomes a diagonal through sigmoid. Its forward call
+ mixing                                       takes no x, h, node index or edit. The fixed alternative bypasses sigmoid.
+
+ impulse_map and                              The mixer is built once per call. Each of L steps evaluates both graph
+ continuous_flow                              terms and the linear map. Adjacency normalization converts to
+                                              undirected form. Do not silently use it on directed shortest paths.
+
+ clc.yaml and ablation settings               The released counting settings use width 32, L = 1, ε = 0.1 and initial
+                                              sigmoid(γ) of 0.01. Reuse identical seeds in a separate controlled
+                                              comparison.
+
+The public code was read, not trained. The Γ values are trained parameters. This audit makes no claim that the resulting
+hidden activations are input independent.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y    /   E D I T E D P R OB L E M S                                                         04
+RE SE ARCH RE VIE W      /   A / S T R ON G E S T OB JE C T I ON                                          14 DE C 2026
+
+
+
+
+DeltaNAR already asks most of the question
+Treat this public manuscript and code release as prior work even though the author
+lists a submission and I could not verify peer-reviewed acceptance. [10] Author
+status · Repository
+
+CLRS-Delta provides a post-edit graph, edit metadata and the prior solution. It targets a new solution
+and an affected region. DeltaNAR uses previous path costs and predecessor structure, learns
+affected-region and copy-safety signals, and biases the decoder toward retaining old witnesses. Its
+data include shortest paths, widest paths and minimum spanning trees. [10] Benchmark, model and
+supplementary sample schema.
+
+A high average can hide a wrong solution
+ Hard SSSP, n = 256                              Node validity       Whole graph               Critical nodes
+
+ Pure copy                                       99.2%               0%                        0%
+
+ DeltaNAR                                        84.6%               6.9%                      94.2%
+
+ Naive-d                                         42.6%               0%                        94.9%
+
+ Recompute                                       4.2%                0%                        97.7%
+
+
+[10] Main Table 3. Each accepted graph invalidates at least one old predecessor. Ten seeds, 100 accepted graphs per
+seed. These figures describe a particular hard slice and particular trained models. Recompute here is a neural baseline,
+not Dijkstra.
+
+The supplement already studies 60-step rollouts (Table 23), guard and noise interventions (Tables
+24–28), evaluation time (Table 29), joint training and transfer (Tables 42–43). Zero-shot shortest-
+to-widest node validity at n = 64 ranges from 0.413 to 0.580 over three seeds. Few-shot values
+range from 0.990 to 0.993. A generic transfer study would retrace this ground.
+
+What can still be distinguished
+In src/model.py, lines 126–195, h is re-encoded from features including previous distances. The
+processor expands pairwise messages, computes a proposed update, then mixes states. The copy
+gate changes output scores. This path does not gather a small set of old node-round hidden vectors
+and skip all remaining messages before execution.
+
+The repository also includes upstream dependency cases, counterfactual probes and a metric
+correction. These further weaken claims based only on gate diagnostics or late fallback.
+
+
+   A testable distinction
+   Hold the solver and prior solution fixed. Add only a cache of actual intermediate hidden states.
+   Compare the incremental value of that cache against a solution-only model under the same real-
+   time budget.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y    /   E D I T E D P R OB L E M S                                                   05
+RE SE ARCH RE VIE W      /   A / N OV E LT Y S T R E S S T E S T                                          14 DE C 2026
+
+
+
+
+Which claims survive the literature?
+ Proposed claim                    Evidence against novelty                    Residual question
+
+ Reuse after a solved            Already shown for copied routing edges        Can a frozen solver reuse its hidden
+ input changes                   [23], post-edit graph solutions [10],         trajectory beyond what the old answer
+                                 computed workspaces [02] and code             provides?
+                                 [17].
+
+ Learn which latent              PatchKV fits a repair boundary [11].          Does a pre-execution estimate of
+ states are invalid              CacheWeave supervises a block selector        harm conditional on the rest of a mask
+                                 with attention or multi-round utility [15].   beat those alternatives?
+                                 Déjà Vu learns frame reuse [37].
+
+ Recompute                       Already possible via learned or               With only the problem structure, can a
+ selectively without a           thresholded gating [05] [09] [15] [36]        gate beat cheap geometric or
+ given proof graph               [37]. Every implementation still has          contiguity rules?
+                                 computational structure.
+
+ Jointly optimize                ACT, Skip RNN, Déjà Vu and Learning-to-       Do gains survive a whole-answer error
+ quality and work                Cache use explicit work, reuse or routing     constraint and actual packing costs?
+                                 incentives [32] [33] [37] [38].
+
+ Remain stable over              InterLat tests repeated edits [02].           Can a cache appear correct at a return
+ many changes                    DeltaNAR studies rollout [10]. Rolling        point while harming the very next
+                                 cache studies show order effects [13].        unseen edit?
+                                 CacheReforge tracks model drift [19].
+
+ Transfer retention              DeltaNAR tests processor transfer [10].       Can the gate alone transfer with frozen
+ policies between                CacheWeave switches oracle type by task       weights and thresholds across
+ tasks                           family [15].                                  independently trained solvers?
+
+ Generalize across               InterLat changes encoders [02]. Hybrid        Do dimensionless signals transfer
+ architectures                   reuse needs different state handling [18]     when the state indexing and hidden
+                                 [20]. Same strategy across models is          basis change?
+                                 weaker than the same weights.
+
+
+Two experiments that set the bar
+InterLat. Its 10,800 arithmetic edits succeed even with fixed random representations. It also reports
+500 trajectories of 20 edits. CPU speedup for a private edit rises to 2.74× at 12 branches, while
+shared edits cost slightly more than rebuilding. Neural Belief-R scores 0.362 BREU vs 0.506 for a
+rule solver. [02] Tables 3–5, 7 and §VII.
+
+STAIR. Reading previous responses improves later accuracy by up to 11.67 points. In four AIME
+sessions it also increases mean duration from 98.25 to 116 minutes. An accuracy benefit and an
+efficiency benefit require different evidence. [03] §§4.2, 4.6, App. C.4.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y     /   E D I T E D P R OB L E M S                                                 06
+RE SE ARCH RE VIE W      /   OR I G I N A L D I A G N OS T I C / S Y M B OL I C                          14 DE C 2026
+
+
+
+
+A controlled counterexample
+An isolated intervention asks whether the remaining computation can recover from
+one stale value. Two such interventions can remove each other’s recovery route. This
+is a reason to test entire masks. [12] [29]
+
+A four-node chain with a fixed deadline
+A is the source. B, C and D follow in order. The first edge drops from 5 to 1. The other two costs
+stay at 1. Run four synchronous Bellman–Ford rounds, carrying each old distance forward unless a
+shorter path is found. The target at D is 3.
+
+
+                             5→1                                        1                   1
+           A                                       B                              C                         D
+
+
+Clamp B to its old value 5 at the indicated rounds. Compute all other values normally. A clamp is
+applied after the update of its round. Each entry below is the triple (B, C, D).
+
+ Old B retained                      Round 1                     Round 2          Round 3         Round 4
+
+ Never                              1, ∞, ∞                     1, 2, ∞           1, 2, 3         1, 2, 3
+
+ Only round 1                       5, ∞, ∞                     1, 6, ∞           1, 2, 7         1, 2, 3
+
+ Only round 2                       1, ∞, ∞                     5, 2, ∞           1, 2, 3         1, 2, 3
+
+ Both rounds                        5, ∞, ∞                     5, 6, ∞           1, 6, 7         1, 2, 7
+
+
+Either clamp alone is harmless. Together they postpone the shorter route beyond the available
+depth. An extra round repairs this example, so the conclusion is conditional on the execution budget.
+
+A useful one-sided result for exact min-plus traces
+For a weight increase, every old bounded-hop distance is at most its fresh counterpart. Clamping
+any subset can therefore only lower the fresh result. If a final entry becomes too small, trace back
+one minimizing path in the time-unrolled graph. Without a clamp that path could not beat the fresh
+minimum. Take its last clamp. With that clamp alone, the same suffix is available and gives a value
+at most as small. The clamp was individually harmful. Hence individually safe clamps compose for
+pure increases under this recurrence.
+
+Original derivation for this audit. Assumes exact arithmetic, fixed synchronous steps, scalar minimum plus edge cost,
+self-carry, and final distance equality. No claim of mathematical priority. It need not hold for predecessor choices,
+mixed edits, nonlinear embeddings, or asynchronous schedules.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y     /   E D I T E D P R OB L E M S                                                     07
+RE SE ARCH RE VIE W       /   OR I G I N A L D I A G N OS T I C / R E P L I C AT I ON                                  14 DE C 2026
+
+
+
+
+What happened in 1,000 paired graphs
+At 12 rounds, 122 of 1,000 decreases failed when all individually harmless changed
+entries were reused. None of the 1,000 matched increases failed. This stress test
+concerns a symbolic decision rule.
+
+Each graph has 24 or 48 vertices, a directed ring and three additional distinct outgoing edges per
+vertex. Weights are integers from 1 to 12. From a solved graph select one edge with weight at least
+two. Independently raise or lower that same weight by one. The source stays fixed. Dijkstra verifies
+every old and fresh final vector.
+
+Held-out paired run · 12 rounds
+
+ Set                 Direction                   Answer changed                         Joint failures   Failure / all edits
+
+ n = 24              −1                          104 / 500                              54 / 500         10.8%
+
+
+ n = 24              +1                          90 / 500                               0 / 500          0%
+
+ n = 48              −1                          120 / 500                              68 / 500         13.6%
+
+
+ n = 48              +1                          98 / 500                               0 / 500          0%
+
+Bars use a 0–20% scale. Each row has 500 attempts and zero convergence exclusions at T = 12. Directions share base
+graphs. All cases count, including unchanged answers and empty masks.
+
+Protocol. For every changed node in rounds 1 through T−1, substitute its old distance into a clean
+edited trace and rerun the remaining steps. Mark it harmless only if the entire final vector equals
+the new oracle. Now freeze every marked entry simultaneously and replay all other entries. A
+single wrong distance is a failure.
+
+Sensitivity. At 8 rounds, six 48-node pairs failed the convergence screen. The retained pairs had
+121 failures on decreases and zero on increases. At 16 rounds the corresponding counts were 122
+and zero with all pairs retained. These horizons share samples. The earlier discovery run found 106
+failures in 1,000 uniform-edge edits, all decreases. It used different base graphs and a different
+edit distribution.
+
+
+   What this establishes
+   A misguided oracle can produce false confidence even before representation learning. Every
+   tested slot passed in isolation, yet a jointly stale mask broke a correct answer. The mask is
+   maximal and its size varies. This does not estimate a learned policy’s error, compare equal work,
+   or demonstrate acceleration.
+
+
+Reproduction package · trace_audit.py, audit.json, paired.py and paired.json. Python 3.12.16, standard library. The four-
+node example is asserted in code. These results were generated for this review.
+
+
+
+C OM P U TAT I ON A L M E M OR Y      /   E D I T E D P R OB L E M S                                                            08
+RE SE ARCH RE VIE W      /   C / R A N K E D OP P OR T U N I T I E S                                            14 DE C 2026
+
+
+
+
+Six candidates worth trying to disprove
+The rankings are judgments about these specific experiments. A higher novelty score
+means stronger separation from the work reviewed. It is not a probability of
+publication or priority.
+
+ Candidate                                                             N   S      F      C       T       L      Total
+
+ 1 · Group effects in stale hidden states                              4   5      4      4       5       5      27
+
+ 2 · Errors hidden by edit reversals                                   4   5      4      4       5       4      26
+
+ 3 · When learned repair earns its cost                                3   5      4      4       5       4      25
+
+ 4 · Transfer a frozen gate alone                                      3   4      3      3       4       5      22
+
+ 5 · Unobserved dependencies and later queries                         3   4      3      3       4       4      21
+
+ 6 · Channel decay as a predictor of reuse                             2   3      4      4       4       3      20
+
+
+All six criteria use 1–5 and equal weight. N = evidence for novelty, S = significance, F = implementation feasibility, C =
+affordability of computation, T = testability, L = longer-term potential. Higher is better. Scores are intentionally ordinal.
+
+Why the first three lead
+1 · Joint effects. We have a counterexample, an exact negative control and a way to manipulate
+the mechanism directly. Even CoKV already models cooperation among heads to allocate cache.
+The new test concerns joint harm in edited solver traces. [12] [15] [29]
+
+2 · Edit reversals. Prior work already measures accumulated errors. Returning to an identical input,
+matching the current output, then applying a fresh probe separates a hidden defect from an
+immediately wrong answer. A full reset is a strong alternative. [02] [10] [13] [19]
+
+3 · Executed cost. A negative result is valuable if it locates when a cheaper structural policy beats
+learning and shows which costs dominate. Verify genuine skipping before making a systems claim.
+[07] [14] [16] [36] [37]
+
+
+   A practical sequence
+   Start with 1. Use 2 as the reliability extension if hidden reuse works. Run a small timing test from
+   3 in the first week, before committing to a larger accelerator. Do not attempt six parallel projects.
+
+
+A prior paper can invalidate novelty even if its code is unavailable. A failed hypothesis invalidates the proposed method
+under the tested conditions. It does not prove the research question is settled universally.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y    /   E D I T E D P R OB L E M S                                                          09
+RE SE ARCH RE VIE W      /   D / OB JE C T I ON S A N D A LT E R N AT I V E S                                       14 DE C 2026
+
+
+
+
+What would defeat each proposal?
+ Candidate and closest             Strongest objection and uncertainty          Evidence that would end or narrow the claim
+ work
+
+ 1 · Joint harm                  Intervention effects already                   End a first-method claim if a prior selector
+ [10] [12] [15] [29]             interact. CacheWeave re-linearizes             optimizes joint stale-mask harm on edited
+ [37]                            utility over rounds. A jointly trained         hidden trajectories. Drop the new head if
+                                 binary gate might capture enough               iterative scoring or ordinary end-to-end
+                                 interaction implicitly.                        gating matches it.
+
+ 2 · Delayed damage              Rollout, order sensitivity, corruption         Drop the mechanism if matched return states
+ [02] [10] [13] [19]             training and drift-aware repair                never diverge on future probes, or simple age
+ [48]                            exist. Matching current outputs may            and periodic resets explain the gain. Prior
+                                 select easy states.                            matched return-plus-probe evidence
+                                                                                removes diagnostic novelty.
+
+ 3 · Cost crossover              Packing, sparse kernels and                    A cost model that cannot predict a useful
+ [05] [07] [14] [16]             latency accounting are established.            held-out crossover adds little. Drop
+ [36] [37]                       At small sizes indexing may be                 acceleration if a cheap schedule or cold
+                                 slower than dense compute.                     solver dominates at matched whole-answer
+                                                                                quality.
+
+ 4 · Frozen policy               A shared processor already                     Train the gate on scale-free age, delta ranks
+ transfer                        transfers. Any gain might come                 and confidence. Test untouched on widest
+ [06] [10] [20] [49]             from shared coordinates, task cues             path and a separately trained recurrent
+                                 or calibration on the target.                  backbone. Target tuning, loss to locality, or
+                                                                                prior gate-only transfer defeats the claim.
+
+ 5 · Hidden                      Inferred relations and rule-                   Use shuffled flat facts with aliases, withheld
+ dependencies                    preserving notes exist. A model                edges and later binding flips. A parser plus
+ [02] [28] [44] [46]             may memorize token positions or                replay or matched lexical window winning
+ [48]                            reconstruct a complete graph                   under permutations defeats the learned case.
+                                 internally.                                    A new domain alone adds little.
+
+ 6 · Channel                     Slow decay may retain obsolete                 Probe whether damping predicts patch harm
+ persistence                     evidence. Channel rank is basis                beyond magnitude and age. Shuffle channels
+ [01] [31] [33] [35]             dependent. A flexible input gate is            consistently, vary seeds and compare fixed,
+                                 an obvious control.                            zero and state-conditioned damping. Drop the
+                                                                                claim if incremental prediction vanishes.
+
+
+
+   Evidence boundary
+   Premise checks and cost-aware reuse also appear in agent memory [47]. The experiments in the
+   last column are proposals. The ranked opportunities remain plausible only while the cited
+   alternatives fail a fair comparison. For transfer, hold out both task and architecture separately
+   before claiming both together.
+
+
+An input graph is allowed in projects 1–4. None of those projects by itself establishes operation without input structure.
+Project 5 is the stricter test.
+
+
+
+C OM P U TAT I ON A L M E M OR Y     /   E D I T E D P R OB L E M S                                                            10
+RE SE ARCH RE VIE W      /   E – F / C OM M ON P R OT OC OL                                14 DE C 2026
+
+
+
+
+One small solver for three experiments
+Use exact labels, a frozen neural solver, and saved intermediate states indexed by
+node and round. This makes the comparison affordable and the failure modes
+identifiable. All budgets below are design estimates.
+
+Data and reliability gate
+Generate positive-integer directed graphs from the packaged ring generator. Start at 16 and 24
+vertices. Train on 6,000 distinct base graphs, tune on 750 and test on 1,000 unseen graphs at each
+size. Reserve 32 and 48 for extrapolation. Keep every edit, reversal and branch from a base graph
+in its split. Mix uniform weight edits with tight-edge increases. Include no-ops, ties, edge additions
+and deletions as separate stress strata. [10] [21] [26]
+
+Use Dijkstra for new distances. Retain the graph’s reachable mask or encode infinity explicitly.
+Compare with an exact dynamic solver. For predecessor outputs, accept any rooted, acyclic
+witness with optimal cost. Never require a particular tie break. Track all edited cases, and
+separately the subset where copying the previous answer is wrong.
+
+Frozen architecture
+A practical first model has shared 48-wide node states, a two-layer edge-message MLP,
+elementwise min aggregation, a GRU update and a distance head. Supply source flags and edge
+weights. Train 12 synchronous rounds with auxiliary bounded-hop distance targets and final loss,
+then freeze. Use integer classes 0–264 plus infinity for up to 12 rounds with maximum edge weight
+22. Test T = 16 with a widened head or scalar readout. Cap weights at 22 across rollouts. [26] [27]
+
+If cold whole-graph accuracy stays below 95% in distribution, simplify first. Use unweighted
+reachability with a Boolean head or a learned edge-cost encoder with a fixed min-plus recurrence.
+Clearly label the latter a hybrid. Do not claim an end-to-end neural solver from that control. Report
+unconverged instances separately and in the end-to-end score.
+
+Clean split between labels and decisions
+For training only, use paired fresh and edited traces to label interventions. At inference, allow the
+edit, graph, old hidden trace, cached summaries, and already refreshed states. Forbid new oracle
+distances, new full traces, true affected masks and residuals that require the skipped layer. Mask
+selection happens before expensive messages.
+
+
+   Budget and uncertainty
+   Start with 500 graphs and one seed. Confirm with five paired seeds where affordable, minimum
+   three for a pilot. Resample base graphs as clusters, preserve trajectories, show per-seed results
+   and 95% paired intervals. If the interval crosses a threshold, report inconclusive and expand only
+   that test.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y   /   E D I T E D P R OB L E M S                                       11
+RE SE ARCH RE VIE W      /   E – F / E XPE RIME NT 1                                                 14 DE C 2026
+
+
+
+
+Does joint selection prevent reuse errors?
+RQ1. At equal executed update budgets, can a policy trained on groups of stale states
+preserve whole-answer correctness better than one trained on isolated
+interventions?
+
+   H1 · Preregister before training
+   At a 30% node-round refresh budget on held-out decrease edits where the answer changes,
+   reduce the fresh-correct to reused-wrong rate by at least 3 percentage points versus the best
+   validation-selected baseline. Keep the increase-stratum loss within 1 point. Require paired
+   intervals supporting both margins.
+
+
+A minimal comparison
+Control. First validate the four-node example and reproduce the paired script. Match stale count,
+depth and edit direction. Mix random sets with whole paths, same-round neighborhoods and
+repeated freezes of one node. The maximal mask on page 8 is a diagnostic only.
+
+Model. Cache the frozen solver’s h[v,t]. A width-32 scorer reads old hidden summaries, source
+flag, degree, edited endpoints, signed weight change, round and old confidence. The independent
+version predicts single-clamp harm. A conditional version also receives the proposed mask, nearby
+retained fraction and consecutive stale depth. Use two selection passes, with scoring cost logged.
+No supplied computation trace edges are required.
+
+Training. On 1,000 training edits, sample eight mask pairs each. Compare a group S with S plus
+one stale slot. Fit marginal change in final validation-style loss using training labels only. Use
+continuous cross-entropy change as a dense target and report discrete failures. Repeat with equal
+teacher-call and parameter budgets. Include a direct loss-trained hard gate so the new objective
+has a strong competitor. [15] [29] [37]
+
+Controls, outputs and stopping rule
+Compare fresh, copy-all, previous solution only, random, radius frontier, coherent block refresh,
+independent harm, two-pass greedy re-scoring and a joint end-to-end gate. Diagnostic masks
+using full fresh states are ineligible for speed comparisons. Sweep 10/30/50/100% refresh and
+equalize incoming edge work as well as node count. [10] [12] [14] [15] [50]
+
+Report oracle exactness, conditional harm, rescued errors, paired interaction frequency, precision–
+recall area for harmful reuse, cache bytes and measured latency. Stop if interactions vanish with
+matched masks, the fixed rules win, or the matched confidence intervals rule out the gain. A null
+result on neural states is evidence against transferring the symbolic finding.
+Estimated incremental budget after the backbone · 16,000 mask evaluations per round of labeling, 1–4 GPU-hours on a
+single 6–8 GB consumer device or roughly 6–25 CPU-hours with batching. Profile 100 edits first. These estimates are
+unmeasured.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y   /   E D I T E D P R OB L E M S                                              12
+RE SE ARCH RE VIE W      /   E – F / E XPE RIME NT 2                                                      14 DE C 2026
+
+
+
+
+Can an apparently correct cache fail later?
+RQ2. When two edit histories return to an identical problem and the same correct
+output, does the older cache create excess error on the next edit? Can a cheap reset
+rule reduce that risk?
+
+   H2 · Fixed cost and paired histories
+   At matched cumulative edge updates within 2%, a learned reset controller reduces next-probe
+   failures by at least 25% relative to the best simple reset policy, with at most 1 percentage point
+   loss in all-step exactness. Require a nonzero baseline failure rate and paired confidence
+   intervals supporting the margins.
+
+
+Construct a history test that makes cheating difficult
+Fork. Solve A once. Path one makes an edit then undoes it. Path two takes a different edit and
+undoes that. Path three rebuilds A freshly. Match endpoint inputs bit-for-bit. Match current
+correctness for the diagnostic cohort, then apply the same held-out edit B to all three. Keep the
+complete unmatched cohort for the primary reliability report. [02] [10] [13]
+
+Trajectories. Generate 1,000 held-out base graphs and 20 edits each. Mix reversals, commuting
+changes in separate branches, repeated changes at one hub and changes whose effects are
+temporarily hidden by a shorter alternate path. Hold out 100-step and different-topology
+sequences. Never refresh from truth between steps unless the method declares and pays for it.
+
+Controller. Freeze the winning single-edit policy. Train a small logistic or two-layer reset head on
+histories from the training split. Inputs are cache age, edit magnitude, past refresh fraction, score
+uncertainty and a small paid sample of consistency residuals. Predict excess next-edit loss under
+local refresh versus full restart. Use counterfactual forks to label training histories. [19]
+
+Comparison and decision
+Compare never reset, full reset, periodic reset tuned on validation, random matched resets, age-
+only, residual threshold, noise-trained repair and a matched-cost two-feature rule. Report
+identical-endpoint disagreement, next-edit oracle error, first failure time, fraction of fully correct
+sequences, fallback rate and total time. Pair by base graph and probe.
+
+Reject the proposed controller if a simpler rule matches it, if gains require labels from the future, or
+if error is entirely present before the return. If there are fewer than 50 baseline probe failures,
+report uncertainty and gather more independent base graphs before a relative claim.
+
+Planning allowance · one reused model, 2,000 training histories of length 10, 20,000 primary test transitions per policy
+before forks. Approximately 1–5 GPU-hours or 8–30 CPU-hours with batching. Holdout stress runs are additional.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y   /   E D I T E D P R OB L E M S                                                     13
+RE SE ARCH RE VIE W      /   E – F / E XPE RIME NT 3                                                       14 DE C 2026
+
+
+
+
+When does skipping work pay off?
+RQ3. Can a pre-execution scheduler choose between sparse repair and a fresh solve
+more effectively than a fixed locality rule after all cache and verification overhead is
+charged?
+
+   H3 · A systems claim with a quality floor
+   On a held-out local-edit workload at batch one, reduce median total edit time by at least 15%
+   against the faster of the dense fresh solver and the best fixed repair policy. Require ≤1
+   percentage point exactness loss relative to fresh, no p95 regression above 5%, and replication at
+   a second size.
+
+
+Implementation and comparator
+Build a gather–compute–scatter path. Select destination rows first, gather only their incoming edges,
+aggregate them, and update just those rows. All other rows read cached h[v,t]. Compare against an
+otherwise identical dense path with the same mask applied after computation. Check equality for the
+two schedules on identical masks to numerical tolerance. [07] [14] [36] [37]
+
+Fit a tiny cost model on calibration measurements using predicted active vertices, incident edges,
+fragmentation, width, batch and cache traffic. Select sparse or full execution before message
+generation. Compare with a single active-fraction threshold, fixed neighborhoods, residual frontiers,
+all-fresh and solution-only baselines. Include Dijkstra and exact incremental shortest paths as
+practical references. [10] [21]
+
+Benchmark sizes 24/48 and optionally 96/192, hidden widths 32/64, batches 1 and 16. Retain an
+accuracy-qualified solver at each size. If it fails at larger sizes, label those results kernel
+microbenchmarks only. Use at least 1,000 test edits per primary cell. Oversample global changes
+separately and show the break-even curve.
+
+Account for the full request
+
+  edit time = detect + select + gather + update + scatter + readout
+            + verification + actual fallback + cache maintenance
+
+
+Include initial cache construction in first-solve and amortized totals. Warm up, randomize paired
+order, pin CPU threads, synchronize GPU timings and log p50, p95, throughput, peak memory and
+executed edge messages. Audit with a profiler. Measure the entire solve, including any additional
+generated tokens. [03] [16]
+
+Reject the claim if quality-qualified speed disappears after overhead or validation tuning does not
+generalize. If classical repair wins, explicitly restrict the result to accelerating a given neural model. If
+only operation counts improve, report those alone.
+
+Estimate · CPU-first, 2–10 CPU-hours or 1–3 GPU-hours for the initial timing grid after training. Profile 100 edits and
+scale the plan. Cache example: 48 nodes × 12 rounds × 48 floats × 4 bytes = 108 KiB per graph before metadata.
+
+
+
+C OM P U TAT I ON A L M E M OR Y   /   E D I T E D P R OB L E M S                                                     14
+RE SE ARCH RE VIE W      /   G / R E P OS I T OR I E S                                                  14 DE C 2026
+
+
+
+
+What to reproduce and what to change
+1 · Start with AndyShan11/Delta-NAR
+Pin 20a99bb. I ran the five released oracle and dataset test scripts. All 16 tests passed locally. This
+verifies those specific checks, not the paper’s learned results. Use graphs.py, dynamic_sssp.py
+and dataset.py for generators and reference values. The original generator can sample a decrease
+on a weight of one and leave it unchanged. Label such no-ops explicitly.
+
+Reproduce pure copy, previous solution plus edit, no-copy and recompute first. The basic named
+model and optional copy-safety switch are distinct. Check flags when comparing with the
+supplemental variants. Add trace capture, old-state injection, a sparse forward path and whole-
+answer auditing in separate modules.
+
+
+   Prevent oracle leakage
+   The dataset builds previous answers from the exact engine. That is an oracle-history control. In
+   the deployed rollout branch, feed back the model’s own prior output and hidden cache. If a
+   verifier calls the exact solver, record that cost as fallback.
+
+
+2 · Reproduce a narrow slice of FabriDeCastelli/LAMP
+Use a Linux environment for the released lockfile. The reproduction guide separates the main
+entries from ablations. First run the authors’ CPU tests, then reproduce one entry per condition
+before changing seeds.
+
+  uv sync --extra cpu
+  uv run --extra cpu pytest tests
+  uv run --extra cpu python -m paper.reproduce paper/clc.yaml --entries T400_K3 --
+  cpu
+  uv run --extra cpu python -m paper.reproduce paper/clc_ablation.yaml --entries
+  T400_K3/fixed T400_K3/gamma_0 --cpu
+
+
+3 · Borrow selectively
+CLRS for trace conventions, AdaR for variable-depth controls and Recurrent-NCO for a later
+routing replication. Ripple identifies the earlier system in its README. Do not assume it reproduces
+every RIPPLE++ result. LMCache and Suffix Cache Reuse are second-stage serving references.
+[04] [06] [07] [09] [18] [26]
+
+I inspected the two pinned codebases. I did not train the models or benchmark the external serving stacks. See the
+reproduction package for the independent CPU control.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y    /   E D I T E D P R OB L E M S                                                   15
+RE SE ARCH RE VIE W      /   H / R E A D I N G R OA D M A P                                                   14 DE C 2026
+
+
+
+
+Read in this order
+The first four sessions should settle whether the project is worth building. Each
+session ends with something the team can check.
+
+ Order and source                  Read these parts                            Deliverable and prerequisite
+
+ 1 · DeltaNAR [10]               Main benchmark and model, main Table 3,       Draw previous distances, hidden h and
+                                 supplement Tables 23, 29, 43. Read            decoder copy bias separately. Learn
+                                 model.py lines 126–195 beside the paper.      predecessor witnesses, ties and
+                                                                               precision vs correctness.
+
+ 2 · LPA* [21] and               LPA* §§4.1–4.2 and 5.1. CLRS §§3.3 and        Hand-trace a cost increase and
+ CLRS [26]                       4.1–4.4.                                      decrease. Learn Dijkstra, Bellman–
+                                                                               Ford, priority queues, directed graphs
+                                                                               and bounded-hop dynamic
+                                                                               programming.
+
+ 3 · InterLat [02] and           InterLat §§III-A/B, IV Algorithm 1, VI-       Compare one private edit with a shared
+ revision [44]                   D/E/H/I, VII-E. Revision-Ready §§5–7.         edit. Learn topological ordering,
+                                                                               descendants, stale flags and paired
+                                                                               counterfactuals.
+
+ 4 · Causal effects [29]         Multiple Mediators §§3–5. Contiguity Fig. 2   Write the difference between patching
+ and repair [12] [15]            and Table 2. CacheWeave §§3.3, 4.1–4.2        a fresh vector and recomputing it on
+                                 and Fig. 4.                                   stale parents. Learn interaction
+                                                                               contrasts, gradients and KL
+                                                                               divergence.
+
+ 5 · LAMP [01]                   Fig. 1, Eqs. 5–14, §4.1 Tables 1–3 and        Derive one Euler step and test Γ = 0.
+                                 App. B.2–B.4. App. A only after the           Learn matrix transpose, skew
+                                 ablation.                                     symmetry, eigenvalues, Jacobians,
+                                                                               logarithmic norms and stability.
+
+ 6 · Recurrent controls          RSE §§3.2–3.4, 4.2. AdaR §§3.2–3.4, 4.3.      Implement a fixed-budget recurrent
+ [04] [06] [33] [35]             Skip RNN §3.2. Mamba §§3.2–3.3.               baseline. Learn gates, backpropagation
+                                                                               through time, parameter sharing and
+                                                                               state-space scans.
+
+ 7 · Execution [05]              Incremental networks §§3–4, Table 2.          Profile one sparse update. Learn
+ [07] [09] [14] [37]             RIPPLE++ §3.3.3. CacheBlend §§4.2–4.3.        sparse indexing, memory bandwidth,
+                                 SUR §§3.3, 4.4. Déjà Vu §§4.2–4.3 and         KV attention and synchronized timing.
+                                 5.3.
+
+ 8 · Reliability [03]            STAIR §4.6 and App. C.4. Order §§4.2–         Design an edit-order and late-probe
+ [13] [16] [46] [48]             4.4. Fast to Start §§3.3–3.4 and 6.           test. Learn paired bootstrap,
+                                 MemShift §3.4 and CATCH Table 2.              calibration, selection bias and latency
+                                                                               percentiles.
+
+Optional extension · Coconut §§3–4 [41], recurrent depth §§5–6.1 [42], LinearKV §§3.2, 4.2–4.4 [20] and STAIR §3 [03].
+Read these after a small model reveals a real dependency on hidden-state reuse.
+
+
+
+C OM P U TAT I ON A L M E M OR Y     /   E D I T E D P R OB L E M S                                                      16
+RE SE ARCH RE VIE W      /   I / R E S E A R C H D E C I S I ON                                          14 DE C 2026
+
+
+
+
+A defensible first contribution
+Provisional title · When individually safe state reuse fails in edited neural algorithmic
+reasoning
+
+What we can say now
+Verified in primary work. Post-solve repair, learned reuse decisions, cost penalties, task transfer and
+history sensitivity all have precedents. LAMP supplies trainable damping. DeltaNAR learns about
+earlier solutions. InterLat supplies ordered replay. CacheWeave and Déjà Vu demonstrate learned
+recomputation selection. [01] [02] [10] [13] [15] [33] [37]
+
+Verified here. Two code audits distinguish dense gating from skipped execution. Sixteen existing
+oracle and data tests passed. A separate reproducible shortest-path experiment exhibits joint failure
+and a one-sided result for min-plus updates. This evidence does not establish an effect in a learned
+hidden space.
+
+Plausible gap. Conditional on the solver, deadline and other retained states, can the harm of a
+proposed reuse set be predicted before expensive computation? Pairing single and joint masks at
+fixed cost and comparing against iterative selection is the central experiment. The strongest skeptical
+reading is that known interacting mediators and known learned caching already imply the
+phenomenon. [12] [15] [29] [37]
+
+Speculative. A single frozen controller might generalize across unrelated tasks or architectures
+using basis-independent signals such as age, rank and residuals. First test a separately trained
+backbone, then a second task and finally both. A shared feature extractor or retuned threshold is
+adaptation. Label it explicitly. [10] [20] [49]
+
+Four decision points for an undergraduate team
+
+ When                   Continue only if…                              If the check fails
+
+ Week 1                A reliable neural backbone and the exact        Shrink the task. Use a hybrid control and
+                       control can be reproduced.                      label its limitations.
+
+ Week 2                A joint effect survives matched mask size,      Pivot to a negative result on when simpler
+                       random seeds and equal work.                    policies suffice.
+
+ Weeks 3–4             The selector adds value over local, iterative   Study delayed failure or derive the
+                       and standard joint gates.                       boundary of a simpler policy.
+
+ Weeks 5–6             Wall-clock and accuracy claims survive a        Publish a diagnostic only if it explains the
+                       held-out workload.                              failure and is reproducible.
+
+
+   Recommendation
+   Study joint reuse risk, test reversible edits and time the complete solve. Leave a general-
+   purpose memory architecture for later. This order permits a useful finding even if the proposed
+   gate loses.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y     /   E D I T E D P R OB L E M S                                                   17
+RE SE ARCH RE VIE W      /   M E T H OD S / E V I D E N C E A U D I T                                     14 DE C 2026
+
+
+
+
+How the search was conducted
+Targeted adversarial review through 14 December 2026, Asia/Dhaka, during the day. I searched
+the nine requested titles, technical synonyms, arXiv full text, publisher records, author pages and
+code repositories. I followed references that might refute the claim. Included work either changes
+the novelty assessment, provides a necessary baseline or distinguishes a neighboring mechanism.
+This is a structured search, not an exhaustive systematic review.
+
+Backward and forward chains
+Backward examples include LAMP → Anti-Symmetric DGN, InterLat §II-C → adaptive functional
+programming [22] and §II-D → Belief-R [43], DeltaNAR → LPA* [21], and Revision-Ready
+Memory §2 → MemShift, certificate memory and CATCH [46] [47] [48].
+
+Forward search used OpenAlex cited-by lists for all nine seeds and three close follow-ups. The
+saved snapshot has 509 raw records, 504 distinct date/DOI/title lines, of which 495 raw hits came
+from CacheBlend. I screened metadata and followed selected candidates to primary texts. These
+counts are not full-paper reviews or canonical deduplication.
+
+Recurrent State Encoders led to MiLoop [25]. CacheBlend led to PatchKV [11], coherent repair [14]
+and December’s CARVE [50]. CacheWeave led to Fast to Start [16]. The two indexed LAMP leads
+did not establish the proposed effect. The InterLat and STAIR records returned zero incoming links.
+Coverage lags and separate records can hide citations.
+
+Status, versions and access
+Matrix key · P published conference or journal. W workshop. A public preprint with no peer-
+reviewed version established here. R repository manuscript. V acceptance reported by an author.
+Dates use venue month or year when known, otherwise public posting. Repository dates span
+public artifacts. Locators follow the linked paper or specified preprint version.
+
+Status checks include RSE proceedings, Sharir’s workshop listing, RIPPLE++ listing, ReInc
+manuscript, Networks and the NeurIPS author notice. The earlier RIPPLE paper is separate from
+RIPPLE++. DeltaNAR’s acceptance was unverified.
+
+Semantic Scholar returned HTTP 429. Some publisher PDF routes denied direct access, including
+the routing paper and Skip RNN, so I used author preprints or indexed records. The Georgia Tech
+ReInc listing did not load directly. The LSTM item uses its bibliographic abstract. An OnlineCache
+PDF request failed and the paper was not relied upon. Additional December items are labeled by
+their evidence depth. Same-day releases, unindexed code and pending submissions may change
+priority.
+The bundled search records include 67 discovery strings, all forward-query identifiers, raw title metadata and the pilot
+scripts. Prior numerical results are authors’ reports. Numbers from different models, tasks and hardware are not
+directly comparable.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y    /   E D I T E D P R OB L E M S                                                   18
+RE SE ARCH RE VIE W       /   B / C OM PA R I S ON M AT R I X 0 1                                                   14 DE C 2026
+
+
+
+
+Starting papers · memory and reuse
+Different kinds of persistence need different baselines. The last column states how each study bears
+on the proposed research question.
+
+ Paper and source                        Memory and method              Invalidation and cost          Overlap and limit
+
+ 01 · LAMP · Adaptive                    Node memory                    Learned diagonal damping       Retention control only.
+ Memory Retention in                     Impulsive graph                shared across inputs           Temporal prediction,
+ Dynamic Graphs                          dynamics with skew             1.18 s inference at T=200,     fixed inner steps.
+ Jul 2026                                mixing                         three colors. No edit
+ P ICML                                                                 comparison.
+                                         Unit · Hidden channel
+ §§2, 4 · Tables 3, 7
+
+
+ 02 · InterLat · Editable and            Explicit values                Supplied dependency            Direct post-solve repair
+ Composable Reasoning                    Typed workspace.               graph, stale flags             and repeated edits.
+ Workspaces                              Replay descendants in          CPU 1.61–2.74× for private     Graph supplied.
+ 04 Dec 2026                             order.                         edits at 5–12 branches.        Arithmetic survives
+ A arXiv                                                                Shared 0.94–0.95×.             random features.
+                                         Unit · Derived node
+ §III-A · Alg. 1 · Tables 3–5, 7
+
+
+ 03 · STAIR · Can                        Previous response keys         Learned access to fixed        Latent reuse without
+ Computation from Earlier                and values (KV)                history                        identifying a dirty set.
+ Problems Help LLMs Solve                Learn query reflections        +11.67 pp at best. Four AIME   Independent problems,
+ New Ones?                               into a read-only bank          sessions averaged 116.00 vs    extra history reads.
+ 30 Sep 2026                                                            98.25 min for Native (§4.6).
+                                         Unit · Attention read
+ A arXiv
+ §§3–4 · Table 2 · App. C.4
+
+
+ 04 · Recurrent State                    Construction state             Learned recurrent refresh      Warm embeddings
+ Encoders for Efficient                  Feed previous                  Authors report 1.8–4×          within a solve.
+ Neural Combinatorial                    embeddings into shallow        latency reduction across       Endogenous decisions
+ Optimization                            encoder                        settings.                      in TSP, CVRP and
+ Sep 2026                                Unit · Remaining nodes per                                    orienteering.
+ P ECML PKDD                             step
+ §§3.2–3.4, 4.2, 5
+
+
+ 05 · Incrementally-                     Quantized activations          Code equality stops            Direct precedent for
+ Computable Neural                       Discretize activations         propagation                    edit-local internal
+ Networks                                and update compressed          4× average theoretical         reuse.
+ Jul 2023                                operations                     operation ratio in one edit    Modified OPT-125M.
+ W ICML workshop                                                        regime. Not timing.            Quantization changes
+                                         Unit · Vectors and changed
+ §§3–4 · Table 2                         entries                                                       model.
+
+
+Select a title to open the source. P = published, A = preprint, W = workshop, R = repository manuscript, V = author-
+reported acceptance. “No edit savings” refers to support for the proposed claim, not every possible metric in the
+paper.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y     /     E D I T E D P R OB L E M S                                                             19
+RE SE ARCH RE VIE W      /   B / C OM PA R I S ON M AT R I X 0 2                                                    14 DE C 2026
+
+
+
+
+Starting papers and the closest match
+The remaining four starting papers cover recurrence, graph updates, training and serving. The final
+row is the closest match found beyond the seed set.
+
+ Paper and source                       Memory and method              Invalidation and cost           Overlap and limit
+
+ 06 · AdaR · Adaptive                   Graph embeddings               Vary iteration budget and       Strong compute-
+ Recurrent Message                      Step-conditioned               update direction                matched recurrent
+ Passing for Test Time                  recurrent updates,             Tests budget scaling. No edit   baseline.
+ Computing on Graphs                    proxies and gradient           speedup established.            Training and testing at
+ Jul 2026                               supervision                                                    different depths on
+ P ICML                                                                                                graph tasks.
+                                        Unit · Node and iteration
+ §§3.2–3.4, 4.3 · Tables 1–2
+
+
+ 07 · RIPPLE++ ·                        GNN aggregates                 Structural propagation plus     Strong deterministic
+ Incremental GNN                        Propagate changes              aggregation-specific rules      incremental execution.
+ Inference on Evolving                  using operator                 Reported 2.2–24× throughput     Needs supported
+ Graphs                                 semantics and cached           against studied baselines in    operators and graph
+ 18 Jan 2026                            inboxes                        single-machine tests.           structure.
+ A arXiv
+                                        Unit · Vertex, layer,
+ §§3.3–3.5, 4, 6                        message
+
+
+ 08 · ReInc · Scaling                   Training intermediates         Execution schedule and          Systems design for
+ Training of Dynamic                    Two-level cache and            reuse policy                    cache accounting.
+ Graph Neural Networks                  incremental aggregation        Up to an order of magnitude     Distributed training
+ 25 Jan 2025                                                           in training. No inference       objective.
+                                        Unit · Windows and
+ A arXiv                                                               conversion.
+                                        snapshots
+ §§3.1–3.5, 5.3–5.5
+
+
+ 09 · CacheBlend · Fast                 Transformer KV                 High KV deviation               Selective refresh
+ LLM Serving for RAG with               Fuse cached text chunks        estimated from preceding        without a proof graph.
+ Cached Knowledge                       and repair selected KV         computation                     Input assembly and
+ Fusion                                                                2.2–3.3× time to first token    prefill. Later reasoning
+                                        Unit · Token by layer
+ Mar–Apr 2025                                                          (TTFT), 2.8–5× throughput vs    may differ.
+ P EuroSys                                                             full KV recompute.
+ §§4.2–4.3, 7
+
+
+ 10 · DeltaNAR · Learning               Distances, witnesses           Supervised affected region      Closest neural
+ What to Reuse and What                 Encode previous                and copy safety                 refutation, including
+ to Recompute in Neural                 solution and edit, learn       Timing profile in Table 29.     rollout and transfer.
+ Algorithmic Reasoning                  copy and affected gates        Main forward pass builds        Only 0.069 whole-graph
+ Jul–Nov 2026                                                          dense messages before           SSSP validity on hard
+                                        Unit · Node or edge
+ R manuscript                                                          gating.                         n=256 slice.
+ Table 3 · suppl. 23, 29, 43
+
+
+Select a title to open the source. P = published, A = preprint, W = workshop, R = repository manuscript, V = author-
+reported acceptance. “No edit savings” refers to support for the proposed claim, not every possible metric in the
+paper.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y    /     E D I T E D P R OB L E M S                                                              20
+RE SE ARCH RE VIE W      /   B / C OM PA R I S ON M AT R I X 0 3                                                    14 DE C 2026
+
+
+
+
+Selective repair in language models
+TTFT measures elapsed time until the first generated token. It omits later decoding. The denominator
+for a reported speedup matters as much as its magnitude.
+
+ Paper and source                       Memory and method              Invalidation and cost           Overlap and limit
+
+ 11 · PatchKV · Efficient KV            Cached KV                      Fitted drift boundary plus      Learned localization
+ Cache Recovery for                     Align prefix, edit and         nonlocal attention              after a real edit.
+ Dynamically Edited LLM                 suffix. Restore blocks at      Mean resume TTFT 2.51–          Assumes aligned suffix.
+ Contexts                               mixed precision.               3.85× faster than full suffix   F1 falls below
+ 18 Aug 2026                                                           recomputation.                  CacheBlend in three of
+                                        Unit · Suffix block
+ A arXiv                                                                                               nine settings.
+ §§III–V · Figs. 3–5
+
+
+ 12 · Contiguity, Not                   Edited prompt KV               Fixed local, attention,         Challenges isolated
+ Importance · Budgeted                  Compare repair masks           random and transplant           importance rankings.
+ Repair of Stale KV Caches              under equal budgets            ranks                           Moving evidence away
+ After Document Edits                                                  13–21× vs full re-prefill in    changes the result.
+                                        Unit · Token windows
+ 16 Sep 2026                                                           reported regime. Local wins
+ A arXiv                                                               adjacent derived cases.
+ Fig. 2 · Tables 1–2
+
+
+ 13 · Request Order                     Persistent KV                  Recompute documents vs          History dependence
+ Matters · Cache-History                Vary request histories         token top-k                     already measured.
+ Sensitivity in Selective               for identical prompts          Both near 5.7× median TTFT      Rolling documents and
+ KV-Cache Reuse                                                        at 5% budget. Order variation   reference fidelity.
+                                        Unit · Token vs coherent
+ 05 Oct 2026                            span                           69.0% to 26.1%.
+ A arXiv
+ §§4.1–4.4
+
+
+ 14 · Budgeted KV-Cache                 Post-deletion KV               Embedding relevance plus        Group selection and
+ Repair for Evolving                    Semantic-Unit Refresh          region allocation               real execution
+ Contexts                               with packed execution          Near full exact match at 5%     baseline.
+ 12 Oct 2026                            Unit · Coherent text unit      on four QA sets. Up to 16.1×    Executor comparison
+ A arXiv                                                               vs interval execution.          differs from full replay.
+ §§3.1–3.3, 4.2–4.4
+
+
+ 15 · CacheWeave ·                      Independent chunk KV           Attention or multi-round        Strong challenge to
+ Learning to Recompute for              Adapt backbone, train          utility supervision             learned relevance and
+ Efficient Position-                    block selector from            Up to 16.1× single-request      iterative selection.
+ Independent KV Caching                 oracle rankings                TTFT. At 5% budget mean         Adapted models. Oracle
+ 01 Nov 2026                                                           relative accuracy loss 1.6%.    uses expensive full
+                                        Unit · Aligned token block
+ A arXiv                                                                                               context offline.
+ §§3.3–4.3, 5.2–5.4
+
+
+Select a title to open the source. P = published, A = preprint, W = workshop, R = repository manuscript, V = author-
+reported acceptance. “No edit savings” refers to support for the proposed claim, not every possible metric in the
+paper.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y    /     E D I T E D P R OB L E M S                                                               21
+RE SE ARCH RE VIE W       /     B / C OM PA R I S ON M AT R I X 0 4                                                   14 DE C 2026
+
+
+
+
+Execution, edits and hybrid caches
+A suffix can be reused across edits even when its original context has changed. A fixed-size recurrent
+state creates a different repair problem from a token-indexed cache.
+
+ Paper and source                          Memory and method              Invalidation and cost          Overlap and limit
+
+ 16 · Fast to Start, Slow to               Chunk KV                       Audits partial refresh         Require full completion
+ Finish · Position-                        Reimplement eight              under reasoning                latency.
+ Independent Caching for                   methods and trace              Two methods can finish later   Four reasoning models
+ Reasoning Models                          output shifts                  despite faster starts.         and three QA
+ 30 Nov 2026                               Unit · Token and request                                      benchmarks.
+ A arXiv
+ §§3.3–3.4, 6
+
+
+ 17 · PIE · Let the Code LLM               Code KV                        Position correction,           Insertion, deletion and
+ Edit Itself When You Edit                 Undo and reapply rotary        encode changed text            multi-place edits.
+ the Code                                  position transforms after      Reports over 85% lower         Positional repair does
+ 2025                                      edits                          computational overhead vs      not guarantee semantic
+ P ICLR                                                                   full recompute.                equivalence.
+                                           Unit · Unchanged suffix
+ Abstract · RepoBench-C-8k                 keys
+ tests
+
+
+ 18 · Context Language                     Context and KV                 Span identity under edits      Essential unconditional
+ Models · Suffix Cache                     Keep states for surviving      65% of standard SGLang         reuse baseline.
+ Reuse                                     context in an editing          prefix-reuse FLOPs on          Preserves some
+ 29 Sep 2026                               agent                          BrowseComp-Plus.               influence of removed
+ A arXiv                                                                                                 text.
+                                           Unit · Surviving tokens
+ §§4.3, 5.3 · Fig. 9 · App. B
+
+
+ 19 · CacheReforge ·                       Versioned KV                   Choose reuse, bounded          Adaptive fallback and
+ Bounded Recovery for                      Calibrate sensitivity,         recovery or full suffix        repeated changes.
+ Stale KV Caches under                     track cumulative adapter       Reports 5.44% of layers        Model weights change.
+ Evolving Adapters                         drift                          recomputed and 93.2% lower     KL is a fidelity measure.
+ 25 Sep 2026                                                              maintenance time vs fresh
+                                           Unit · Restart layer
+ A arXiv                                                                  prefill.
+ Abstract · offline calibration
+
+
+ 20 · LinearKV · One                       Hybrid state and KV            Choose initializer, repair     Architectures expose
+ Cached State Suffices for                 Decouple recurrent-            attention                      different reusable units.
+ Position-Independent                      state initialization and       TTFT down to 0.46× full        State composition can
+ Caching in Hybrid LLMs                    attention recovery             prefill in study.              lose accuracy even
+ 31 Jul 2026                               Unit · Chunk state                                            when analytically exact
+ A arXiv                                                                                                 for a layer.
+ §§3.2, 4.2–4.4
+
+
+Select a title to open the source. P = published, A = preprint, W = workshop, R = repository manuscript, V = author-
+reported acceptance. “No edit savings” refers to support for the proposed claim, not every possible metric in the
+paper.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y       /     E D I T E D P R OB L E M S                                                            22
+RE SE ARCH RE VIE W          /   B / C OM PA R I S ON M AT R I X 0 5                                                     14 DE C 2026
+
+
+
+
+Classical repair and reoptimization
+An efficient update can exploit an exact invariant, predict a plausible solution component or initialize a
+new solve. Evaluate these alternatives separately.
+
+ Paper and source                           Memory and method              Invalidation and cost            Overlap and limit
+
+ 21 · Lifelong Planning A*                  Path cost and one-step         Local consistency restored       Exact comparator for
+ May 2004                                   lookahead                      after cost changes               graph repair.
+ P Artificial Intelligence                  Repair shortest paths          Can reduce expansions on         Explicit transition and
+ §§4.1–4.2, 5.1                             using a priority queue         repeated searches. No            cost structure.
+                                                                           universal gain.
+                                            Unit · Inconsistent vertex
+
+
+ 22 · Adaptive Functional                   Execution trace                Track reads and propagate        Local replay predates
+ Programming                                Record dynamic data and        changes                          neural methods.
+ Nov 2006                                   control dependencies           Work depends on the affected     Requires instrumentable
+ P ACM TOPLAS                               Unit · Recorded                trace and tracking overhead.     dependencies.
+ pp. 990–994 · change                       computation
+ propagation
+
+
+ 23 · Learning to                           Earlier feasible solution      Learned persistence score        Direct learned reuse of
+ Repeatedly Solve Routing                   Predict which vehicle-         Restricts search. Reported       an old solution.
+ Problems                                   route edges to fix after       solution gap 0–1.7%, a quality   Static clients, changed
+ Apr 2024                                   demand changes                 metric.                          demand. Fixing can
+ P Networks                                                                                                 exclude an optimum.
+                                            Unit · Route edge
+ Preprint §§4.1–4.2, 5
+
+
+ 24 · Learning to Warm-                     Solver iterate                 Predict start from instance      Controls for faster
+ Start Fixed-Point                          Learn initialization           features                         convergence alone.
+ Optimization Algorithms                    through unrolled solver        Evaluates progress and           A previously solved
+ May 2024                                   steps                          iterations to tolerance.         instance is unnecessary.
+ P JMLR
+                                            Unit · Entire initial vector
+ §§3, 5–6
+
+
+ 25 · MiLoop · Selective                    Construction                   Reinforcement-trained            Adaptive retention
+ Memory Propagation for                     embeddings                     gating                           during construction.
+ Neural Combinatorial                       Fuse memory before             Shallow policy across four       Internal rollout rather
+ Optimization                               attention and gate after it    optimization tasks. No post-     than external revision.
+ 01 Oct 2026                                                               edit timing claim.
+                                            Unit · Decision step and
+ A arXiv                                    node
+ Abstract · method
+
+
+Select a title to open the source. P = published, A = preprint, W = workshop, R = repository manuscript, V = author-
+reported acceptance. “No edit savings” refers to support for the proposed claim, not every possible metric in the
+paper.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y        /     E D I T E D P R OB L E M S                                                              23
+RE SE ARCH RE VIE W      /   B / C OM PA R I S ON M AT R I X 0 6                                                   14 DE C 2026
+
+
+
+
+Reasoning, dependencies and interventions
+A learned relation can predict interaction without identifying a safe update order. Intervention
+experiments must control the other states in the cache.
+
+ Paper and source                       Memory and method              Invalidation and cost         Overlap and limit
+
+ 26 · The CLRS Algorithmic              Supervised hints               No incremental invalidator    Ground truth and
+ Reasoning Benchmark                    Algorithm traces and           Benchmark. No edit savings.   evaluation structure.
+ Jul 2022                               out-of-size testing                                          Cold algorithm
+ P ICML                                 Unit · Algorithm step                                        executions.
+ §§3.3, 4.1–4.4
+
+
+ 27 · The Deep Equilibrium              Implicit embeddings            Convergence-based             Warm-start and
+ Algorithmic Reasoner                   Solve for a learned fixed      solver                        adaptive-depth control.
+ 2024                                   point                          Can reduce GNN iterations.    Equilibrium may be
+ W CVPR MAR                             Unit · Global recurrent        No matched edit latency.      inaccurate.
+ §§2–4                                  iterate
+
+
+ 28 · Neural Relational                 Interaction graph              Posterior over edge types     Precedent for learning
+ Inference for Interacting              Infer latent edges from        No edit speed claim.          dependencies.
+ Systems                                observations                                                 Interaction structure
+ Jul 2018                               Unit · Pairwise relation                                     need not be
+ P ICML                                                                                              computational
+ §3 · encoder and decoder                                                                            dependence.
+
+ 29 · The Curse of Multiple             Patched activations            Diagnostic conditional        Refutes novelty of
+ Mediators · Hidden                     Separate interaction           influence                     nonadditive patch
+ Interaction Effects in                 effects in activation          No deployed inference         effects alone.
+ Activation Patching                    interventions                  saving.                       Interpretability setting.
+ Jun 2026                               Unit · Component and
+ V NeurIPS 2026                         group
+ §§3–5 · GPT-2 IOI
+
+
+ 30 · When Can LLM                      Accepted subanswers            Reject or retry on failed     Correctness and
+ Reasoning Reliably Reuse               Verify local candidates        checks                        verification overhead.
+ Intermediate Results?                  before reuse                   Analyzes expected attempts    Unchanged task.
+ 20 Oct 2026                                                           and checking cost.            Success of the verifier
+                                        Unit · Subproblem
+ A arXiv                                                                                             matters.
+ Abstract · local retry analysis
+
+
+Select a title to open the source. P = published, A = preprint, W = workshop, R = repository manuscript, V = author-
+reported acceptance. “No edit savings” refers to support for the proposed claim, not every possible metric in the
+paper.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y    /     E D I T E D P R OB L E M S                                                             24
+RE SE ARCH RE VIE W      /   B / C OM PA R I S ON M AT R I X 0 7                                                    14 DE C 2026
+
+
+
+
+Forgetting and recurrent computation
+Selection can change content, the number of internal steps or the arithmetic actually performed.
+These mechanisms answer separate questions.
+
+ Paper and source                       Memory and method              Invalidation and cost           Overlap and limit
+
+ 31 · Learning to Forget ·              Cell state                     Input-conditioned forget        Core memory
+ Continual Prediction with              Learn multiplicative           gate                            precedent.
+ LSTM                                   forgetting                     No selective edit computation   Forgetting still evaluates
+ Oct 2000                               Unit · Cell and step           demonstrated.                   gates.
+ P Neural Computation
+ Abstract · pp. 2451–2471
+
+
+ 32 · Adaptive                          Recurrent state                Learned cumulative halt         Budget learning
+ Computation Time for                   Learn variable internal        Trades computation steps        precedent.
+ Recurrent Neural                       depth                          against task loss.              No saved post-solve
+ Networks                                                                                              trace.
+                                        Unit · Step within input
+ Mar 2016
+ A arXiv
+ §2 · halting and ponder cost
+
+
+ 33 · Skip RNN · Learning to            Previous hidden vector         Learned update or carry         Joint quality and work
+ Skip State Updates                     Binary update decisions        Reduces updates on              objective.
+ 2018                                   with computation penalty       sequence tasks.                 Skips new observations,
+ P ICLR                                 Unit · Whole time step                                         no edited earlier
+ §§3.1–3.2, 4                                                                                          solution.
+
+ 34 · Delta Networks for                Running preactivations         Threshold significant           Cheap nonlearned
+ Optimized Recurrent                    Maintain incremental           changes                         temporal control.
+ Network Computation                    matrix products                Reports 9× cost reduction on    Threshold depends on
+ Aug 2017                                                              TIDIGITS. Sparse operation      signal and
+                                        Unit · Activation delta
+ P ICML                                                                metric.                         implementation.
+ §§2–3, 6.2–6.3
+
+
+ 35 · Mamba · Linear-Time               Compressed sequence            Selective transition and        Tests portability
+ Sequence Modeling with                 history                        write                           beyond attention.
+ Selective State Spaces                 Input-dependent state-         Linear scan in sequence         Earlier edits can change
+ 2024                                   space recurrence               length. No edit-local           downstream states.
+ P COLM                                                                guarantee.
+                                        Unit · Channel and token
+ §§3.1–3.5 · Alg. 2
+
+
+Select a title to open the source. P = published, A = preprint, W = workshop, R = repository manuscript, V = author-
+reported acceptance. “No edit savings” refers to support for the proposed claim, not every possible metric in the
+paper.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y    /     E D I T E D P R OB L E M S                                                            25
+RE SE ARCH RE VIE W      /   B / C OM PA R I S ON M AT R I X 0 8                                                    14 DE C 2026
+
+
+
+
+Conditional execution and eviction
+These are serious priority challenges to a generic learned reuse policy. Hardware savings depend on
+how the unused operations are removed.
+
+ Paper and source                       Memory and method              Invalidation and cost           Overlap and limit
+
+ 36 · Eventful Transformers             Vision features                Delta rank or threshold         Actual sparse
+ Oct 2023                               Maintain token buffers,        Up to 1.74× GPU and 2.48×       execution without a
+ P ICCV                                 update changed rows            CPU wall-time speedups.         supplied task DAG.
+ §4.1 · wall-time discussion            Unit · Patch and layer                                         Temporal video similarity.
+
+
+ 37 · Déjà Vu · Learning-               Reference-frame                Learned hard gates,             Very close on learned
+ based Inter-Frame                      representations                grouped frames                  gates and accumulated
+ Computation Reuse                      ReuseViT learns                Up to 2.64× faster embedding    error.
+ 2025                                   accuracy and reuse             generation within a 2% error    Video representations,
+ P PVLDB 18(10)                         losses, compacts work          bound.                          no formal correctness
+ §§4.2–4.3, 5.2–5.3                     Unit · Token and layer                                         check.
+
+
+ 38 · Learning-to-Cache ·               Previous denoising             Optimized routing               Accuracy–compute
+ Accelerating Diffusion                 features                       schedule                        optimization already
+ Transformer via Layer                  Learn a layer and              46.84% computation              exists.
+ Caching                                timestep caching               removed in the highlighted U-   Within generation, not
+ Dec 2024                               schedule                       ViT example.                    an external edit.
+ P NeurIPS
+                                        Unit · Block and timestep
+ Fig. 1 · Tables 1–3
+
+
+ 39 · DeeBERT · Dynamic                 Current request                Exit when sufficiently          A cheap competitor to
+ Early Exiting for                      features                       confident                       cached depth.
+ Accelerating BERT                      Intermediate classifiers       Up to about 40% inference       No cross-version reuse.
+ Inference                              read partial depth             time saved.
+ Jul 2020                               Unit · Example and depth
+ P ACL
+ Fig. 1 · experiments
+
+
+ 40 · An Imitation Learning             Resident cache lines           Predict replacement utility     Clarifies the phrase
+ Approach for Cache                     Imitate an offline eviction    Optimizes hit outcomes, not     learned cache
+ Replacement                            oracle                         stale-state correction.         invalidation.
+ Jul 2020                               Unit · Cache entry                                             Capacity eviction differs
+ P ICML                                                                                                from validity.
+ Method · PARROT
+
+
+Select a title to open the source. P = published, A = preprint, W = workshop, R = repository manuscript, V = author-
+reported acceptance. “No edit savings” refers to support for the proposed claim, not every possible metric in the
+paper.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y    /     E D I T E D P R OB L E M S                                                            26
+RE SE ARCH RE VIE W      /   B / C OM PA R I S ON M AT R I X 0 9                                                      14 DE C 2026
+
+
+
+
+Reasoning and knowledge revision
+A correct revision can be produced by a fresh solve. A stored rule can be wrong even if one corrected
+answer happens to be right.
+
+ Paper and source                       Memory and method              Invalidation and cost             Overlap and limit
+
+ 41 · Coconut · Training                Continuous thoughts            No edit invalidation              Possible host
+ Large Language Models to               Feed final hidden vectors      Studies latent reasoning steps    architecture only.
+ Reason in a Continuous                 back as inputs                 and quality.                      No retained edited trace
+ Latent Space                                                                                            evaluated.
+                                        Unit · Reasoning token
+ 2025
+ P COLM
+ §§3, 4.2–4.4, 5
+
+ 42 · Scaling up Test-Time              Depth state                    Adaptive test-time exit           Recurrent latent
+ Compute with Latent                    Iterate a shared               Variable test compute, no         baseline.
+ Reasoning · A Recurrent                transformer block              edited-solve speed claim.         Single-query depth
+ Depth Approach                                                                                          control.
+                                        Unit · Iteration or token
+ Dec 2025
+ P NeurIPS
+ §§3, 5, 6.1
+
+ 43 · Belief Revision · The             Expressed conclusion           Labeled revision behavior         Behavioral test of
+ Adaptability of Large                  Update or maintain beliefs     No skipped-work test.             revision vs preservation.
+ Language Models                        as evidence arrives                                              Correct output can be
+ Reasoning                                                                                               regenerated from scratch.
+                                        Unit · Premise and belief
+ Nov 2024
+ P EMNLP
+ Belief-R · dataset and metrics
+
+ 44 · Revision-Ready                    Text ledger                    Re-evaluate after a               Correct answers can
+ Memory · What a Note                   Probe whether                  correction                        conceal wrong rules.
+ Must Keep So That a                    compressed notes               32-character notes keep           Small synthetic audit,
+ Changed Premise Can Be                 preserve binding rules         98% recall while revision falls   external notes.
+ Recomputed                                                            to 57% in study.
+                                        Unit · Operand and rule
+ 10 Dec 2026
+ A arXiv
+ §§3–7
+
+ 45 · MQuAKE · Assessing                Model knowledge or             Edit knowledge and test           Counterfactual
+ Knowledge Editing in                   external facts                 consequences                      consistency control.
+ Language Models via                    Assess implications of         Quality benchmark, no trace       Persistence across
+ Multi-Hop Questions                    edited facts                   reuse test.                       questions differs from
+ Dec 2023                               Unit · Fact and downstream                                       per-instance
+ P EMNLP                                answer                                                           computation.
+ Dataset and multi-hop
+ evaluation
+
+
+Select a title to open the source. P = published, A = preprint, W = workshop, R = repository manuscript, V = author-
+reported acceptance. “No edit savings” refers to support for the proposed claim, not every possible metric in the
+paper.
+
+
+
+C OM P U TAT I ON A L M E M OR Y    /     E D I T E D P R OB L E M S                                                                27
+RE SE ARCH RE VIE W      /   B / C OM PA R I S ON M AT R I X 1 0                                                    14 DE C 2026
+
+
+
+
+Recent challenges to novelty
+Late-bound probes, validity checks, group repair and cross-model cache sharing all have prior art.
+These papers make a generic memory proposal hard to defend.
+
+ Paper and source                       Memory and method               Invalidation and cost          Overlap and limit
+
+ 46 · MemShift · Separating             Derived personal values         Report detection separately    Refutes novelty of
+ Detection from Repair in               Fork synthetic records          from new value correctness     separating detection
+ LLM-Derived Personal                   and log invalidations vs        Benchmark with exact           from repair.
+ Memory                                 repair                          scoring. No hidden-state       Typed records and explicit
+ 02 Nov 2026                                                            acceleration shown.            derived facts.
+                                        Unit · Item and dependency
+ A arXiv
+ §§3.3–3.4, 6.1–6.2
+
+ 47 · When Nothing                      Agent notes and                 Live validation with cost      Strong objection to a
+ Announces the Change ·                 certificates                    gates                          general validity-plus-
+ Derivation-Certificate                 Recheck premises, repair        DCM-Core reports 25.7%         cost claim.
+ Memory                                 from observed changes           lower cost than memoryless     External evidence and tool
+ 30 Nov 2026                                                            re-solving on covered tasks.   calls.
+                                        Unit · Premise and action
+ A arXiv
+ §§5.1–5.3, 7.1
+
+ 48 · CATCH · Counterfactual            Trajectory context              Controlled changes to          Late probes alone are
+ Assessment of Trajectory               Commit context before           necessary events               already studied.
+ Context Handling                       revealing the probe             Compares paired                Long-context behavior,
+ 09 Dec 2026                                                            compositional success at       not hidden execution
+                                        Unit · Event and later action
+ A arXiv                                                                different access budgets.      masks.
+ Tables 1–3 · CATCH-
+ Compose
+
+ 49 · RaReCache · Cross-                Transferred KV                  Rank disagreement              Cross-model reuse is
+ Model KV Cache Reuse                   Reuse smaller-model KV          identifies refresh set         distinct from zero-shot
+ 08 Oct 2026                            for larger target               Up to 3.04× prefill speedup.   gate portability.
+ A arXiv                                Unit · Token position           Quality depends on             Models and cached
+ Tables 2–3 · cross-model                                               recomputation ratio.           tensors must be
+ tests                                                                                                 compatible.
+
+ 50 · CARVE · Efficient                 Reused KV                       Query-conditioned planner      Strong grouped-repair
+ Cache-Fused RAG with                   Use entity–chunk graph to       and value scaling              comparator.
+ Task-Aware                             plan repairs                    Reports +4.1 F1 points vs      RAG assembly with
+ Recomputation and KV-                                                  CacheBlend at comparable       explicit index.
+                                        Unit · Chunk pair
+ Scaling                                                                recompute ratio and 8.71–
+ 01 Dec 2026                                                            62.31× TTFT vs full prefill.
+ A arXiv
+ §§3.2, 4.3–4.4, 6
+
+
+Select a title to open the source. P = published, A = preprint, W = workshop, R = repository manuscript, V = author-
+reported acceptance. “No edit savings” refers to support for the proposed claim, not every possible metric in the
+paper.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y    /     E D I T E D P R OB L E M S                                                             28
+RE SE ARCH RE VIE W      /   T E C H N I C A L S U P P L E M E N T / S E L E C T I ON                       14 DE C 2026
+
+
+
+
+Train on executable decisions
+A predictor can be excellent at finding changed states and still choose the wrong set
+to refresh. Test what the previous computation can replace before inspecting its fresh
+counterpart.
+
+The unit of supervision
+For each training edit, choose a stale set S and candidate slot i outside S. Replay both S and S ∪ {i}
+with the same frozen solver. Define L as cross-entropy over the correct edited answer. Compute a
+signed training target and a diagnostic interaction for two different slots i and j.
+
+  target(i, S) = L(S ∪ {i}) − L(S)
+  interaction(i, j) = L({i, j}) − L({i}) − L({j}) + L(∅)
+
+Positive target means that keeping i increases loss in this particular context. A negative value means
+it helps. For binary whole-answer loss on page 7, the two individual effects are zero and the joint
+interaction is one. A squared-error or Huber objective can predict the signed target. Always evaluate
+the actual discrete answer separately. [12] [15] [29]
+
+A cheap two-pass policy
+First pass. Reserve the final readout and directly edited inputs for fresh execution. Score every
+candidate from stored features. Propose a refresh set that fits the budget, using predicted harm
+divided by incoming edge count plus a small fixed row cost. For each retained candidate, omit its own
+bit from S when scoring.
+
+Second pass. Re-score using the proposed neighboring stale fraction and the number of earlier
+consecutive stale rounds. Make one cost-matched swap pass and commit. Group the selected rows
+by round and compute in order. No unselected output is evaluated merely to decide whether it should
+have been selected.
+
+ Control                                      What it isolates
+
+ Shuffled proposals                           Keep the number of cached rows fixed and scramble neighboring mask
+                                              features. A surviving gain may come from capacity alone.
+
+ Same scorer, no mask                         Hold labels, parameter count, cost and seeds fixed. Replace conditional
+                                              features with constant inputs.
+
+ Exact frontier                               Derive the dependency cone or use a deterministic queue. Charge the time
+                                              spent finding it.
+
+ Dense masked replay                          Assert the same outputs as sparse execution before attributing any speed
+                                              difference to skipping.
+
+The protocol is a proposed design. Time a small run first. A provisional allowance for the shared 6,000-graph backbone
+is 1–6 GPU-hours per seed on one 6–8 GB device. Multiply measured batch time by actual updates before committing.
+Training labels may cost more than the optimization itself.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y     /   E D I T E D P R OB L E M S                                                      29
+RE SE ARCH RE VIE W      /   T E C H N I C A L S U P P L E M E N T / T R A N S FE R                                14 DE C 2026
+
+
+
+
+A second test without a supplied graph
+Use a sequence of Boolean instructions where earlier values can be overwritten. This gives
+a cheap test of whether the effect depends on shortest-path algebra or on an explicit graph
+input.
+Task. Start with eight bits. Each instruction reads two registers, applies AND, OR or XOR, and writes
+one register. Solve the complete program, then either flip a starting bit or change one operator. No
+dependency edges are passed to the model. Source and destination IDs in the instructions still
+convey structure.
+
+  Initial values                  A = 1, B = 0, C = 0, D = 0
+  Instruction 1                   C ← A OR B        edit OR to AND
+  Instruction 2                   D ← C XOR B       D changes from 1 to 0
+  Instruction 3                   C ← A AND B       C ends at 0 either way
+
+
+An output-only check of C misses the changed intermediate value that affected D. A symbolic
+interpreter and explicit read/write replay are therefore essential controls. Withhold an extra
+instruction until the model has committed to its cache. CATCH already tests delayed access. [02]
+[22] [46] [48]
+
+Generator check · included in programs.py
+
+ Split                       Instructions                   Programs                  Final vector changed   Unchanged
+
+ Train                       8 or 16                       6,000                      2,542                  3,458
+
+ Validation                  8 or 16                       750                        342                    408
+
+ Test                        8 or 16                       1,000                      396                    604
+
+ Long test                   32                            1,000                      285                    715
+
+I generated these splits and checked that each pair differs at exactly one input bit or instruction and
+that no full input repeats across the listed splits. Copying exact old answers already scores 71.5% on
+the long test.
+
+A falsification test for transfer
+Train a 64-wide recurrent model with eight output bits. Cache the hidden vector after each
+instruction. Test input-only checkpoints, full suffix replay, same-width learned gating, an exact
+interpreter and a frozen scoring rule using only normalized age, distance from edit and confidence
+ranks. Compare on changed answers separately. Require a reliable cold model first.
+
+
+   Limit the claim
+   A new controller trained on the sequence task shows that a method can be reused. Evidence of
+   policy transfer requires fixing the controller and threshold before seeing target labels. Define
+   shared features before training.
+
+
+
+
+C OM P U TAT I ON A L M E M OR Y     /   E D I T E D P R OB L E M S                                                         30
+

@@ -1,0 +1,548 @@
+
+Cites [01]  (2 records, unfiltered)
+
+2026-07-30 https://doi.org/10.48550/arxiv.2607.28432 A foundation model of numerical intelligence with cross-disciplinary generalization
+2026-10-15 https://doi.org/10.48550/arxiv.2610.21414 Learning to Forecast on Multiple Spatiotemporal Hierarchies
+
+Cites [02]  (0 records, unfiltered)
+
+
+
+Cites [03]  (0 records, unfiltered)
+
+
+
+Cites [04]  (1 records, unfiltered)
+
+2026-10-01 https://doi.org/10.48550/arxiv.2610.01685 MiLoop: Selective Memory Propagation for Neural Combinatorial Optimization
+
+Cites [05]  (1 records, unfiltered)
+
+2026-11-09 https://doi.org/10.48550/arxiv.2611.11976 ShiftCache: Fast and Exact Indel Effect Prediction by Reusing Shifted Reference Encodings
+
+Cites [06]  (1 records, unfiltered)
+
+2026-10-13 https://doi.org/10.48550/arxiv.2610.18649 Tiny Recursive Message Passing
+
+Cites [07]  (1 records, unfiltered)
+
+2026-07-13 https://doi.org/10.1145/3806645.3807597 ATLAS: Efficient Out-of-Core Inference for Billion-Scale Graph Neural Networks
+
+Cites [08]  (3 records, unfiltered)
+
+2025-08-25 https://doi.org/10.52152/pv91e664 APPLICATIONS OF DYNAMIC GRAPH ALGORITHMS IN REAL-TIME TRAFFIC AND NETWORK OPTIMIZATION
+2025-08-20 https://doi.org/10.1080/1206212x.2025.2546622 Enhanced graph convolutional networks: adaptive aggregation
+2026-07-26 https://doi.org/10.1145/3770743.3804433 TopGQ: Fast GNN Post-Training Quantization Leveraging Topology Information
+
+Cites [09]  (495 records, unfiltered)
+
+2026-01-02 https://doi.org/10.1007/s41019-025-00335-5 Retrieval-Augmented Generation for AI-Generated Content: A Survey
+2026-04-20 https://doi.org/10.48550/arxiv.2510.04618 Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models
+2024-08-04 https://doi.org/10.1145/3651890.3672274 CacheGen: KV Cache Compression and Streaming for Fast Large Language Model Serving
+2025-11-07 https://doi.org/10.1145/3768628 RAGCache: Efficient Knowledge Caching for Retrieval-Augmented Generation
+2025-08-03 https://doi.org/10.1145/3711896.3737413 BurstGPT: A Real-World Workload Dataset to Optimize LLM Serving Systems
+2025-05-01 https://doi.org/10.48550/arxiv.2412.19442 A Survey on Large Language Model Acceleration based on KV Cache Management
+2024-09-23 https://doi.org/10.1109/hpec62836.2024.10938426 LLM Inference Serving: Survey of Recent Advances and Opportunities
+2025-10-06 https://doi.org/10.48550/arxiv.2410.15332 EPIC: Efficient Position-Independent Caching for Serving Large Language Models
+2025-11-04 https://doi.org/10.48550/arxiv.2511.02230 Continuum: Efficient and Robust Multi-Turn LLM Agent Scheduling with KV Cache Time-to-Live
+2025-01-01 https://doi.org/10.52202/085713-4461 KVLink: Accelerating Large Language Models via Efficient KV Cache Reuse
+2025-01-01 https://doi.org/10.18653/v1/2025.emnlp-main.334 TurboRAG: Accelerating Retrieval-Augmented Generation with Precomputed KV Caches for Chunked Text
+2025-06-03 https://doi.org/10.48550/arxiv.2506.02634 KVCache Cache in the Wild: Characterizing and Optimizing KVCache Cache at a Large Cloud Provider
+2025-01-01 https://doi.org/10.52202/085713-0605 KVCOMM: Online Cross-context KV-cache Communication for Efficient LLM-based Multi-agent Systems
+2025-05-01 https://doi.org/10.48550/arxiv.2412.10319 SCBench: A KV Cache-Centric Analysis of Long-Context Methods
+2026-01-31 https://doi.org/10.1109/hpca68181.2026.11408569 The Cost of Dynamic Reasoning: Demystifying AI Agents and Test-Time Scaling from an AI Infrastructure Perspective
+2025-01-01 https://doi.org/10.1109/tifs.2025.3622954 The Early Bird Catches the Leak: Unveiling Timing Side Channels in LLM Serving Systems
+2025-05-01 https://doi.org/10.48550/arxiv.2409.15355 Block-Attention for Efficient Prefilling
+2025-04-03 https://doi.org/10.48550/arxiv.2504.02441 Cognitive Memory in Large Language Models
+2025-03-17 https://doi.org/10.48550/arxiv.2503.16525 KVShare: An LLM Service System with Efficient and Effective Multi-Tenant KV Cache Reuse
+2026-06-29 https://doi.org/10.48550/arxiv.2606.30560 TraceLab: Characterizing Coding Agent Workloads for LLM Serving
+2025-06-20 https://doi.org/10.1145/3695053.3731093 RAGO: Systematic Performance Optimization for Retrieval-Augmented Generation Serving
+2025-01-01 https://doi.org/10.52202/085713-3451 Agentic Plan Caching: Test-Time Memory for Fast and Cost-Efficient LLM Agents
+2025-01-24 https://doi.org/10.48550/arxiv.2501.14417 DeepServe: Serverless Large Language Model Serving at Scale
+2025-03-30 https://doi.org/10.1145/3689031.3717472 Empower Vision Applications with LoRA LMM
+2025-10-06 https://doi.org/10.48550/arxiv.2410.03065 Compute Or Load KV Cache? Why Not Both?
+2025-10-12 https://doi.org/10.1145/3731569.3764834 PrefillOnly: An Inference Engine for Prefill-only Workloads in Large Language Model Applications
+2025-10-06 https://doi.org/10.48550/arxiv.2502.07776 Auditing Prompt Caching in Language Model APIs
+2026-03-22 https://doi.org/10.1145/3779212.3790236 Towards High-Goodput LLM Serving with Prefill-decode Multiplexing
+2026-04-20 https://doi.org/10.48550/arxiv.2510.03346 KVComm: Enabling Efficient LLM Communication through Selective KV Sharing
+2026-01-09 https://doi.org/10.48550/arxiv.2601.06007 Don't Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks
+2026-05-18 https://doi.org/10.1145/3802046 Efficient LLM Serving for Agentic Workflows: A Data Systems Perspective
+2026-04-20 https://doi.org/10.48550/arxiv.2511.01815 KV Cache Transform Coding for Compact Storage in LLM Inference
+2026-04-02 https://doi.org/10.1145/3786627 Beluga: A CXL-Based Memory Architecture for Scalable and Efficient LLM KVCache Management
+2026-04-26 https://doi.org/10.1109/ispass69572.2026.00012 LLMServingSim 2.0: A Unified Simulator for Heterogeneous and Disaggregated LLM Serving Infrastructure
+2026-09-29 https://doi.org/10.48550/arxiv.2602.02579 ProphetKV: User-Query-Driven Selective Recomputation for Efficient KV Cache Reuse in Retrieval-Augmented Generation
+2026-09-29 https://doi.org/10.48550/arxiv.2502.01941 Semantic Integrity Matters: Benchmarking and Preserving High-Density Reasoning in KV Cache Compression
+2026-05-30 https://doi.org/10.48550/arxiv.2606.00866 Idleness is Relative: Exploiting Tool-Call Idle Windows for Offloading in Agentic Systems with MORI
+2026-04-16 https://doi.org/10.48550/arxiv.2604.15039 Prefill-as-a-Service: KVCache of Next-Generation Models Could Go Cross-Datacenter
+2026-04-26 https://doi.org/10.1145/3767295.3769316 FlexPipe: Adapting Dynamic LLM Serving Through Inflight Pipeline Refactoring in Fragmented Serverless Clusters
+2026-05-05 https://doi.org/10.48550/arxiv.2605.03375 Tutti: Making SSD-Backed KV Cache Practical for Long-Context LLM Serving
+2026-09-29 https://doi.org/10.48550/arxiv.2609.37725 Context Language Models
+2026-09-29 https://doi.org/10.48550/arxiv.2602.01053 LRAgent: Efficient KV Cache Sharing for Multi-LoRA LLM Agents
+2026-04-03 https://doi.org/10.48550/arxiv.2604.03143 TokenDance: Scaling Multi-Agent LLM Serving via Collective KV Cache Sharing
+2026-04-20 https://doi.org/10.48550/arxiv.2602.06502 DualMap: Enabling Both Cache Affinity and Load Balancing for Distributed LLM Serving
+2026-04-26 https://doi.org/10.1145/3767295.3769328 TokenFlow: Responsive LLM Text Streaming Serving under Request Burst via Preemptive Scheduling
+2026-04-02 https://doi.org/10.1145/3786655 From Prefix Cache to Fusion RAG Cache: Accelerating LLM Inference in Retrieval-Augmented Generation
+2026-09-29 https://doi.org/10.48550/arxiv.2603.13289 RelayCaching: Accelerating LLM Collaboration via Decoding KV Cache Reuse
+2026-04-14 https://doi.org/10.48550/arxiv.2604.13226 KV Packet: Recomputation-Free Context-Independent KV Caching for LLMs
+2026-05-07 https://doi.org/10.48550/arxiv.2605.06472 Efficient Serving for Dynamic Agent Workflows with Prediction-based KV-Cache Management
+2026-04-17 https://doi.org/10.48550/arxiv.2605.05219 Sparse Prefix Caching for Hybrid and Recurrent LLM Serving
+2026-06-15 https://doi.org/10.48550/arxiv.2606.17034 KVEraser: Learning to Steer KV Cache for Efficient Localized Context Erasing
+2026-06-14 https://doi.org/10.48550/arxiv.2606.17107 Models Take Notes at Prefill: KV Cache Can Be Editable and Composable
+2026-11-14 https://doi.org/10.1145/3828523.3857127 HYPIC: Position-Independent Caching for Hybrid-Attention LLM Serving
+2026-07-16 https://doi.org/10.48550/arxiv.2608.14624 Learning Agent Execution for KV-Cache Management in Agentic Serving
+2026-05-31 https://doi.org/10.48550/arxiv.2606.01065 Leyline: KV Cache Directives for Agentic Inference
+2026-03-14 https://doi.org/10.1609/aaai.v40i41.40827 SubGCache: Accelerating Graph-based RAG with Subgraph-level KV Cache
+2026-03-30 https://doi.org/10.48550/arxiv.2603.28101 Heddle: A Distributed Orchestration System for Agentic RL Rollout
+2026-07-09 https://doi.org/10.48550/arxiv.2607.08565 SMetric: Rethink LLM Scheduling for Serving Agents with Balanced Session-centric Scheduling
+2026-07-01 https://doi.org/10.1109/icccn69946.2026.11662998 Semantic Caching of Contextual Summaries for Efficient Question-Answering with Language Models
+2026-04-07 https://doi.org/10.48550/arxiv.2604.06036 CodecSight: Leveraging Video Codec Signals for Efficient Streaming VLM Inference
+2026-05-17 https://doi.org/10.48550/arxiv.2605.17613 VeriCache: Turning Lossy KV Cache into Lossless LLM Inference
+2026-01-01 https://doi.org/10.18653/2026.emnlp-main.113 A3: Attention-Aware Accurate KV Cache Fusion for Fast Large Language Model Serving
+2026-12-13 https://doi.org/10.1145/3801927.3858638 CacheSolidarity: Preventing Prefix Caching Side Channels in Multi-tenant LLM Serving Systems
+2026-03-15 https://doi.org/10.48550/arxiv.2603.14371 OxyGen: Unified KV Cache Management for VLA Inference under Multi-Task Parallelism
+2026-06-20 https://doi.org/10.1145/3745756.3809195 Agent-X: Full Pipeline Acceleration of On-device AI Agents
+2026-08-08 https://doi.org/10.1145/3770855.3817715 C 2 KV: Compressed and Composable KV Cache Reuse for Efficient LLM Inference
+2026-06-01 https://doi.org/10.1109/eitce70137.2026.11634378 CacheRoute: KV-Cache-Aware Routing for LLM Backend Services on Kubernetes
+2026-07-03 https://doi.org/10.48550/arxiv.2608.13573 A Year in LLM Serving: Workload Evolution, Caching and Load-Balancing
+2026-10-14 https://doi.org/10.48550/arxiv.2610.19366 Seeing, Maintaining, and Learning: The Evolution of Multimodal Agent Memory
+2026-06-20 https://doi.org/10.1145/3745756.3809234 KVSwap: Disk-aware KV Cache Offloading for Long-Context On-device Inference
+2026-04-20 https://doi.org/10.48550/arxiv.2505.12065 Demystifying and Enhancing the Efficiency of Large Language Model Based Search Agents
+2026-09-29 https://doi.org/10.48550/arxiv.2603.05353 InfoFlow KV: Information-Flow-Aware KV Recomputation for Long Context
+2026-06-20 https://doi.org/10.1145/3745756.3809243 VLMCache: Efficient On-Device Vision-Language Model Inference
+2026-06-04 https://doi.org/10.48550/arxiv.2606.06256 RedKnot: Efficient Long-Context LLM Serving with Head-Aware KV Reuse and SegPagedAttention
+2026-06-20 https://doi.org/10.48550/arxiv.2606.21842 Agent-Assisted Side-Channel Attacks on Non-Prefix KV Cache in RAG
+2026-07-05 https://doi.org/10.48550/arxiv.2607.04281 Risk-Constrained Freshness-Aware Semantic Caching for Open-Web Retrieval-Augmented LLMs
+2026-05-10 https://doi.org/10.48550/arxiv.2607.02525 PEEK: Predictive Queue-Informed KV Cache Management for LLM Serving
+2026-07-09 https://doi.org/10.48550/arxiv.2607.08032 What to Keep, What to Forget: A Rate--Distortion View of Memory Compaction in LLMs and Agents
+2026-09-30 https://doi.org/10.48550/arxiv.2609.39131 Characterizing High Bandwidth Flash for LLM Serving
+2024-11-28 https://doi.org/10.48550/arxiv.2411.19379 Marconi: Prefix Caching for the Era of Hybrid LLMs
+2025-04-28 https://doi.org/10.48550/arxiv.2504.19720 Taming the Titans: A Survey of Efficient LLM Inference Serving
+2025-10-21 https://doi.org/10.48550/arxiv.2510.18586 TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications
+2025-10-12 https://doi.org/10.1145/3731569.3764806 HedraRAG: Co-Optimizing Generation and Retrieval for Heterogeneous RAG Workflows
+2025-06-17 https://doi.org/10.1145/3725411 Logical and Physical Optimizations for SQL Query Execution over Large Language Models
+2025-10-12 https://doi.org/10.1145/3731569.3764829 IC-Cache: Efficient Large Language Model Serving via In-context Caching
+2025-03-30 https://doi.org/10.1145/3719330.3721230 An I/O Characterizing Study of Offloading LLM Models and KV Caches to NVMe SSD
+2025-06-20 https://doi.org/10.1145/3695053.3731089 HeterRAG: Heterogeneous Processing-in-Memory Acceleration for Retrieval-augmented Generation
+2025-01-01 https://doi.org/10.18653/v1/2025.emnlp-main.209 UNComp: Can Matrix Entropy Uncover Sparsity? — A Compressor Design from an Uncertainty-Aware Perspective
+2025-12-20 https://doi.org/10.48550/arxiv.2512.18194 TraCT: Disaggregated LLM Serving with CXL Shared Memory KV Cache at Rack-Scale
+2025-04-03 https://doi.org/10.48550/arxiv.2504.02921 HyperRAG: Enhancing Quality-Efficiency Tradeoffs in Retrieval-Augmented Generation with Reranker KV-Cache Reuse
+2025-02-24 https://doi.org/10.48550/arxiv.2502.17129 Thus Spake Long-Context Large Language Model
+2026-03-22 https://doi.org/10.1145/3779212.3790200 PAT: Accelerating LLM Decoding via P refix- A ware A t tention with Resource Efficient Multi-Tile Kernel
+2026-02-02 https://doi.org/10.48550/arxiv.2602.01519 You Need an Encoder for Native Position-Independent Caching
+2026-07-26 https://doi.org/10.1145/3770743.3804093 KEEP: A KV-Cache-Centric Memory Management System for Efficient Embodied Planning
+2026-05-18 https://doi.org/10.1145/3802028 CoDec: Prefix-Shared Decoding Kernel for LLMs
+2026-05-29 https://doi.org/10.1145/3805652 UniCache: Unifying Prefix Cache Eviction for Heterogeneous LLM Serving Workloads
+2026-11-01 https://doi.org/10.14778/3860016.3860032 QCFuse: Query-Aware Cache Fusion via Compressed View for Efficient RAG Serving
+2026-06-11 https://doi.org/10.48550/arxiv.2606.13126 MiniPIC: Flexible Position-Independent Caching in <100LOC
+2026-05-01 https://doi.org/10.1109/icde65706.2026.00071 MatKV: Trading Compute for Flash Storage in LLM Inference
+2026-04-12 https://doi.org/10.1145/3786581.3786932 On the Effectiveness of Proposed Techniques to Reduce Energy Consumption in RAG Systems: A Controlled Experiment
+2026-03-14 https://doi.org/10.1609/aaai.v40i36.40266 Sparse Attention Across Multiple-Context KV Cache
+2026-03-03 https://doi.org/10.48550/arxiv.2603.20218 An experimental study of KV cache reuse strategies in chunk-level caching systems
+2026-03-26 https://doi.org/10.1145/3788087 Cache Your Prompt When It's Green — Carbon-Aware Caching for Large Language Model Serving
+2026-04-28 https://doi.org/10.48550/arxiv.2604.25080 CacheFlow: Efficient LLM Serving via Automated 3D-Parallel KV Cache Restoration
+2026-06-22 https://doi.org/10.48550/arxiv.2606.23581 Kamera: Unified Position-Invariant Multimodal KV Cache for Training-Free Reuse
+2026-06-30 https://doi.org/10.48550/arxiv.2607.00151 SmoothAgent: Efficient Long-Horizon LLM-Based Agent Serving with Lookahead Context Engineering
+2026-08-12 https://doi.org/10.48550/arxiv.2607.19957 HijackKV: New Threat in Position-Independent KV Cache Reuse
+2026-05-15 https://doi.org/10.48550/arxiv.2607.21604 AgentKVShift: Efficient KV Cache Reuse for Agentic Memory Systems
+2026-07-31 https://doi.org/10.48550/arxiv.2608.11231 LinearKV: One Cached State Suffices for Position-Independent Caching in Hybrid LLMs
+2026-08-31 https://doi.org/10.48550/arxiv.2608.30963 A Universal Context-Reuse Layer for Cross-Model KV Sharing
+2026-09-01 https://doi.org/10.1109/ccpcdl71372.2026.11795697 Joint Optimization of Retrieval-Augmented KV Caching and Adaptive Speculative Decoding for Autoregressive Generation
+2026-01-20 https://doi.org/10.48550/arxiv.2601.13631 ContiguousKV: Accelerating LLM Prefill with Granularity-Aligned KV Cache Management
+2026-03-22 https://doi.org/10.1145/3779212.3790131 Bat: Efficient Generative Recommender Serving with Bipartite Attention
+2026-04-07 https://doi.org/10.48550/arxiv.2604.06370 ForkKV: Scaling Multi-LoRA Agent Serving via Copy-on-Write Disaggregated KV Cache
+2026-04-27 https://doi.org/10.1145/3805621.3807662 Revisiting Disaggregated Large Language Model Serving for Performance and Energy Implications
+2026-05-19 https://doi.org/10.48550/arxiv.2605.19932 PEEK: Context Map as an Orientation Cache for Long-Context LLM Agents
+2026-09-29 https://doi.org/10.48550/arxiv.2605.22566 GraphFlow: A Graph-Based Workflow Management for Efficient LLM-Agent Serving
+2026-05-26 https://doi.org/10.48550/arxiv.2605.27494 Grounded Cache Routing for Retrieval-Augmented Generation: When Is It Safe to Reuse an Answer?
+2026-09-29 https://doi.org/10.48550/arxiv.2606.04302 LazyAttention: Efficient Retrieval-Augmented Generation with Deferred Positional Encoding
+2026-07-12 https://doi.org/10.48550/arxiv.2607.10582 MemDecay: Region-Aware KV Cache Eviction for Efficient LLM Agent Inference
+2026-08-10 https://doi.org/10.48550/arxiv.2608.09225 Governing the KV Cache: Preventing Timing Side-Channel Leakage in Multi-Tenant LLM Inference
+2026-09-16 https://doi.org/10.48550/arxiv.2609.17983 Contiguity, Not Importance: Budgeted Repair of Stale KV Caches After Document Edits
+2026-09-27 https://doi.org/10.48550/arxiv.2609.33477 Just Let Linear States Forget the Distant Past: Prefix Caching via Suffix Replay for Hybrid LLMs
+2026-01-01 https://doi.org/10.18653/2026.aacl-long.169 Llm agent memory: a survey from a unified representation–management perspective
+2026-07-26 https://doi.org/10.1145/3770743.3803962 Crystal-KV: Efficient KV Cache Management for Chain-of-Thought LLMs via Answer-First Principle
+2026-02-21 https://doi.org/10.48550/arxiv.2602.18750 HillInfer: Efficient Long-Context LLM Inference on the Edge with Hierarchical KV Eviction using SmartSSD
+2026-10-21 https://doi.org/10.1109/tc.2026.3745924 AgentServe: Algorithm-System Co-Design for Efficient Agentic AI Serving on a Consumer-Grade GPU
+2026-03-18 https://doi.org/10.48550/arxiv.2603.17456 Stage-Aware Communication Scheduling for Disaggregated LLM Serving
+2026-03-27 https://doi.org/10.3390/electronics15071409 Federated Retrieval-Augmented Generation for Cybersecurity in Resource-Constrained IoT and Edge Environments: A Deployment-Oriented Scoping Review
+2026-05-18 https://doi.org/10.1145/3802111 Skyline Retrieval meets Set-Cover Chunk Merging: A Cost-Effective RAG-Sketch for Long-Context LLM QA
+2026-05-22 https://doi.org/10.48550/arxiv.2605.23640 CachePrune: Privacy-Aware and Fine-Grained KV Cache Sharing for Efficient LLM Inference
+2026-01-01 https://doi.org/10.18653/v1/2026.acl-long.327 When KV Cache Reuse Fails in Multi-Agent Systems: Cross-Candidate Interaction is Crucial for LLM Judges
+2026-07-30 https://doi.org/10.48550/arxiv.2607.28069 SemPIC: Learning Semantic Position-Independent KV Caches
+2026-01-01 https://doi.org/10.1109/access.2026.3749922 Same Request, Different Answer: Quantization Amplifies Cache-Induced Divergence in LLM Serving
+2026-09-26 https://doi.org/10.48550/arxiv.2609.32610 KV-Lingo: Learning KV-Cache Translators with Distillation
+2026-10-08 https://doi.org/10.48550/arxiv.2610.11358 RaReCache: Bridging the Gap in Cross-Model KV Cache Reuse via Rank disagreement-based Selective Recomputation
+2026-04-20 https://doi.org/10.48550/arxiv.2510.18672 Reasoning Language Model Inference Serving Unveiled: An Empirical Study
+2026-01-01 https://doi.org/10.18653/v1/2026.eacl-long.309 CacheNotes: Task-Aware Key-Value Cache Compression for Reasoning-Intensive Knowledge Tasks
+2026-11-18 https://doi.org/10.1145/3856989 PCR: A Prefetch-Enhanced Cache Reuse System for Low-Latency RAG Serving
+2026-05-07 https://doi.org/10.48550/arxiv.2605.05696 Irminsul: MLA-Native Position-Independent Caching for Agentic LLM Serving
+2026-05-08 https://doi.org/10.48550/arxiv.2605.07068 WiCER: Wiki-memory Compile, Evaluate, Refine Iterative Knowledge Compilation for LLM Wiki Systems
+2026-09-17 https://doi.org/10.1145/3838177.3841725 A Policy-Driven Runtime Layer for Agentic LLM Serving
+2026-01-01 https://doi.org/10.18653/v1/2026.acl-long.859 SpecCache: Speculative KV Cache Reuse for Efficient RAG Serving
+2026-06-30 https://doi.org/10.48550/arxiv.2607.02574 From Tensor Buffer to Distributed Memory Hierarchy: A Survey of KV Cache Management for LLM Serving
+2026-07-30 https://doi.org/10.48550/arxiv.2607.28150 SmartGen: Seamless Disaggregated LLM Inference with Selective KV Cache Transfer
+2026-08-20 https://doi.org/10.48550/arxiv.2608.19662 ReCache: Efficient KV Cache Reuse and Compression for Tool-Augmented LLM Agents
+2026-08-31 https://doi.org/10.48550/arxiv.2608.30310 Tail-Replay: Escaping the Curse of Linear Attention in Prefix Caching for Hybrid LLMs
+2026-11-02 https://doi.org/10.48550/arxiv.2611.02543 When Cache Pressure Becomes a Trap: Metastability in Agent Serving
+2024-09-16 https://doi.org/10.48550/arxiv.2409.13761 Do Large Language Models Need a Content Delivery Network?
+2025-07-01 https://doi.org/10.1109/lca.2025.3628325 LLMServingSim2.0: A Unified Simulator for Heterogeneous Hardware and Serving Techniques in LLM Infrastructure
+2025-10-24 https://doi.org/10.1145/3778534.3778567 KV Cache Compression for Inference Efficiency in LLMs: A Review
+2025-07-21 https://doi.org/10.1109/icdcs63083.2025.00062 MCaM : Efficient LLM Inference with Multi-tier KV Cache Management
+2025-11-05 https://doi.org/10.48550/arxiv.2511.03475 ContextPilot: Fast Long-Context Inference via Context Reuse
+2025-01-01 https://doi.org/10.52202/085713-1526 Learned Prefix Caching for Efficient LLM Inference
+2025-02-04 https://doi.org/10.48550/arxiv.2502.01960 MPIC: Position-Independent Multimodal Context Caching System for Efficient MLLM Serving
+2025-10-06 https://doi.org/10.48550/arxiv.2502.08141 LowRA: Accurate and Efficient LoRA Fine-Tuning of LLMs under 2 Bits
+2025-04-14 https://doi.org/10.48550/arxiv.2504.09775 MIST: A Co-Design Framework for Heterogeneous, Multi-Stage LLM Inference
+2025-12-15 https://doi.org/10.48550/arxiv.2512.12977 VLCache: Computing 2% Vision Tokens and Reusing 98% for Vision-Language Inference
+2025-12-18 https://doi.org/10.48550/arxiv.2512.16391 Kascade: A Practical Sparse Attention Method for Long-Context LLM Inference
+2025-12-16 https://doi.org/10.48550/arxiv.2512.14946 EVICPRESS: Joint KV-Cache Compression and Eviction for Efficient LLM Serving
+2026-06-08 https://doi.org/10.1145/3820171.3806850 Cache Your Prompt When It's Green - Carbon-aware Caching for Large Language Model Serving
+2026-03-30 https://doi.org/10.48550/arxiv.2604.08585 QCFuse: Query-Centric Cache Fusion for Efficient RAG Inference
+2026-04-27 https://doi.org/10.1145/3805621.3807658 Towards a Solution to the Management Scaling Paradox in Distributed LLM Inference
+2026-06-07 https://doi.org/10.48550/arxiv.2606.08635 SpectrumKV: Per-Token Mixed-Precision KV Cache Transfer for Prefill-Decode Disaggregated LLM Serving
+2026-06-24 https://doi.org/10.1016/j.ipm.2026.104990 MultiSent-RAG: A retrieval and memory-augmented system for multilingual sentiment processing
+2026-07-15 https://doi.org/10.48550/arxiv.2607.14431 Smarter and Cheaper at Once: Byte-Exact KV-Cache Grafting Turns a Frozen Small Model into a Verified-Knowledge Flywheel
+2026-07-29 https://doi.org/10.48550/arxiv.2607.27090 InferScale: GPU-Native KV Injection for Personalized LLM Serving
+2026-08-03 https://doi.org/10.48550/arxiv.2608.01657 Preserving Admission Responsibility in Multi-Tenant Large Language Model Prefix Caches
+2026-06-01 https://doi.org/10.1109/isca66397.2026.00041 Meridian: In-Memory Acceleration for RAG with Document Attention Decomposition
+2026-08-18 https://doi.org/10.48550/arxiv.2609.26219 PatchKV: Efficient KV Cache Recovery for Dynamically Edited LLM Contexts
+2026-09-28 https://doi.org/10.1145/3830418.3843877 Batched in Back: Characterizing and Optimizing Offline LLM Inference in Production with ACDC
+2026-09-27 https://doi.org/10.48550/arxiv.2609.33184 Resource-Efficient Speculative Decoding for Long-Context LLM Serving
+2026-09-27 https://doi.org/10.48550/arxiv.2609.33503 RelaxKV: Recomputation Guided by the Query with Sparse Context Attention for Efficient KV Cache Reuse
+2026-09-30 https://doi.org/10.48550/arxiv.2609.38706 Preserving Provenance in Shared KV Caches for LLM Serving
+2026-09-30 https://doi.org/10.48550/arxiv.2610.00412 EchoPress: Query-Agnostic KV Cache Pruning via Virtual Context Reconstruction
+2025-07-03 https://doi.org/10.48550/arxiv.2507.03153 HGCA: Hybrid GPU-CPU Attention for Long Context LLM Inference
+2025-04-25 https://doi.org/10.48550/arxiv.2504.18154 EcoServe: Enabling Cost-effective LLM Serving with Proactive Intra- and Inter-Instance Orchestration
+2025-12-18 https://doi.org/10.48550/arxiv.2512.16822 MEPIC: Memory Efficient Position Independent Caching for LLM Serving
+2025-11-01 https://doi.org/10.48550/arxiv.2511.00413 Tree Training: Accelerating Agentic LLMs Training via Shared Prefix Reuse
+2025-04-19 https://doi.org/10.48550/arxiv.2505.03756 Improving the Serving Performance of Multi-LoRA Large Language Models via Efficient LoRA and KV Cache Management
+2025-01-01 https://doi.org/10.52202/085713-0152 EfficientNav: Towards On-Device Object-Goal Navigation with Navigation Map Caching and Retrieval
+2025-11-24 https://doi.org/10.48550/arxiv.2511.19221 Percept-WAM: Perception-Enhanced World-Awareness-Action Model for Robust End-to-End Autonomous Driving
+2025-12-12 https://doi.org/10.48550/arxiv.2512.11529 xGR: Efficient Generative Recommendation Serving at Scale
+2025-01-01 https://doi.org/10.52202/085713-0162 Generative Caching for Structurally Similar Prompts and Responses
+2026-01-01 https://doi.org/10.13140/rg.2.2.15432.38406 PerCache: Predictive Hierarchical Cache for RAG Applications on Mobile Devices
+2026-01-01 https://doi.org/10.18653/2026.emnlp-main.459 TableCache: Primary Foreign Key Guided KV Cache Precomputation for Low Latency Text-to-SQL
+2026-01-01 https://doi.org/10.1109/tccn.2026.3657037 DisHelis: Optimizing Deployment of Disaggregated LLMs Inference Serving Over Heterogeneous Environments via Hierarchical Max-Flow
+2026-03-16 https://doi.org/10.1162/tacl.a.643 Accelerating Language Model Workflows with Prompt Choreography
+2026-04-26 https://doi.org/10.1145/3767295.3803570 High Throughput and Low Latency LLM Serving via Adaptive KV Caching
+2026-05-09 https://doi.org/10.48550/arxiv.2605.08581 HAServe: Horizon-Aware Scheduling and Memory Co-Design for Efficient LLM Serving
+2026-05-21 https://doi.org/10.1109/jiot.2026.3695763 SparKV: Overhead-Aware KV Cache Loading for Efficient On-Device LLM Inference
+2026-05-16 https://doi.org/10.48550/arxiv.2605.22850 ObjectCache: Layerwise Object-Storage Retrieval for KV Cache Reuse
+2026-04-09 https://doi.org/10.48550/arxiv.2605.23914 VineLM: Trie-Based Fine-Grained Control for Agentic Workflows
+2026-05-20 https://doi.org/10.48550/arxiv.2605.24022 Adaptive KV Cache Reuse for Fast Long-Context LLM Serving
+2026-06-20 https://doi.org/10.1145/3745756.3809224 SAIL: Redesigning Collaborative Language Inference with a Single Server-to-Mobile Handoff
+2026-06-01 https://doi.org/10.48550/arxiv.2606.01751 SparseX: Efficient Segment-Level KV Cache Sharing for Interleaved LLM Serving
+2026-06-04 https://doi.org/10.48550/arxiv.2606.11244 SPEAR: A System for Post-Quantization Error-Adaptive Recovery Enabling Efficient Low-Bit LLM Serving
+2026-09-29 https://doi.org/10.48550/arxiv.2606.13097 Functional Cache Grafting: Robust and Rapid Code-Policy Synthesis for Embodied Agents
+2026-06-12 https://doi.org/10.48550/arxiv.2606.14672 Towards Direct Latent-Space Synthesis for Parallel Branches in LLM-Agent Workflows
+2026-06-15 https://doi.org/10.48550/arxiv.2606.16135 SwiftCache: Efficient LLM Serving for Multi-turn Conversations with Heterogeneous KV Cache Sharing
+2026-01-01 https://doi.org/10.18653/v1/2026.findings-acl.1635 Parallel Context-of-Experts Decoding for Retrieval Augmented Generation
+2026-07-02 https://doi.org/10.48550/arxiv.2607.01831 Lynx: Progressive Speculative Quantization for accelerating KV Transfer in Long-Context Inference
+2026-07-26 https://doi.org/10.48550/arxiv.2607.23806 A Frozen 12B Beats Frontier Models on Verified Work: 100% Accuracy, 0 Tokens, Bit-Exact, Forever
+2026-07-14 https://doi.org/10.48550/arxiv.2607.26076 FinCacheServe: Dependency-Consistent Answer Reuse for Cost-Efficient RAG Serving over Mutable Enterprise Documents
+2026-07-30 https://doi.org/10.48550/arxiv.2607.28263 CoMem: Reusing Transformer Depth across Queries with Persistent Intermediate Residuals
+2026-06-01 https://doi.org/10.1109/2575-8411.2026.00067 RcLLM: Accelerating Generative Recommendation via Beyond-Prefix KV Caching
+2026-08-12 https://doi.org/10.48550/arxiv.2608.12121 QV-PIC: Query-Aware Visual Position-Independent Caching for Efficient RAG Serving
+2026-08-24 https://doi.org/10.1007/978-981-92-4805-6_9 TokenSimV2: Accurate and Fast LLM Inference on GPUs via Dynamic Graph Modeling
+2026-09-02 https://doi.org/10.1109/tpds.2026.3729988 FairCache: Demystifying Cache-Induced Unfairness in Multi-Tenant Large Language Model Serving
+2026-09-02 https://doi.org/10.1145/3793230.3837769 To Keep or Not to Keep: Learning KV Cache Retention in Disaggregated LLM Serving Systems
+2026-09-07 https://doi.org/10.48550/arxiv.2609.06940 Unified AI Gateway: A Framework for Joint Model Routing and KV Cache Management
+2026-01-01 https://doi.org/10.18653/2026.findings-emnlp.2266 CONDUIT: A Unified Residual-Stream Restoration Framework for KV Cache Reuse in Vision-Language Models
+2026-09-14 https://doi.org/10.48550/arxiv.2609.16215 Where Should the KV Cache Live? Placement Policies Across GPU, CPU, and SSD for Long-Lived Sessions
+2026-09-25 https://doi.org/10.48550/arxiv.2609.30884 CacheReforge: Bounded Recovery for Stale KV Caches under Evolving Adapters
+2026-09-25 https://doi.org/10.48550/arxiv.2609.31415 Evaluating the accuracy of KV cache reuse techniques
+2026-10-07 https://doi.org/10.1109/tpds.2026.3741399 ALPS: An Application-Aware, Length-Predictive Scheduler for Efficient LLM Inference at Edge
+2026-09-24 https://doi.org/10.48550/arxiv.2610.08820 Task-Oriented Key-Layer KV Communication for Efficient Latent Multi-Agent Collaboration
+2026-10-09 https://doi.org/10.48550/arxiv.2610.13060 KV-Repurpose: A Testbed for Evaluating Non-Prefix KV-Cache Reuse
+2026-12-10 https://doi.org/10.1145/3856312 Accelerating Cross-Model LLM Inference via Attention Map Reuse
+2026-01-01 https://doi.org/10.18653/2026.findings-aacl.155 SAFE-KV: Causal Suffix Repair for Behavior-Preserving Non-Prefix KV Cache Reuse in RAG
+2026-10-11 https://doi.org/10.48550/arxiv.2610.15509 CacheLink: Functional KV Transport for Zero-Prefill Cross-Model Context Handoff
+2026-10-26 https://doi.org/10.48550/arxiv.2610.34763 The Physical Cost of Context: Quality-Constrained Resource Accounting for Coding Agents
+2026-10-26 https://doi.org/10.48550/arxiv.2610.34959 GUIFlow: Temporal Redundancy-Aware Incremental Inference for GUI Agents
+2026-01-01 https://doi.org/10.18653/2026.findings-emnlp.1520 Transition Overlap: Construction-Time Conditioning for Position-Independent KV Cache Reuse
+2026-11-01 https://doi.org/10.48550/arxiv.2611.01735 CacheWeave: Learning to Recompute for Efficient Position-Independent KV Caching
+2026-11-14 https://doi.org/10.1145/3828523.3857044 Model-as-a-Service in the Wild: Characterizing Production LLM Inference Clusters at Scale
+2025-07-07 https://doi.org/10.1109/icdh67620.2025.00040 Voice-based AI Agents: Filling the Economic Gaps in Digital Health Delivery
+2025-10-28 https://doi.org/10.1145/3730567.3764441 Hello, GenAI? Dissecting Human to Generative AI Calling
+2025-01-01 https://doi.org/10.52202/085713-2298 Graph-KV: Breaking Sequence via Injecting Structural Biases into Large Language Models
+2025-12-04 https://doi.org/10.1145/3769778 DepCache: A KV Cache Management Framework for GraphRAG with Dependency Attention
+2025-06-24 https://doi.org/10.48550/arxiv.2506.19505 AnTKV: Anchor Token-Aware Sub-Bit Vector Quantization for KV Cache in Large Language Models
+2025-01-01 https://doi.org/10.18653/v1/2025.findings-emnlp.1402 Cache Saver: A Modular Framework for Efficient, Affordable, and Reproducible LLM Inference
+2025-06-25 https://doi.org/10.48550/arxiv.2506.20187 Breaking the Boundaries of Long-Context LLM Inference: Adaptive KV Management on a Single Commodity GPU
+2024-10-27 https://doi.org/10.48550/arxiv.2410.20299 EACO-RAG: Towards Distributed Tiered LLM Deployment using Edge-Assisted and Collaborative RAG with Adaptive Knowledge Update
+2025-11-15 https://doi.org/10.1145/3712285.3759867 MaverIQ: Fingerprint-Guided Extrapolation and Fragmentation-Aware Layering for Intent-Based LLM Serving
+2025-04-17 https://doi.org/10.48550/arxiv.2504.15302 RAGDoll: Efficient Offloading-based Online RAG System on a Single GPU
+2026-01-01 https://doi.org/10.1109/access.2026.3662344 DKC-LLM: Dynamic Knowledge Caching for Large Language Models in Business Applications
+2026-01-01 https://doi.org/10.1109/ton.2026.3664088 A Distributed Learned Hash Table
+2026-01-31 https://doi.org/10.1109/hpca68181.2026.11408492 ELORA: Efficient LoRA and KV Cache Management for Multi-LoRA LLM Serving
+2026-03-18 https://doi.org/10.48550/arxiv.2603.17302 IEMAS: An Incentive-Efficiency Routing Framework for Open Agentic Web Ecosystems
+2026-01-01 https://doi.org/10.18653/v1/2026.eacl-srw.11 Thesis Proposal: Efficient KV Cache Reuse for Multi-Document Retrieval-Augmented Generation
+2026-11-18 https://doi.org/10.1145/3828161.3857852 NemoANN: I/O-Efficient Filtered Vector Search on SSDs with Graph Tunneling
+2026-04-18 https://doi.org/10.48550/arxiv.2604.16864 HieraSparse: Hierarchical Semi-Structured Sparse KV Attention
+2026-05-01 https://doi.org/10.1109/icde65706.2026.00143 HaS: Accelerating RAG Through Homology-Aware Speculative Retrieval
+2026-04-26 https://doi.org/10.1145/3767295.3769356 LightDSA: Enabling Efficient DSA Through Hardware-Aware Transparent Optimization
+2026-05-20 https://doi.org/10.48550/arxiv.2605.20630 Evaluating Temporal Semantic Caching and Workflow Optimization in Agentic Plan-Execute Pipelines
+2026-05-31 https://doi.org/10.48550/arxiv.2606.01502 Move the Query, Not the Cache: Characterizing Cross-Instance Latent Attention Redistribution Across GPU Fabrics
+2026-06-08 https://doi.org/10.48550/arxiv.2606.09441 SIFT: Selective-Index For Fast Compute of RAG Prefill by Exploiting Attention Invariance
+2026-01-01 https://doi.org/10.18653/2026.groundlm-1.13 CacheWeaver: Cache-Aware Evidence Ordering for Efficient Grounded RAG Inference
+2026-07-13 https://doi.org/10.1145/3806645.3807814 Omnia: Efficient RAG Serving through Speculative Scheduling
+2026-07-23 https://doi.org/10.48550/arxiv.2607.21686 Persistent Computational State: A Session-Centric Runtime for Generative World Models
+2026-07-26 https://doi.org/10.48550/arxiv.2607.23693 Compute Globally, Materialize Locally: The Memory Contract of Sparse Event-KV
+2026-07-21 https://doi.org/10.48550/arxiv.2608.11218 MaSRead: Content-Addressed Reading of Replicated Latent Stores
+2026-07-24 https://doi.org/10.48550/arxiv.2607.22854 Coordinated Networking for On-Device Agent-Augmented Real-Time Communication
+2026-09-29 https://doi.org/10.48550/arxiv.2607.22578 HeraSys: Collaborative Serving of Multiple LLM Workflows via Fine-Grained End-to-End Optimization
+2026-07-29 https://doi.org/10.48550/arxiv.2607.27187 A Photonic-CXL Memory Appliance for Scalable KV Cache Management in LLM Inference
+2026-06-01 https://doi.org/10.1109/isca66397.2026.00075 ConServe: Contiguity-Preserving Memory Management for Multi-Turn LLM Serving
+2026-06-01 https://doi.org/10.1109/2575-8411.2026.00035 KV Cache Reuse for Elastic LLM Inference on Edge Devices
+2026-08-08 https://doi.org/10.1145/3770855.3817626 OrionInfer: Low-Overhead Parallelism Switching and Live Migration for Efficient LLM Serving
+2026-08-06 https://doi.org/10.48550/arxiv.2608.06007 TensorCast: The Missing Tensor Management Layer in Large Language Model Infrastructure
+2026-08-07 https://doi.org/10.48550/arxiv.2608.07458 CoinRAG: Contextualized Information Nugget KV Cache Reuse for Long-Context RAG
+2026-05-01 https://doi.org/10.14778/3819518.3819565 MGRAG: Semantic Subgraph Matching and Graph-Aware Caching for Multimodal Retrieval-Augmented Generation
+2026-08-20 https://doi.org/10.48550/arxiv.2608.20566 AgentDecarbonizer: Carbon-Aware Execution for AI Agents
+2026-08-31 https://doi.org/10.48550/arxiv.2608.30647 What It Costs to Compose, Rebuild, and Correct Precomputed Memory
+2026-08-31 https://doi.org/10.48550/arxiv.2608.31082 Agentic Context Cracking: Token-Efficient Data Reasoning Agents via Adaptive Structuring of Unstructured Data
+2026-09-04 https://doi.org/10.48550/arxiv.2609.04852 KVMem: Virtualizing Million-Token Agent Workspaces on a Consumer GPU
+2026-09-01 https://doi.org/10.1109/iiswc71020.2026.00051 RAGMark: A Comprehensive Framework for Benchmarking Retrieval-Augmented Generation Systems
+2026-09-09 https://doi.org/10.48550/arxiv.2609.09768 Fine-Tuning a KV Cache Concatenation-Aware Model or Recomputing KV Caches? Why Not Both?
+2026-08-01 https://doi.org/10.14778/3827998.3828047 PolarKV: Tier Locally, Serve Globally-A KV Cache over Cloud Memory and Storage
+2026-09-16 https://doi.org/10.48550/arxiv.2609.18935 Long-Lived Characters, Local Inference: Incremental Memory Maintenance for Game NPCs
+2026-09-27 https://doi.org/10.1145/3837053.3837336 LLM KV-cache: To Restore or To Recompute, That Is the Question
+2026-09-20 https://doi.org/10.48550/arxiv.2609.26828 Bridging LLM Serving and CXL-SSDs with Chunk-Aware KV Cache Management
+2026-09-25 https://doi.org/10.48550/arxiv.2609.31047 DynBranch: Speculative Subgraph Reuse for Dynamic Agentic LLM Serving
+2026-09-28 https://doi.org/10.48550/arxiv.2609.34727 Dynamic Flow, Static Graph: KV Cache Reuse for Efficient LLM Serving on Mobile NPUs
+2026-09-28 https://doi.org/10.48550/arxiv.2609.34054 PReCache: Efficient KV Cache Sharing for Multi-LoRA Agents via Low-Rank Precomputation and Neutral Reconstruction
+2026-09-24 https://doi.org/10.1145/3837101 Buoy: Efficient and Effective Cache Replacement for Prefix Caching
+2026-09-26 https://doi.org/10.48550/arxiv.2609.32395 Memory as a cache: Exact context reuse and deletion by construction
+2026-09-28 https://doi.org/10.48550/arxiv.2609.35139 CacheRepair: Learning to Repair Cross-Chunk Context in RAG for KV Cache Fusion
+2026-09-28 https://doi.org/10.48550/arxiv.2609.34060 KVCMAS: Efficient KV cache Correction for Shared Context in Multi-Agent Systems
+2026-09-29 https://doi.org/10.48550/arxiv.2609.36722 ATTUNER: Recomputation-Free Agentic Context KV Reuse
+2026-09-30 https://doi.org/10.48550/arxiv.2609.39358 Working Around the Compute Ceiling: Byte-Exact Memory in Galahad Makes LLM Reading a One-Time Cost LLM Reading a One-Time Cost
+2026-09-30 https://doi.org/10.48550/arxiv.2609.39334 Taming Speculative Search for Test-Time Scaling in LLM Serving
+2026-09-27 https://doi.org/10.48550/arxiv.2610.02233 Budgeted Cache Repair for Cross-Context KV-Cache Reuse
+2026-10-13 https://doi.org/10.48550/arxiv.2610.18014 LatentRemedy: Efficient Remedy For Non-Prefix KV Cache Reuse in Multi-Agent Systems
+2026-10-12 https://doi.org/10.48550/arxiv.2610.16165 Think Before You Speak: Enabling Training-Free Latent Communication Between Language Models
+2026-10-16 https://doi.org/10.48550/arxiv.2610.22873 Stealthy Poisoning Attacks via Reused KV Cache of Reasoning
+2026-10-21 https://doi.org/10.48550/arxiv.2610.29229 Cache Locally, Recompute Selectively for Streaming Video Understanding
+2026-10-24 https://doi.org/10.48550/arxiv.2610.33475 LLMs in Cloud: A Discussion on Architecture, Orchestration, and Inference
+2026-10-26 https://doi.org/10.48550/arxiv.2610.36153 Stratum: Repository Memory for Coding Agents Beyond the Context Window
+2026-11-01 https://doi.org/10.48550/arxiv.2611.02082 Fairway: Load-Aware KV Cache Reuse for LLM Prefill Scheduling
+2026-11-04 https://doi.org/10.48550/arxiv.2611.06397 Where Should a KV-Cache Repair Budget Go? Distractor Structure and Contextual Compatibility in Non-Prefix Reuse
+2026-11-04 https://doi.org/10.48550/arxiv.2611.06084 Shallow Encoding Emits Deep Memories
+2026-11-05 https://doi.org/10.48550/arxiv.2611.08638 MORTIS: Compiler-Guided KV-Cache Management for LLM Agent Programs
+2026-12-10 https://doi.org/10.1145/3857217 DARIC: A Position-Independent KV Cache Reuse System with Distribution-Aware Recomputation
+2026-11-06 https://doi.org/10.48550/arxiv.2611.10141 Retrofitting Unbounded Context onto Stock Language Models
+2026-11-06 https://doi.org/10.48550/arxiv.2611.10178 The Storage View Of KV Cache: Characterizing Cache Behavior Across LLM Workloads
+2026-11-14 https://doi.org/10.1145/3828523.3857023 AgentMesh: Toward Redundancy- and Barrier-Free Dataflow in Multi-Agent Systems
+2026-04-20 None AdaCache: Adaptive Caching and Context Augmentation for Efficient LLM Serving
+2026-11-19 https://doi.org/10.48550/arxiv.2611.26435 Aggron: Aggressive Compression of Agentic KV Caches during Head-of-Line Stalls in the Request Queue
+2026-11-20 https://doi.org/10.48550/arxiv.2611.26980 Contexture: Runtime Context Eviction for High-Throughput Agent Serving
+2025-01-01 https://doi.org/10.52202/085713-0097 Transcending Cost-Quality Tradeoff in Agent Serving via Session-Awareness
+2025-01-01 https://doi.org/10.52202/085713-5740 SmartCache: Context-aware Semantic Cache for Efficient Multi-turn LLM Inference
+2025-12-02 https://doi.org/10.1109/rtss66672.2025.00038 Nova: Real-Time Agentic Vision-Language Model Serving With Adaptive Cross-Stage Parallelization
+2025-01-01 https://doi.org/10.18653/v1/2025.findings-ijcnlp.25 SemShareKV: Efficient KVCache Sharing for Semantically Similar Prompts via Token-Level LSH Matching
+2025-09-02 https://doi.org/10.1109/cluster59342.2025.11186463 Rock: Serving Multimodal Models in Cloud with Heterogeneous-Aware Resource Orchestration for Thousands of LoRA Adapters
+2025-11-05 https://doi.org/10.36227/techrxiv.176238087.79673350/v1 LLM Inference Scheduling: A Survey of Techniques, Frameworks, and Trade-offs
+2025-10-23 https://doi.org/10.48550/arxiv.2510.20296 RAG-Stack: Co-Optimizing RAG Quality and Performance From the Vector Database Perspective
+2024-11-20 https://doi.org/10.48550/arxiv.2411.13009 LLMSteer: Improving Long-Context LLM Inference by Steering Attention on Reused Contexts
+2025-02-26 https://doi.org/10.1109/tnnls.2025.3539727 Latency Adjustable Transformer Encoder for Language Understanding
+2025-07-07 https://doi.org/10.1109/cloud67622.2025.00029 Disk-Based Shared KV Cache Management for Fast Inference in Multi-Instance LLM RAG Systems
+2025-11-20 https://doi.org/10.48550/arxiv.2511.16138 On 10x Better Scalability: KV Stores Scale Up KV Cache
+2025-01-22 https://doi.org/10.48550/arxiv.2502.15712 GPUs, CPUs, and... NICs: Rethinking the Network's Role in Serving Complex AI Pipelines
+2025-10-11 https://doi.org/10.1145/3725783.3764393 TARDIS: A GPU-Centric KV Cache Service for Efficient LLM Inference
+2025-09-29 https://doi.org/10.5753/sbbd.2025.247245 KV-RAPTOR: Scalable Tree-Structured Retrieval with KV Cache Compression for Question-Answering Systems
+2025-10-23 https://doi.org/10.48550/arxiv.2510.20878 HA-RAG: Hotness-Aware RAG Acceleration via Mixed Precision and Data Placement
+2025-12-12 https://doi.org/10.1109/tc.2025.3643296 A Hybrid Online and Offline Requests Inference Serving System for LLM in Private Computer Environment
+2025-12-28 https://doi.org/10.48550/arxiv.2512.22838 Beyond Overlap: Hierarchical Graph Abstraction for Out-of-Core Vector Search
+2025-03-03 https://doi.org/10.48550/arxiv.2503.01066 Alchemist: Towards the Design of Efficient Online Continual Learning System
+2025-10-21 https://doi.org/10.48550/arxiv.2510.18716 SSD: Spatial-Semantic Head Decoupling for Efficient Autoregressive Image Generation
+2025-12-08 https://doi.org/10.1109/gcwkshps68340.2025.11591230 Cache-Enhanced RAG and Graph-RAG for O-RAN
+2025-07-10 https://doi.org/10.1145/3736548.3737839 Unlocking the Unusable: A Proactive Caching Framework for Reusing Partial Overlapped Data
+2017-01-12 https://doi.org/10.1145/3779208.38059 2F4T : Audio et retour de force pour l'exploration non visuelle d'une oeuvre d'art
+2025-01-01 https://doi.org/10.7302/26908 Efficiently Scaling Machine Learning Systems Across Heterogeneous Resources
+2025-10-19 https://doi.org/10.1109/iros60139.2025.11247595 ContextCache: Task-Aware Lifecycle Management for Memory-Efficient LLM Agent Deployment
+2025-08-15 https://doi.org/10.1109/aann66429.2025.11257694 RepoFusion-in-Decoder: Efficient Cross-File Code Completion via Lightweight Encoder Fusion
+2025-09-29 https://doi.org/10.5753/eniac.2025.12304 Accelerating RAG Systems: A Performance-Oriented Systematic Mapping
+2025-12-28 https://doi.org/10.48550/arxiv.2512.22925 Argus: Token Aware Distributed LLM Inference Optimization
+2026-02-25 https://doi.org/10.48550/arxiv.2602.21547 RAC: Relation-Aware Cache Replacement for Large Language Models
+2026-01-29 None OptiServe: Cost-Aware, Performance-Driven, and Accuracy-Tuned Serverless Applications with ML Workloads
+2026-03-22 https://doi.org/10.48550/arxiv.2603.21448 Safety as Computation: Certified Answer Reuse via Capability Closure in Task-Oriented Dialogue
+2025-12-26 https://doi.org/10.1109/aibdf67964.2025.11440724 Structured KV Cache Selection with RoPE Correction for Efficient Multi-Query Large Table Question Answering
+2026-02-03 https://doi.org/10.1109/icce67443.2026.11449867 MCP-Based Caching Framework for Intelligent Wireless Control Agents
+2026-04-02 https://doi.org/10.1007/978-981-95-8405-5_9 EACC: Efficient Agent Context Cache Sharing for Multi-Agent Systems
+2026-04-22 https://doi.org/10.3390/axioms15050303 Multi-Context Concatenation Across Requests for LLMs
+2026-04-27 https://doi.org/10.1145/3805621.3807628 Reducing Language Model Inference Latency using CPU-Assisted Serving
+2026-05-05 https://doi.org/10.48550/arxiv.2605.03351 VLMaxxing through FrameMogging Training-Free Anti-Recomputation for Video Vision-Language Models
+2026-03-20 https://doi.org/10.1109/aaiml67890.2026.11498121 CALM: Cost-efficient, model Agnostic, Low-latency Modular LLM Deployment framework
+2026-11-14 https://doi.org/10.1145/3828523.3857087 Requests of a Feather Must Flock Together: Batch Size vs. Prefix Homogeneity in LLM Inference
+2026-10-29 https://doi.org/10.1016/j.future.2026.108889 AMESA: Adaptive Mixture-of-Execution Service Architecture for efficient LLM serving
+2026-06-11 https://doi.org/10.48550/arxiv.2606.13361 Can I Buy Your KV Cache?
+2026-09-03 https://doi.org/10.1016/j.neucom.2026.134973 Load balancing for large language model inference serving: A control and learning oriented survey
+2026-06-16 None Disaggregated LLM Serving with CXL Shared Memory KV Cache at Rack-Scale
+2026-01-01 https://doi.org/10.18653/v1/2026.acl-demo.32 HuoziIME: An On-Device LLM-Enhanced Input Method for Deep Personalization
+2026-07-05 https://doi.org/10.1145/3797905.3800522 Clone: A Collaborative Multi-device System for Retrieval-Augmented Generation over CXL
+2026-07-13 https://doi.org/10.1145/3829363 Speeding Up Write-Read Orders in Disaggregated Storage
+2026-07-17 https://doi.org/10.1109/tc.2026.3714652 HyperInfer: Accelerating Large Language Model Inference via Importance-Informed Prefix-KV Caching and Prefetching
+2026-07-18 https://doi.org/10.48550/arxiv.2607.16836 Beyond Storage: State as a Runtime Control Problem in Parallel and Distributed Systems
+2026-07-21 https://doi.org/10.48550/arxiv.2607.19547 ChronoStitch: Training-Free Composition of Visual KV Memories for Long-Horizon Temporal Reasoning
+2026-05-03 https://doi.org/10.48550/arxiv.2607.21599 Decoupled Attention Fusion: Accelerating RAG with Efficient KV Cache Reuse
+2026-07-27 https://doi.org/10.48550/arxiv.2607.24260 KAP: Bridging the Knowledge Selection-Runtime Consumption Gap in LLM Systems
+2026-07-29 https://doi.org/10.48550/arxiv.2607.26566 ServerlessT2I: Efficient Text-to-Image Workflow Serving on a Serverless Platform
+2026-08-03 https://doi.org/10.48550/arxiv.2608.01655 PrefixPlace: Provable Prefix Key-Value Placement for Large Language Model Serving under Heterogeneous Compute and Transfer Costs
+2026-08-02 https://doi.org/10.48550/arxiv.2608.01526 An Internet for the KV Cache: Rethinking Classical Infrastructure Boundaries in the LLM Inference Age
+2026-08-05 https://doi.org/10.1109/tmc.2026.3720608 From Cloud to Crowd: Democratizing LLM Service With Decentralized Edge Collaboration for RAG
+2026-08-12 https://doi.org/10.1109/tmc.2026.3723365 Efficient VLM Inference System With LoRA Adapters at the Edge
+2026-05-01 https://doi.org/10.1109/icde65706.2026.00082 EC-RAG: Towards Efficient Edge-Cloud Retrieval-Augmented Generation Systems
+2026-08-15 https://doi.org/10.1007/978-3-032-35251-4_3 ApproxRAG: A Systematic Framework for Mitigating I/O Overheads in Retrieval-Augmented Generation
+2026-08-15 https://doi.org/10.48550/arxiv.2608.15303 Divergent-Convergent Reasoning: Scaling Test-Time Compute through Structured Solution Synthesis
+2026-06-30 None FIRE-LLM : Réordonnancement efficace de contenus pour de la recherche d'information avec LLM
+2026-08-01 https://doi.org/10.1109/imns67862.2026.11655252 Characterizing Predictability–Latency Trade-offs of KV-Cache SSD Offloading in LMCache for LLM Serving Systems
+2026-07-01 https://doi.org/10.1109/jcc72984.2026.00017 Pegasus: Accelerating Large Language Model Inference with Stateful Prefix Caching
+2026-07-01 https://doi.org/10.1109/icccn69946.2026.11662939 FlowGuard: Slack-Aware Overload Control for Multi-Agent LLM Serving
+2026-07-01 https://doi.org/10.1109/icccn69946.2026.11662938 WaSMa: Workflow-Aware Scheduling for Multi-Agent LLM Systems
+2026-06-26 https://doi.org/10.48550/arxiv.2608.26140 Affix Cache for Diffusion Large Language Models
+2026-01-01 https://doi.org/10.18653/2026.groundlm-1.38 Faithfulness Is Not Free: Auditing Offline KV-Cache Quantization in Retrieval-Augmented Generation
+2026-09-01 https://doi.org/10.48550/arxiv.2609.01601 Adaptive Critical Token-Aware Retrieval for Repository-Level Code Generation
+2026-07-01 None Actes de la 12e conférence nationale sur les Applications Pratiques de l'Intelligence Artificielle: APIA 2026
+2026-09-28 https://doi.org/10.1145/3830418.3843860 Scalable Context Orchestration for Serving LLMs Over Voice
+2026-09-07 https://doi.org/10.48550/arxiv.2609.07008 RedKnot-MLA: Multi-Head Offline-Online Reuse for DeepSeek-V4 Long-Context Serving
+2026-09-09 https://doi.org/10.48550/arxiv.2609.10790 Composable CXL Memory as a Kubernetes-Native Shared Memory for LLM Serving
+2026-09-10 https://doi.org/10.48550/arxiv.2609.11209 REVA: Reusable Evidence View Aggregation for Context-Efficient RAG Serving
+2026-09-11 https://doi.org/10.48550/arxiv.2609.12754 Learning the Lake: Reliable Experience for Adaptive Data Product Discovery
+2026-11-07 https://doi.org/10.1016/j.knosys.2026.117296 MemAddr: User-spine-guided direct addressing for long-term dialogue memory
+2026-09-12 https://doi.org/10.48550/arxiv.2609.13692 Prefix Sharing Is a Sorting Problem
+2026-09-17 https://doi.org/10.48550/arxiv.2609.19657 PrefixBench-H100: Characterizing Prefix Reuse and Time-to-First-Token in H100 LLM Serving
+2026-09-27 https://doi.org/10.1145/3816891.3834844 Repeated-Token Diagnostics for Transformer Cache Traces
+2026-09-22 https://doi.org/10.21203/rs.3.rs-9879191/v1 OntoCacheRAG: Ontology-Driven Selective Cache Invalidation for Knowledge-Graph-Augmented Retrieval Systems
+2026-09-24 https://doi.org/10.48550/arxiv.2609.29364 NebulaSD: Many-for-Many Speculative Decoding
+2026-09-25 https://doi.org/10.48550/arxiv.2609.30854 The KV Cache Is the New Memory Wall
+2026-09-27 https://doi.org/10.48550/arxiv.2609.33759 Positions Are Not Facts: The Mismatch Between KV Caches and Memory
+2026-09-28 https://doi.org/10.1145/3830418.3843880 D i F low: A System for Micro-Serving Text-to-image Di ffusion Work flows
+2026-09-26 https://doi.org/10.48550/arxiv.2609.32999 Tessera: Demand-Driven KV Cache Management for Retrieval-Augmented LLM Serving
+2026-09-24 https://doi.org/10.1145/3837104 CatKV: Accelerating Position-Independent Caching with Context-Adaptive KV Cache Compression
+2026-09-28 https://doi.org/10.48550/arxiv.2609.34653 OmniTide: Co-Designing Algorithms and Systems for Efficient On-Device Omni-LLM Streaming
+2026-09-30 https://doi.org/10.48550/arxiv.2609.39394 Can Computation from Earlier Problems Help LLMs Solve New Ones?
+2026-10-02 https://doi.org/10.48550/arxiv.2610.02839 To Explore The Strange New World Beyond Data Distribution: System Behavior, Causality Tax, and Non-causal Base Model
+2026-10-04 https://doi.org/10.48550/arxiv.2610.05285 Quality-Aware Cross-Model Computation Reuse
+2026-10-05 https://doi.org/10.48550/arxiv.2610.05833 Request Order Matters: Cache-History Sensitivity in Selective KV-Cache Reuse for Rolling Agents
+2026-10-07 https://doi.org/10.48550/arxiv.2610.10058 Cache the Encoder Within:Compact, Reusable Memory across LLM Queries
+2026-06-01 https://doi.org/10.1109/cvprf71909.2026.00285 MipKV: A Sparsify-Then-Recover Paradigm for Accelerating Large Vision-Language Model Pre-Filling
+2026-10-08 https://doi.org/10.1016/j.neucom.2026.135317 PrimeKV: Preserving critical KV cache without attention scores for long-context inference
+2026-10-07 https://doi.org/10.48550/arxiv.2610.09243 We Query, Therefore We Compute: On Oracle Computation beyond the Machine, with an Application to Agents
+2026-10-08 https://doi.org/10.48550/arxiv.2610.12133 Rehearse Everything, Remember Nothing: Attic-KV Rehearses What Will Be Read
+2026-10-18 https://doi.org/10.3390/bdcc10100351 An Evidence-Grounded Multimodal AI Framework for Historical Digital Personae in Cultural Heritage
+2026-10-07 https://doi.org/10.48550/arxiv.2610.10845 Real Long-Term Memory for AI: A 50-Million-Token Window That Is Faster and Cheaper Than Recompute
+2026-09-01 None Workload-Aware Performance Prediction and Data Movement for Data-Intensive Computing
+2026-10-12 https://doi.org/10.48550/arxiv.2610.17338 Budgeted KV-Cache Repair for Evolving Contexts
+2026-10-13 https://doi.org/10.48550/arxiv.2610.18925 CacheSmith: Accurate RAG Serving under Latency SLOs with Adaptive KV Reuse
+2026-10-13 https://doi.org/10.48550/arxiv.2610.19247 Copy-Paste Language Models
+2026-10-14 https://doi.org/10.48550/arxiv.2610.19822 JointServe: Serving Multi-Model Agents on Memory-Constrained GPUs
+2026-10-15 https://doi.org/10.48550/arxiv.2610.21165 From Long Context to Selective Memory:A Survey of Memory-Centric Compression for Large Language Models
+2026-10-15 https://doi.org/10.48550/arxiv.2610.21241 Range: Decoupling KV-Cache Reuse Granularity from Storage Work
+2026-10-15 https://doi.org/10.48550/arxiv.2610.22579 MemLLM: End-to-end In-Storage Acceleration of On-device Retrieval-Augmented Generation using Precomputed KV Caches
+2026-10-16 https://doi.org/10.48550/arxiv.2610.22818 FuseRAG: Fusing Structure and Evidence into Inference for Cost-Efficient Graph-based RAG
+2026-06-01 https://doi.org/10.1109/ijcnn69854.2026.11728998 Plug-and-Play KV Cache Reuse for Low-Latency Retrieval-Augmented Generation
+2026-10-18 https://doi.org/10.48550/arxiv.2610.25136 Visual Cache Reuse for Efficient Multimodal Inference
+2026-10-19 https://doi.org/10.48550/arxiv.2610.26296 Answering While You Type: Optimizing Time-to-Answer with Streaming Generation
+2026-11-30 https://doi.org/10.1145/3857371 KVCompass: A Discovery Plane for Internet-Scale Prefix Cache Sharing in LLM Serving
+2026-11-11 https://doi.org/10.21203/rs.3.rs-11684582/v1 Break Later or Never: Prefix-Preserving Context Compaction for Coding Agents
+2026-10-22 https://doi.org/10.48550/arxiv.2610.31827 KVStream: Adaptive Parallel Storage Management for KV Caching in Large-Scale LLM Serving
+2026-10-25 https://doi.org/10.48550/arxiv.2610.34519 TRIAGE: Efficient Vision-Language-Action Inference Needs Both Reuse and Pruning
+2026-10-27 https://doi.org/10.48550/arxiv.2610.37432 Request-Adaptive Execution for Efficient Hybrid LLM Inference
+2026-01-01 https://doi.org/10.18653/2026.findings-emnlp.335 RAGPulse: A Real-World RAG Workload Capturing Authentic Temporal Reuse Patterns for Efficient Serving
+2026-10-29 https://doi.org/10.48550/arxiv.2610.40454 Glance: The Generator Is Its Own Reranker
+2026-10-29 https://doi.org/10.48550/arxiv.2610.40292 DolphinRouting: Cluster-Level Binary Routing for Disaggregated LLM Inference Serving
+2026-11-06 https://doi.org/10.1145/3799682.3840850 FedICL-KVc: Federated In-Context Learning via KV Cache
+2026-10-31 https://doi.org/10.48550/arxiv.2611.00967 RTP-LLM: Building an Evolvable and Reliable LLM Inference Engine at Alibaba Scale
+2026-10-31 https://doi.org/10.48550/arxiv.2611.00881 LADS: Lease-Aware Delivery Scheduling of Tool Results for Language Model Agents
+2026-11-02 https://doi.org/10.48550/arxiv.2611.02498 Semantic Caches for LLM Web Services Leave Their Error Budget Unspent
+2026-09-01 https://doi.org/10.1109/iiswc71020.2026.00028 LifeKV: Reducing SSD Write Amplification with Lifetime-Aware KV Cache Placement in Multi-Turn LLM Serving
+2026-11-09 https://doi.org/10.1145/3767308.3836053 LinkCLAW: Link Sparse Attention for Consumer-grade Local Agent Workflow
+2026-11-06 https://doi.org/10.53941/ijndi.2026.100023 Attention-Derived Dependency Cut for Independent KV-Cache Reuse in Agent Memory
+2026-11-03 https://doi.org/10.48550/arxiv.2611.06956 Octopus: One Brain, Many Branches -- Learning Multi-Agent Collaboration through Shared KV Memory
+2026-07-26 https://doi.org/10.1145/3770743.3804140 Marlin: I/O-Efficient Prefix KV Cache Retrieval for Long-Prefix LLM Serving
+2026-11-05 https://doi.org/10.48550/arxiv.2611.07393 CacheGraft: Enhancing Retrieval-Augmented Generation via Latent-Space Document Enrichment
+2026-11-06 https://doi.org/10.48550/arxiv.2611.09254 TwinHash: Two-Sided Object Identity Management for Time- and Energy-Efficient Agentic Workflows
+2026-11-06 https://doi.org/10.48550/arxiv.2611.09715 Intent-Aware Caching for Efficient LLM Serving
+2026-11-05 https://doi.org/10.48550/arxiv.2611.08770 ReKV: Overlapping Quantized KV Transfer and Suffix Recomputation
+2026-11-06 https://doi.org/10.48550/arxiv.2611.09474 Nebula: Distributed Position-Independent Caching for LLM Serving
+2026-11-18 https://doi.org/10.1145/3815789.3827960 MosaicKV: SLO-Aware KV-Cache Virtualization for Multi-Tenant LLM Serving in the Cloud
+2026-11-09 https://doi.org/10.48550/arxiv.2611.11976 ShiftCache: Fast and Exact Indel Effect Prediction by Reusing Shifted Reference Encodings
+2026-11-08 https://doi.org/10.48550/arxiv.2611.11299 EASE-KV: Diagnosing the Gap Between Memory Availability and Effective Use
+2026-11-07 https://doi.org/10.48550/arxiv.2611.10418 Beyond Query Similarity: Safety-Conditioned Cache Routing for LLM Response Reuse
+2026-11-09 https://doi.org/10.48550/arxiv.2611.12062 Translating KV Caches Between Hybrid-Attention Language Models: MLA Latents, Linear-Attention States and Sparse-Attention Indexers
+2026-11-10 https://doi.org/10.48550/arxiv.2611.14051 Can KV Cache Be Reused Across Model Updates? A DeepSeek-V4-Flash Case Study
+2026-11-10 https://doi.org/10.48550/arxiv.2611.13675 OpticalRAG: Pixel-Space Compression for Token-Efficient Retrieval-Augmented Generation
+2026-11-10 https://doi.org/10.48550/arxiv.2611.13615 Synapse-Control: Making Agent Experience Actionable with Lightweight Runtime Control
+2026-11-12 https://doi.org/10.48550/arxiv.2612.00629 Copula: Sound Sharing of Stochastic Nodes Across Runs of Agentic Systems
+2026-09-01 https://doi.org/10.1109/escience70237.2026.00040 AgentStage: Exploiting LLM Thinking for Data Staging in Scientific Agents
+2026-11-12 https://doi.org/10.48550/arxiv.2611.16487 HeMeR: Heterogeneous Memory Reconciliation for Embodied Agents via Structured KV Reuse
+2026-11-14 https://doi.org/10.1145/3828523.3857048 CacheSched: Efficient LLM Request Scheduling for Hierarchical Prefix Caching
+2026-11-14 https://doi.org/10.1145/3828523.3857104 Make Graphs Great Again: Rethinking LLM Agent Architecture via Structure-Semantic Separation
+2026-11-14 https://doi.org/10.1145/3828523.3857081 KVLite: Efficient LLM Agent Scheduling via Head-Aware KV Sharing
+2026-11-14 https://doi.org/10.1145/3828523.3857074 DAG-KV: DAG-Guided KV Propagation for Structure-Aware Knowledge Reuse
+2026-11-14 https://doi.org/10.1145/3828523.3857039 TwinCache: A Retrieval- and Reranking-Aware Caching System for Efficient RAG Serving
+2026-11-13 https://doi.org/10.48550/arxiv.2611.18459 Callo: Serving Cache-Miss Requests with Speculative Decoding on Invalidated KV under Prefill-Decode Disaggregation
+2026-11-14 https://doi.org/10.48550/arxiv.2611.19253 KaleidoKV: Rearranging Evidence for Efficient KV Cache Reuse in Offline RAG Inference
+2026-11-15 https://doi.org/10.48550/arxiv.2611.20106 Making Preemption Productive in Long-Output LLM Serving
+2026-11-08 https://doi.org/10.48550/arxiv.2611.18718 Editable Video Context: Mid-Context KV-Cache Reuse for Context-Managing Video LLMs
+2026-11-16 https://doi.org/10.48550/arxiv.2611.21998 KV-LTM: Persistent Per-Session KV Caches as Long-Term Memory for Personal Assistants
+2026-11-16 https://doi.org/10.48550/arxiv.2611.21920 KVUse: Reusable-KV User Memory for Efficient LLM Recommenders
+2026-11-20 https://doi.org/10.1007/978-981-92-8107-7_2 Improving KV-Cache Reuse Through Prompt Composition in Multi-agent LLM Workflows
+2026-11-19 https://doi.org/10.48550/arxiv.2611.26020 FrontierReplay: Split-Free Exact Prefix Caching for Hybrid Language Models
+2026-10-01 https://doi.org/10.1109/cloudcom71355.2026.00038 CoverCache: Claim-Level Reuse and Repair for Multi-Tenant LLM-as-a-Service
+2026-07-01 None CONTINUUM: Restoring the Contiguous Tensor Abstraction Efficiently for Dynamic AI Workloads via Hardware Virtualization
+2026-09-01 https://doi.org/10.1109/esserc71398.2026.11781949 DRAGON: A 28nm 5.12ms-response and 42.83token/s Digital CIM-based Multi-Phase Accelerator for Hybrid-Intensive Retrieval-Augmented Generation
+2026-11-22 https://doi.org/10.48550/arxiv.2611.29107 Beyond Evidence Coverage: Encoding-Time Access in Multi-Agent Systems
+2026-11-23 https://doi.org/10.48550/arxiv.2611.30412 DMC-5: Dual-Model Collaboration with Cache-aware Context Compression for Long-horizon Agents
+2026-03-13 None In-Context LLM Query Execution on Textual Documents
+2026-11-24 https://doi.org/10.48550/arxiv.2611.32423 Factorized Context Attention: From Emulated to Native Grid Probing
+2026-11-26 https://doi.org/10.48550/arxiv.2611.35764 RebaseKV: Hiding Prefill Latency in Multi-Agent LLMs via Optimistic Cache Alignment
+2026-11-26 https://doi.org/10.48550/arxiv.2611.36349 KVFocus: A Perturbation-Theoretic Token-Risk Score for Selective KV Cache Reuse in RAG
+2026-11-30 https://doi.org/10.48550/arxiv.2611.41720 Fast to Start, Slow to Finish: Revisiting Position-Independent Caching for Reasoning Models
+2026-11-30 https://doi.org/10.48550/arxiv.2611.40264 PrefixChain: Compact Prefix Caching for Hybrid LLMs
+2026-11-30 https://doi.org/10.48550/arxiv.2611.40469 KVSeal: Serving Long-Context LLMs with Losslessly Compressed KV Caches
+2026-11-30 https://doi.org/10.48550/arxiv.2611.40679 Bridging the Modality Gap in KV-Cache Communication via Visually Conditioned Planning
+2026-12-01 https://doi.org/10.48550/arxiv.2612.00790 Latent Tools and Latent Context: Grounding Generation in Deterministic Sources
+2026-12-01 https://doi.org/10.48550/arxiv.2612.01288 CARVE: Efficient Cache-Fused RAG with Task-Aware Recomputation and KV-Scaling
+2026-12-02 https://doi.org/10.2139/ssrn.7776839 Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode
+2026-12-02 https://doi.org/10.48550/arxiv.2612.03697 Fast but Forgetful: Cross-Agent KV Reuse Breaks Decision Fidelity in LLM Security Review
+2026-12-03 https://doi.org/10.48550/arxiv.2612.04925 ShadowTool: Advancing Serverless Workflows Ahead of Agent Decisions
+2026-12-03 https://doi.org/10.48550/arxiv.2612.05921 XPool: A Zero-Redundancy, Near-Zero-Overhead Multi-Tier KV Pool for Sparse-Attention LLM Serving
+2026-12-05 https://doi.org/10.1007/978-3-032-46380-7_10 Dynamic Semantic Routing and KV-Cache Optimization for Resource-Efficient AI Voice Assistants
+2026-12-07 https://doi.org/10.21203/rs.3.rs-12001141/v1 Record Deletion Does Not Guarantee Functional Erasure: Readout-Dependent Use of Past Experience in Language Models
+2026-12-06 https://doi.org/10.48550/arxiv.2612.09472 Seeing Together, Reasoning Apart: Decoupled Key-Value Construction for Training-Free Video Anomaly Detection
+2026-12-07 https://doi.org/10.48550/arxiv.2612.10955 CrossReplay: Prefix Caching Across Hybrid Language Models
+2026-12-07 https://doi.org/10.48550/arxiv.2612.10360 A Memory You Can't Recall Is No Memory at All: MEMENTO for Query-Agnostic KV Cache Compression in Multi-Turn Inference
+2026-12-06 https://doi.org/10.48550/arxiv.2612.09298 Once Generated, Many Times Served: Characterizing and Exploiting Content Recycling in Deep Research Agent Inference
+2026-12-07 https://doi.org/10.48550/arxiv.2612.11419 Residency Is Not Enough: Where Agent Prompts Lose the Prefix Cache, and What the Serving Layer Can Recover
+2026-12-08 https://doi.org/10.48550/arxiv.2612.12618 Same Text, Different Bindings: Relational Memory in Contextualized KV States
+2026-11-20 https://doi.org/10.48550/arxiv.2612.11778 A Large-Scale Characterization of Human-Driven Agentic Workloads
+2026-12-07 https://doi.org/10.48550/arxiv.2612.11982 FlashMEM: Bridging Agent Memory and Efficient LLM Inference
+2026-12-08 None Uncertainty-Calibrated Semantic Caching for Latency Reduction in Edge-Based Engineering Knowledge Assistants
+2026-12-08 https://doi.org/10.48550/arxiv.2612.13607 TraCT: Disaggregated LLM Serving with CXL Shared Memory KV Cache at Rack Scale
+2026-12-08 https://doi.org/10.48550/arxiv.2612.13022 Encode Alone, Compose Together: Private Depth and the Composition Gap in Latent Multi-Agent Communication
+2026-12-09 https://doi.org/10.48550/arxiv.2612.14202 Unifying Mixed-Precision KV Cache Policies for LLM Serving with Allotrope
+2026-12-09 https://doi.org/10.48550/arxiv.2612.14428 ShadowSched: Optimizing LLM Scheduling Continually with In-Production Shadow Simulation
+2026-12-09 https://doi.org/10.48550/arxiv.2612.14464 REFILL: Post-Answer Cache Completion with Pixel Pre-Pruning for Efficient Multi-Turn Vision-Language Models
+2026-12-09 https://doi.org/10.48550/arxiv.2612.14237 Rolling KV Caches for Efficient Streaming Inference of Time-Series Foundation Models
+2026-12-09 https://doi.org/10.48550/arxiv.2612.14823 Pylon: Exploiting Video Codec Structure for Efficient Agentic Video Analytics
+2026-12-10 https://doi.org/10.1145/3856351 Holon: Materializing Reusable Agent Computations for Efficient LLM Agent Serving
+2026-12-10 https://doi.org/10.1145/3856329 DynaGraph: Holistic Optimization for Latency-Critical GraphRAG Serving via Bidirectional Feedback
+2026-12-10 https://doi.org/10.48550/arxiv.2612.16000 SwiftReboot: Fast LLM Inference Engine Restart through Fine-Grained Resource Reuse
+2026-12-10 https://doi.org/10.48550/arxiv.2612.16243 KVCC: Compiling KV Cache Optimizations into Production Inference Engines
+2026-12-10 https://doi.org/10.48550/arxiv.2612.17084 Fixed Memory, Long Context: Semantic Gravity Fields for Unmodified Language Models
+
+Cites [11]  (3 records, unfiltered)
+
+2026-11-09 https://doi.org/10.48550/arxiv.2611.11976 ShiftCache: Fast and Exact Indel Effect Prediction by Reusing Shifted Reference Encodings
+2026-11-13 https://doi.org/10.48550/arxiv.2611.18459 Callo: Serving Cache-Miss Requests with Speculative Decoding on Invalidated KV under Prefill-Decode Disaggregation
+2026-12-05 https://doi.org/10.48550/arxiv.2612.08451 EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization
+
+Cites [13]  (0 records, unfiltered)
+
+
+
+Cites [15]  (2 records, unfiltered)
+
+2026-11-22 https://doi.org/10.48550/arxiv.2611.29107 Beyond Evidence Coverage: Encoding-Time Access in Multi-Agent Systems
+2026-11-30 https://doi.org/10.48550/arxiv.2611.41720 Fast to Start, Slow to Finish: Revisiting Position-Independent Caching for Reasoning Models

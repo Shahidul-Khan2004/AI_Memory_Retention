@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-14",
+  "timezone": "Asia/Dhaka",
+  "repo": "https://github.com/AndyShan11/Delta-NAR",
+  "commit": "20a99bb721fcbf668783dc3326ce397b6e83aef1",
+  "pin_source": "Findings/Evidence_Matrix.html row 10; review page 15",
+  "tracked_clean": true,
+  "sha256": {
+    "src/model.py": "cf17bde7e3bca40d02c9aa3d4be7a141450a35c545d0f40880ac6904b486fdff",
+    "src/dataset.py": "25fc69963ee952625adf240018995dfd5ccdc173e576e3011f172263c446ca2d",
+    "src/dynamic_sssp.py": "c7e2cc05ac91e0646076f76f6beeaad26daad1e4bfe4f1b7e94660cf45d2bd77",
+    "diagnose_repair_loss.py": "b0bf4938fd7b4f5bfa361f2f727f1eba3a720a8108340fe6038d64f4120fd978",
+    "train_c43_self_correction_checkpointed.py": "0480d0b7a9d52a6959a1c7b4732b3b9ffa3b12aff5e4d192bcc578b2b02ee1f6",
+    "reuse-study/methods/figure_source.json": "5a5ce52f2f303a26d314f1a2791ee1ef19d1b1c2cede0fe0bf50fe4bbef9a190",
+    "reuse-study/dependencies/case_data.json": "a6b1332da140ca81be3f6237821404776561dab1c63b8a9794c7823fce7e89a7"
+  }
+}

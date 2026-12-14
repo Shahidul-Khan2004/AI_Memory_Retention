@@ -1,0 +1,86 @@
+Search sample, 14 December 2026 in Dhaka
+These are verbatim discovery strings used in this investigation, including some unsuccessful queries. Keys starting with l used full-text arXiv discovery. Others used general web search. This is a targeted search, not a registered systematic review. Additional direct title, repository, proceedings and venue checks are not enumerated. See the report for inclusion rules and citation checks.
+q1  "learned" "selective recomputation" KV cache predictor edit LLM prefill changes trained
+q2  "learned" cache invalidation intermediate activations temporal reuse neural networks learn reuse video adaptive token
+q3  incremental latent reasoning "edits" LLM previously solved problems reuse hidden states counterfactual changing premises
+q4  reasoning trace reuse solving modified problems counterfactual premise edit "reasoning" reuse arxiv 2026
+q5  neural algorithmic reasoning dynamic graphs incremental shortest path reoptimization GNN neural networks incremental algorithms CLRS changes
+q6  "reoptimization" neural combinatorial warm start instances perturbation previous solution routing learning dynamic
+q7  incremental transformers token reuse learned Eventful Transformers DiffRate video reuse gate error propagation
+q8  LLM "cache" "recomputation" learning selective reuse changes multi-turn edits cumulative error KV drift
+q9  latent recurrent reasoning reuse "warm start" related queries states reasoning sudoku edits 2026
+b1  site:arxiv.org "learned" reuse gates tokens video transformers reuse COMPUTATION ReuseViT DiffRate Dejavu learn reuse
+b2  site:arxiv.org dynamic caching diffusion layer timestep learning cache policy optimize accuracy speedup Learning to Cache L2C
+b3  site:arxiv.org learned recomputation "KV" cache selective reuse predictor CacheBlend CacheWeave policy 2026
+b4  site:arxiv.org reasoning "changed" premises revision counterfactual multi-turn reasoning benchmarks updates constraints belief revision
+b5  site:arxiv.org recurrent latent reasoning "reuse" hidden states neighboring problems KV latent cache draft 2026
+b6  site:arxiv.org learning neural warm starting parametric optimizers fixed point consecutive problem instances learning reoptimization
+b7  site:arxiv.org "incremental" "reasoning" solving perturbations changes reasoning traces LLM update prior solution edited reuse
+b8  site:arxiv.org dynamic neural algorithmic reasoning graphs CLRS dynamic shortest paths algorithms graph updates
+b9  site:arxiv.org "hidden states" reuse incremental neural recurrent "Delta" deltaGRU Skip RNN temporal change networks
+b10  site:arxiv.org selective activation recomputation learned caching edits Mamba state space model reuse updated context
+c1  "Recurrent State Encoders" 2026 ICML ICLR conference Dernedde
+c2  "RIPPLE++" Naman GNN 2026 accepted conference journal
+c3  "Incrementally-computable neural networks" ICLR ICML NeurIPS venue Sharir
+c4  "adaptive memory retention in dynamic graphs" 2026 citing LAMP graph cite De Castelli arxiv
+c5  "InterLat" "local re-execution" citations reasoning dependency revision arxiv 2612
+c6  "CacheBlend" "learn" "recomputation" arxiv CacheBlend citing recomputation KV recomputation learning position arbitrary cache repair
+c7  "Incrementally-Computable Neural Networks" Sharir references arxiv cache editing efficient incremental transformer citing
+c8  "learning" "reuse" video tokens learned gate reuse video transformer Deja Vu ReuseTF
+c9  "ReInc" training dynamic graph venue CacheBlend eurosys 2025
+c10  "STAIR" "stale-token" citations latent history arxiv 2026 LLM
+d1  "recompute" "reusing" reasoning latent state edited problem multi turn updated constraints replanning latent reuse arxiv 2026
+d2  "reuse" "latent" related reasoning tasks llm latent thought reuse cache related problems preprint reuse reasoning latent 2026
+d3  "dynamic" "algorithmic reasoning" evolving input changes CLRS incremental graph algorithms dynamic graph shortest paths learned incremental graph processors
+d4  "edited" "cache" mamba state space reuse editing state repair recurrent inference efficient 2026
+d5  "incremental" learned GNN inference evolving graph predicting affected nodes propagation pruning approximation learning threshold 2026
+d6  "contiguous" "CacheBlend" edits cache reuse edits KV reasoning learned repair 2026 November December multi-turn rollbacks
+d7  "selective recomputation" "learn" previous frame update learned gate efficient reuse detection neural video
+d8  "cache" "intermediate results" reuse queries reasoning tasks subproblems revised math reasoning edits 2026 LLM reuse computational traces
+d9  "reoptimization" learned warm starts prior solution rerouting previous solution neural rescheduling warm starting evolving vehicle routing learning heuristic dynamic
+d10  "Lifelong Planning A*" replanning shortest paths incremental original Koenig optimization LPA* papers
+l1  reusing previously solved problem latent hidden states edited input incremental neural reasoning algorithms
+l2  incremental neural algorithmic reasoning CLRS DeltaNAR update changed graph solution previous algorithm shortest path
+l3  selective recomputation cache invalidation causal intervention learned gate latent state prediction edited input reuse
+l4  cache drift cumulative errors selective recomputation edits repeated modifications reusing KV states
+l5  recurrent models edited context incremental computation reuse Mamba state space repair
+l6  reoptimizing neural combinatorial optimization instance changes previous solution warm starts
+l7  latent thought reuse earlier reasoning trajectories revised problems premise edits previous reasoning step
+l8  incremental relational reasoning neural adaptive computation learned sparse graph messages reuse dynamic event driven
+s1  site:arxiv.org "cache" "joint" marginal utility token interactions non-additive recomputation selection oracle KV recomputation
+s2  site:arxiv.org "activation patching" redundancy interaction individual interventions simultaneous causal tracing backup circuits
+s3  site:arxiv.org "recomputation" cache "joint" learned video temporal reuse multi step accumulated error learned policy rollout reuse training cache diffusion
+s4  site:arxiv.org "selective" "reuse" KV blocks redundancy interactions learned selection counterfactual ablation utility oracle token deletion masking
+s5  "reusing" old state language models evolving prompts stale reuse recurrent "edits" 2026 cache errors Recurrent speculative
+s6  site:arxiv.org "incremental" inference "reuse" GNN hidden states learning what to recompute algorithmic reasoning delta-nar dynamic inference editing
+s7  site:arxiv.org learning joint masks dynamic neural network skip layer caching distillation reuse stale content refresh error accumulation long horizon
+s8  site:arxiv.org "safe" cache reuse "drift" recurrent reasoning repeated edits learned error bounds controller position recomputation
+t1  "recompute" dynamic shortest paths graph learning "re-use" updated solution dynamic graph benchmark agent changing costs neural algorithmic incremental NAR graph edit 2026
+t2  "cache" "safe reuse" predictor cache reuse risk 2026 LLM KV repair adaptive recompute cache safe or unsafe
+t3  "Suffix Cache Reuse" context language models Meta paper arxiv edits
+t4  "CacheWeave" "recomputation" utility learned selection oracle 2026 approaches training acceleration interaction
+t5  "The Curse of Multiple Mediators" activation patching venue 2026
+t6  "interactions" "caching" "error accumulation" learned caching policy video speed learn previous state reuse learned diffusion reuse router arxiv cache 2026
+t7  "shortest paths" sensitivity distance replacement paths network interdiction vital vertices cut oracle all shortest path directed deletion shortest path Dag
+t8  "same text different bindings" KV 2612 relationships cached prompts
+t9  "adaptive early exiting" FastBERT DeeBERT inference early exit transformers ACL
+t10  "dependent" change propagation incremental self-adjusting computation CLRS DAG invalidation ADAPTON demand driven incremental computing
+t11  "ICML 2026" "Adaptive Memory" site:proceedings.mlr.press dynamics damping gamma
+t12  "efficient" "repeated" learned computation reuse delta RNN video inference Delta Networks ICML 2017
+
+OpenAlex forward links
+Each line below has the number in the matrix, the OpenAlex work identifier and the raw count in this snapshot. Use https://api.openalex.org/works?filter=cites:WORK_ID&select=id,doi,title,publication_date&per_page=200&page=1 then paginate. Results change over time. A citation is a lead, not a validation of relevance.
+01 W7213880304 2
+02 W7247793356 0
+03 W7215103170 0
+04 W4414761923 1
+05 W4385374200 1
+06 W7165618364 1
+07 W7125247888 1
+08 W4406880424 3
+09 W4408848702 495
+11 W7214245965 3
+13 W7220726744 0
+15 W7225178476 2
+
+The companion forward-links file lists the retrieved date, DOI where present, and title for each query. Dates here are index metadata and can differ from venue or first public posting. No abstracts are redistributed.

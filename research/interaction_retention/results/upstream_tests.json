@@ -1,0 +1,32 @@
+[
+  {
+    "script": "dynamic_sssp",
+    "returncode": 0,
+    "stdout": "PASS test_incremental_matches_recompute\nPASS test_init_matches_dijkstra\nPASS test_multiedge_matches_recompute\nPASS test_predecessor_tree_valid\nPASS test_unaffected_region_unchanged\n\nALL 5 TESTS PASS\n",
+    "stderr": ""
+  },
+  {
+    "script": "bottleneck",
+    "returncode": 0,
+    "stdout": "PASS test_pred_tree_valid\nPASS test_widest_matches_floyd\n\nALL 2 TESTS PASS\n",
+    "stderr": ""
+  },
+  {
+    "script": "dataset",
+    "returncode": 0,
+    "stdout": "PASS test_affected_covers_changed\nPASS test_sample_targets_match_dijkstra\nPASS test_shapes_consistent\n\nALL 3 TESTS PASS\n",
+    "stderr": ""
+  },
+  {
+    "script": "mst",
+    "returncode": 0,
+    "stdout": "PASS test_delta_keeps_mst_consistent\nPASS test_kruskal_equals_prim\nPASS test_spanning_tree_properties\n\nALL 3 TESTS PASS\n",
+    "stderr": ""
+  },
+  {
+    "script": "mst_dataset",
+    "returncode": 0,
+    "stdout": "PASS test_affected_covers_flipped\nPASS test_mst_is_spanning_and_symmetric\nPASS test_target_matches_kruskal\n\nALL 3 TESTS PASS\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,168 @@
+{
+  "-1": {
+    "included": 1000,
+    "maximal_failures": 122,
+    "small_pool": [
+      {
+        "k": 1,
+        "eligible": 298,
+        "any_bad": 0,
+        "masks_enumerated": 2558,
+        "failure_sum": {
+          "independent": 0,
+          "locality": 0,
+          "dependency_spread": 0,
+          "joint_oracle": 0,
+          "random_expected": 0.0
+        }
+      },
+      {
+        "k": 2,
+        "eligible": 265,
+        "any_bad": 44,
+        "masks_enumerated": 12107,
+        "failure_sum": {
+          "independent": 0,
+          "locality": 0,
+          "dependency_spread": 0,
+          "joint_oracle": 0,
+          "random_expected": 0.7424242424242424
+        }
+      },
+      {
+        "k": 4,
+        "eligible": 238,
+        "any_bad": 52,
+        "masks_enumerated": 77064,
+        "failure_sum": {
+          "independent": 6,
+          "locality": 0,
+          "dependency_spread": 0,
+          "joint_oracle": 0,
+          "random_expected": 4.870707070707071
+        }
+      }
+    ],
+    "all_slots": [
+      {
+        "fraction": 0.1,
+        "failure_sum": {
+          "random": 6,
+          "independent": 6,
+          "locality": 2,
+          "dependency_cone": 0
+        }
+      },
+      {
+        "fraction": 0.3,
+        "failure_sum": {
+          "random": 37,
+          "independent": 37,
+          "locality": 4,
+          "dependency_cone": 0
+        }
+      },
+      {
+        "fraction": 0.5,
+        "failure_sum": {
+          "random": 79,
+          "independent": 79,
+          "locality": 13,
+          "dependency_cone": 0
+        }
+      },
+      {
+        "fraction": 0.8,
+        "failure_sum": {
+          "random": 108,
+          "independent": 108,
+          "locality": 30,
+          "dependency_cone": 7
+        }
+      }
+    ]
+  },
+  "1": {
+    "included": 1000,
+    "maximal_failures": 0,
+    "small_pool": [
+      {
+        "k": 1,
+        "eligible": 157,
+        "any_bad": 0,
+        "masks_enumerated": 408,
+        "failure_sum": {
+          "independent": 0,
+          "locality": 0,
+          "dependency_spread": 0,
+          "joint_oracle": 0,
+          "random_expected": 0.0
+        }
+      },
+      {
+        "k": 2,
+        "eligible": 94,
+        "any_bad": 0,
+        "masks_enumerated": 737,
+        "failure_sum": {
+          "independent": 0,
+          "locality": 0,
+          "dependency_spread": 0,
+          "joint_oracle": 0,
+          "random_expected": 0.0
+        }
+      },
+      {
+        "k": 4,
+        "eligible": 35,
+        "any_bad": 0,
+        "masks_enumerated": 2178,
+        "failure_sum": {
+          "independent": 0,
+          "locality": 0,
+          "dependency_spread": 0,
+          "joint_oracle": 0,
+          "random_expected": 0.0
+        }
+      }
+    ],
+    "all_slots": [
+      {
+        "fraction": 0.1,
+        "failure_sum": {
+          "random": 150,
+          "independent": 0,
+          "locality": 10,
+          "dependency_cone": 0
+        }
+      },
+      {
+        "fraction": 0.3,
+        "failure_sum": {
+          "random": 186,
+          "independent": 0,
+          "locality": 39,
+          "dependency_cone": 39
+        }
+      },
+      {
+        "fraction": 0.5,
+        "failure_sum": {
+          "random": 188,
+          "independent": 2,
+          "locality": 48,
+          "dependency_cone": 139
+        }
+      },
+      {
+        "fraction": 0.8,
+        "failure_sum": {
+          "random": 188,
+          "independent": 15,
+          "locality": 86,
+          "dependency_cone": 188
+        }
+      }
+    ]
+  }
+}

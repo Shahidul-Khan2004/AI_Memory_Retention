@@ -1,0 +1,23 @@
+{
+  "audit_saved_case.py": "d403082392da46f3b06b154fa0459ebeb0c4a07156d93d0491860e777f714aec",
+  "hidden_state_probe.py": "ff20d9262e6b03f632be25b5168d405f97278245c7cae74de9e798f8921f031b",
+  "results/audit.reproduced.json": "3a997ac1ffb2ef277ed7cf4d0ff61f01a586338d46bb8728a7fb9ae301259e34",
+  "results/final_verification.json": "929046b33cb45e8ccab0012219e914f7c4fee625b37ef2f4617542035625423c",
+  "results/fixed_size_witness.json": "9fe500b800750f89c57f2b74f128be549f80f24fc0d7072ad4bc289f2fd7112a",
+  "results/hidden_state_probe.json": "8d2f8c66f419696478bac0f4d9260edd07d5d7755e64b9c426a3e838e114d84e",
+  "results/hidden_state_probe.stdout.txt": "8d2f8c66f419696478bac0f4d9260edd07d5d7755e64b9c426a3e838e114d84e",
+  "results/original_files.sha256.json": "7d4d3c26fb0943f5f2dd4fc61c31b0588ed4da395ec1760b8d3504fdd30b4ea5",
+  "results/paired.reproduced.json": "d228f8eead00c4ac48c6d3a310613a4bd49fef388c9ef0937a3e59af147537e0",
+  "results/provenance.json": "5a761bd39b2e19b2dd6356cf2dc03528834c4ec4987a0ceb706b515f1d1c886f",
+  "results/reproduction_comparison.json": "03b9cdf89f7f304ca59cdfef4fb55fb702f09130bbcf96159f97f1bc3d95d947",
+  "results/saved_dependency_case_audit.json": "9c02ddf42a476e958d243e6fa81c0aa0ddc32f729e8128b19d090ca11503de8d",
+  "results/symbolic_extension.json": "5634fe3394f18c96d3e06ffb7dc011a4385597381966175250a3a711f180d35c",
+  "results/symbolic_extension.stdout.txt": "692764065df97e52316a16d2f045555c869707fc214312f4fba3fe99b4e2ee39",
+  "results/symbolic_summary.json": "58f9d314372f22d6a70e9835ec60553a3df09e6540cedb6b7b0e702a51dfc1e2",
+  "results/upstream_tests.json": "137f78dc9bdaaf9223d39dbe7d1e37007dff51727958358eff63fa69c776964e",
+  "sources/Edited_Reasoning_Review.txt": "c9b5bd79412325a0198a2898bce9a7adc29db248eaf5c2c062866bfb3fe3409c",
+  "sources/evidence_matrix.json": "65e1797e0fb3b4a13598e981806c152100c0882bf7bc9cae5705e3533436a83d",
+  "sources/review-07.png": "9186aab0a42e091514fc728f85c306d5519a866a6140d38372d60e411acc8c04",
+  "sources/review-08.png": "ac88c92202cbc32d1bcf55db10d60f702f049beeefc42073a584041a1b745756",
+  "symbolic_validation.py": "3b40479a878338976f2c5553248c276ff72b1e61c78c9e8a5d3e74f8de48a2da"
+}

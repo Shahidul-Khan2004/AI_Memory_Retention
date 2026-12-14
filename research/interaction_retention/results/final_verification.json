@@ -1,0 +1,13 @@
+{
+  "original_files_unchanged": true,
+  "original_file_count": 115,
+  "report_links_valid": true,
+  "matched_mask_checks": true,
+  "upstream_clean": true,
+  "reports": {
+    "DELTANAR_ARCHITECTURE_GUIDE.md": "07bfa1ac0f02254bb8849c3eac6b7b58469641a449ecb6ff20c7b40fee3e9003",
+    "NOVELTY_STRESS_TEST.md": "c408fbfed85640cfb484ae830bb282cad39c61c530d3304b4347ced8539a43d4",
+    "SYMBOLIC_EXPERIMENT_VALIDATION.md": "99e6a49e3d94e038809466c71e52b48cd72f78a153d1d966cd27432d023a68ba",
+    "NEURAL_POC_DESIGN.md": "fe6c84d9795f25e5c2280a40c43569a7af4f131723f6be6a2367d1f75505539d"
+  }
+}

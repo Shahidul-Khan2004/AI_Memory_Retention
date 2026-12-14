@@ -1,0 +1,39 @@
+{
+  "source": "upstream/Delta-NAR/reuse-study/dependencies/case_data.json",
+  "n": 128,
+  "neural_inferences": 0,
+  "states": {
+    "old": {
+      "wrong_nodes": [
+        11,
+        16,
+        33
+      ],
+      "wrong_copied_nodes": [
+        11,
+        16,
+        33
+      ],
+      "parent_33": 50
+    },
+    "actual": {
+      "wrong_nodes": [],
+      "wrong_copied_nodes": [],
+      "parent_33": 72
+    },
+    "rollback": {
+      "wrong_nodes": [
+        11,
+        16,
+        33
+      ],
+      "wrong_copied_nodes": [
+        11,
+        16
+      ],
+      "parent_33": 50
+    }
+  },
+  "oracle_matches": true,
+  "all_saved_path_validity_labels_match": true
+}

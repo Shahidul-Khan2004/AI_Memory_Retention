@@ -1,0 +1,112 @@
+{
+  "status": "engineering_checks_only_untrained",
+  "commit": "20a99bb721fcbf668783dc3326ce397b6e83aef1",
+  "torch": "2.2.2+cpu",
+  "python": "3.11.18 (main, Nov 24 2026, 16:57:34) [Clang 23.1.3 ]",
+  "training_steps": 0,
+  "device": "cpu",
+  "results": [
+    {
+      "seed": 0,
+      "trace_shape": [
+        5,
+        1,
+        8,
+        16
+      ],
+      "trace_bytes": 2560,
+      "retained_slots": 12,
+      "original_forward_max_error": 0.0,
+      "dense_sparse_output_max_error": 0.0,
+      "dense_sparse_trace_max_error": 0.0,
+      "dense_counts": {
+        "message_rows": 256,
+        "update_rows": 32
+      },
+      "sparse_fresh_counts": {
+        "message_rows": 60,
+        "update_rows": 32
+      },
+      "sparse_counts": {
+        "message_rows": 36,
+        "update_rows": 20
+      },
+      "intervention_output_delta": 0.0011005997657775879,
+      "noop_equal": true,
+      "cached_values_exact": true,
+      "parameters_unchanged": true,
+      "labels_do_not_affect_forward": true,
+      "calls_do_not_retain_old_hidden": true
+    },
+    {
+      "seed": 1,
+      "trace_shape": [
+        5,
+        1,
+        8,
+        16
+      ],
+      "trace_bytes": 2560,
+      "retained_slots": 12,
+      "original_forward_max_error": 0.0,
+      "dense_sparse_output_max_error": 0.0,
+      "dense_sparse_trace_max_error": 0.0,
+      "dense_counts": {
+        "message_rows": 256,
+        "update_rows": 32
+      },
+      "sparse_fresh_counts": {
+        "message_rows": 52,
+        "update_rows": 32
+      },
+      "sparse_counts": {
+        "message_rows": 31,
+        "update_rows": 20
+      },
+      "intervention_output_delta": 0.0021243691444396973,
+      "noop_equal": true,
+      "cached_values_exact": true,
+      "parameters_unchanged": true,
+      "labels_do_not_affect_forward": true,
+      "calls_do_not_retain_old_hidden": true
+    },
+    {
+      "seed": 2,
+      "trace_shape": [
+        5,
+        1,
+        8,
+        16
+      ],
+      "trace_bytes": 2560,
+      "retained_slots": 12,
+      "original_forward_max_error": 0.0,
+      "dense_sparse_output_max_error": 0.0,
+      "dense_sparse_trace_max_error": 0.0,
+      "dense_counts": {
+        "message_rows": 256,
+        "update_rows": 32
+      },
+      "sparse_fresh_counts": {
+        "message_rows": 52,
+        "update_rows": 32
+      },
+      "sparse_counts": {
+        "message_rows": 37,
+        "update_rows": 20
+      },
+      "intervention_output_delta": 0.0011715888977050781,
+      "noop_equal": true,
+      "cached_values_exact": true,
+      "parameters_unchanged": true,
+      "labels_do_not_affect_forward": true,
+      "calls_do_not_retain_old_hidden": true
+    }
+  ],
+  "limitations": [
+    "No learned-task correctness claim",
+    "No latency benchmark",
+    "Dense encoder/decoder retained",
+    "Sparse path only batch-one min/max"
+  ]
+}
