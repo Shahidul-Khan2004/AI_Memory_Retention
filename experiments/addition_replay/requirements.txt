@@ -1,0 +1,4 @@
+# Minimal dependency specification for experiments/addition_replay.
+# Everything else uses the Python standard library.
+# Tested with Python 3.14.4 and torch 2.14.1+cu130 (CPU-only PyTorch wheels work too).
+torch>=2.0

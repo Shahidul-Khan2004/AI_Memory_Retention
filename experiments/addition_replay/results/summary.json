@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "experiment": "addition_replay_deterministic_baseline",
+  "project_title": "Adaptive Computational Memory Retention in Neural Reasoning Systems",
+  "research_question": "After editing one digit of a completed addition problem, which neural computations actually have to run again?",
+  "experimental_status": {
+    "stage": "deterministic_baseline",
+    "learned_controller": false,
+    "lamp_implementation": false,
+    "grid_training": false,
+    "novelty_claim": false,
+    "speedup_claim": false,
+    "note": "All 200 valid (a, b, carry_in) triples appear in training; 200/200 verifies exhaustive local fit rather than unseen generalization. Carry routing and the exact triple-match reuse policy are hand-coded."
+  },
+  "protocol": {
+    "width": 16,
+    "trials": 1000,
+    "seed": 42,
+    "sampling_protocol": "historical_sandbox_03_rng: random.Random(seed); for each trial, draw a=str(rng.randrange(10**width)).zfill(width), b=str(rng.randrange(10**width)).zfill(width), which=rng.randrange(2), pos=rng.randrange(width), digit=str((int(operands[which][pos])+rng.randrange(1,10))%10); leading zeros allowed; every edit changes exactly one digit and the true sum.",
+    "edit_list_sha256": "331c465623e8700f4e5ca9b4934e28dce35b2302656db6c80c02c043c234a1c1",
+    "noops_included_in_benchmark": false,
+    "batch_size": 1,
+    "atol": 1e-06,
+    "rtol": 0.0,
+    "denominator_note": "Percentages skipped are 1 - (total_method_rows / 16000). Original solve (16000 calls across 1000 problems) is excluded from per-edit call counts and reported separately.",
+    "cache_creation_included_in_per_edit_counts": false
+  },
+  "model": {
+    "architecture": "Linear(3, 32) -> ReLU -> Linear(32, 20)",
+    "trainable_parameters": 0,
+    "expected_parameters": 788,
+    "checkpoint_sha256": "21f90745257d134819abf30ad4368049dc3e72071e3ea5e1e0ffe5f22d1a06cb",
+    "checkpoint_origin": "cached_tracked_training_checkpoint (experiments/addition_replay/runs/training/best_model.pt)",
+    "checkpoint_fallback_note": null,
+    "single_column_eval": {
+      "device": "cpu",
+      "correct": 200,
+      "total": 200,
+      "accuracy": 1.0,
+      "passed": true,
+      "loss": 0.18449334800243378,
+      "incorrect_count": 0,
+      "incorrect_examples": [],
+      "always_zero_hidden_indices": [
+        7,
+        8,
+        17,
+        29
+      ]
+    }
+  },
+  "methods": {
+    "fresh": {
+      "label": "Fresh solve",
+      "execution_mode": "measured_execution",
+      "intentionally_unsafe": false,
+      "exact_whole_answer_correct": 1000,
+      "denominator": 1000,
+      "errors": 0,
+      "agrees_with_fresh": 1000,
+      "trace_exact_matches": null,
+      "hidden_within_tol": null,
+      "logits_within_tol": null,
+      "total_model_calls": 16000,
+      "total_evaluated_rows": 16000,
+      "calls_per_edit": 16.0,
+      "fraction_skipped_vs_fresh": 0.0,
+      "percent_skipped_vs_fresh": 0.0
+    },
+    "edited_column_only": {
+      "label": "Edited column only (unsafe)",
+      "execution_mode": "measured_execution",
+      "intentionally_unsafe": true,
+      "exact_whole_answer_correct": 656,
+      "denominator": 1000,
+      "errors": 344,
+      "agrees_with_fresh": 656,
+      "trace_exact_matches": null,
+      "hidden_within_tol": null,
+      "logits_within_tol": null,
+      "total_model_calls": 1000,
+      "total_evaluated_rows": 1000,
+      "calls_per_edit": 1.0,
+      "fraction_skipped_vs_fresh": 0.9375,
+      "percent_skipped_vs_fresh": 93.75
+    },
+    "exact_replay": {
+      "label": "Exact replay",
+      "execution_mode": "measured_execution",
+      "intentionally_unsafe": false,
+      "exact_whole_answer_correct": 1000,
+      "denominator": 1000,
+      "errors": 0,
+      "agrees_with_fresh": 1000,
+      "trace_exact_matches": 1000,
+      "hidden_within_tol": 1000,
+      "logits_within_tol": 1000,
+      "max_abs_hidden_diff": 0.0,
+      "max_abs_logit_diff": 0.0,
+      "total_model_calls": 1377,
+      "total_evaluated_rows": 1377,
+      "calls_per_edit": 1.377,
+      "fraction_skipped_vs_fresh": 0.913937,
+      "percent_skipped_vs_fresh": 91.39
+    }
+  },
+  "verification": {
+    "original_solve_total_calls_excluded": 16000,
+    "call_counter_matches_run_decisions": 1000,
+    "denominator": 1000,
+    "first_mismatch": null,
+    "all_exact_replay_checks_passed": true
+  },
+  "replay_call_distribution": {
+    "1": 656,
+    "2": 312,
+    "3": 31,
+    "4": 1
+  },
+  "random_worst_case": {
+    "edit_index": 284,
+    "a": "9083090687167758",
+    "b": "4914995079951774",
+    "new_a": "9089090687167758",
+    "new_b": "4914995079951774",
+    "edit_from_right": 12,
+    "replay_calls": 4,
+    "fresh_calls": 16,
+    "edited_only_answer": 13994085767119532,
+    "replay_answer": 14004085767119532
+  },
+  "cache_size_per_problem": {
+    "width": 16,
+    "scope_note": "Single immutable width-16 original SolveCache (hidden[32] + logits[20] + column metadata).",
+    "canonical_json_bytes_with_vectors_mean": 14631.5,
+    "canonical_json_bytes_with_vectors_max": 15029,
+    "raw_float32_int32_payload_bytes": 3648,
+    "python_container_shallow_bytes_mean": 10336.0
+  },
+  "showcase_summary": [
+    {
+      "id": "edit_125",
+      "title": "128 -> 125 (carry changes)",
+      "original": "128 + 244 = 372",
+      "edited": "125 + 244",
+      "naive_answer": 379,
+      "naive_correct": false,
+      "replay_answer": 369,
+      "fresh_answer": 369,
+      "replay_calls": 2,
+      "fresh_calls": 3,
+      "replay_trace_exact": true
+    },
+    {
+      "id": "edit_127",
+      "title": "128 -> 127 (carry unchanged)",
+      "original": "128 + 244 = 372",
+      "edited": "127 + 244",
+      "naive_answer": 371,
+      "naive_correct": true,
+      "replay_answer": 371,
+      "fresh_answer": 371,
+      "replay_calls": 1,
+      "fresh_calls": 3,
+      "replay_trace_exact": true
+    },
+    {
+      "id": "overflow_0999",
+      "title": "0999 + 0000 -> +0001 (cascade)",
+      "original": "0999 + 0000 = 999",
+      "edited": "0999 + 0001",
+      "naive_answer": 990,
+      "naive_correct": false,
+      "replay_answer": 1000,
+      "fresh_answer": 1000,
+      "replay_calls": 4,
+      "fresh_calls": 4,
+      "replay_trace_exact": true
+    },
+    {
+      "id": "nines_16_up",
+      "title": "16 nines + 0 -> + 1",
+      "original": "9999999999999999 + 0000000000000000 = 9999999999999999",
+      "edited": "9999999999999999 + 0000000000000001",
+      "naive_answer": 9999999999999990,
+      "naive_correct": false,
+      "replay_answer": 10000000000000000,
+      "fresh_answer": 10000000000000000,
+      "replay_calls": 16,
+      "fresh_calls": 16,
+      "replay_trace_exact": true
+    },
+    {
+      "id": "nines_16_down",
+      "title": "16 nines + 1 -> + 0",
+      "original": "9999999999999999 + 0000000000000001 = 10000000000000000",
+      "edited": "9999999999999999 + 0000000000000000",
+      "naive_answer": 10000000000000009,
+      "naive_correct": false,
+      "replay_answer": 9999999999999999,
+      "fresh_answer": 9999999999999999,
+      "replay_calls": 16,
+      "fresh_calls": 16,
+      "replay_trace_exact": true
+    },
+    {
+      "id": "msb_edit",
+      "title": "128 -> 928 (MSB edit)",
+      "original": "128 + 244 = 372",
+      "edited": "928 + 244",
+      "naive_answer": 1172,
+      "naive_correct": true,
+      "replay_answer": 1172,
+      "fresh_answer": 1172,
+      "replay_calls": 1,
+      "fresh_calls": 3,
+      "replay_trace_exact": true
+    },
+    {
+      "id": "leading_zero",
+      "title": "0012 -> 0019 (leading zeros)",
+      "original": "0012 + 0034 = 46",
+      "edited": "0019 + 0034",
+      "naive_answer": 43,
+      "naive_correct": false,
+      "replay_answer": 53,
+      "fresh_answer": 53,
+      "replay_calls": 2,
+      "fresh_calls": 4,
+      "replay_trace_exact": true
+    },
+    {
+      "id": "noop_case",
+      "title": "128 + 244 (no-op)",
+      "original": "128 + 244 = 372",
+      "edited": "128 + 244",
+      "naive_answer": 372,
+      "naive_correct": true,
+      "replay_answer": 372,
+      "fresh_answer": 372,
+      "replay_calls": 0,
+      "fresh_calls": 3,
+      "replay_trace_exact": true
+    }
+  ],
+  "timing": {
+    "measured": true,
+    "device": "cpu",
+    "threads": 1,
+    "precision": "float32",
+    "unique_edits": 1000,
+    "warmup_edits": 50,
+    "repeats": 3,
+    "order_protocol": "rotated per (edit_index + repeat) % 3",
+    "timer": "time.perf_counter_ns",
+    "cuda_synchronized": false,
+    "percentile_method": "linear_interpolation",
+    "scope_included": [
+      "decision checks",
+      "digit indexing and triple assembly",
+      "model forward calls",
+      "record/cache copying and answer assembly"
+    ],
+    "scope_excluded": [
+      "file I/O and printing",
+      "oracle arithmetic checks",
+      "fresh-vs-replay audit comparisons",
+      "hidden activation diagnostics",
+      "one-time original solve/cache creation (reported separately)"
+    ],
+    "one_time_original_solve_cache_creation": {
+      "sample_count": 1000,
+      "median_us": 774.94,
+      "p95_us": 892.13,
+      "mean_us": 801.74,
+      "total_ms": 801.74
+    },
+    "methods": {
+      "fresh": {
+        "sample_count": 3000,
+        "median_us": 729.06,
+        "p95_us": 740.36,
+        "mean_us": 729.36,
+        "total_ms": 2188.07
+      },
+      "edited_column_only": {
+        "sample_count": 3000,
+        "median_us": 66.33,
+        "p95_us": 74.34,
+        "mean_us": 67.24,
+        "total_ms": 201.724
+      },
+      "exact_replay": {
+        "sample_count": 3000,
+        "median_us": 70.41,
+        "p95_us": 124.75,
+        "mean_us": 87.66,
+        "total_ms": 262.966
+      }
+    },
+    "caveat": "For a 788-parameter MLP with batch size 1, Python loop and tensor-creation overhead are comparable to matrix multiplication time. Fewer column calls do not prove a practical wall-clock speedup on larger models or batched workloads."
+  },
+  "historical_comparison": {
+    "reference": {
+      "source": "sandbox/03_replay/reference_run.txt (21 Dec 2026 CPU run)",
+      "width": 16,
+      "trials": 1000,
+      "seed": 42,
+      "edited_only_wrong_answers": 344,
+      "edited_only_execution_mode": "simulated",
+      "exact_replay_correct": 1000,
+      "exact_replay_total_calls": 1377,
+      "fresh_total_calls": 16000,
+      "exact_replay_calls_per_edit": 1.377,
+      "exact_replay_pct_skipped": 91.39,
+      "timing_measured": false,
+      "historical_checkpoint_logged_loss": 0.190034,
+      "historical_checkpoint_cpu_eval_loss": 0.189634
+    },
+    "matches_edit_counts": true,
+    "methodology_differences": [
+      "Edited-column-only baseline is now executed separately (1 real neural call/edit) rather than simulated from exact replay.",
+      "Isolated monotonic timing with warm-up and rotated ordering is now measured separately.",
+      "Tracked trainer evaluates post-update weights so logged metrics match the saved checkpoint state."
+    ]
+  }
+}
