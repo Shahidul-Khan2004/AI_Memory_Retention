@@ -227,3 +227,6 @@ __marimo__/
 upstream/
 research/.python-runtime/
 research/.uv-cache/
+
+# Generated outputs, checkpoints, logs, and offline reports for the addition replay demo.
+experiments/addition_replay/runs/
