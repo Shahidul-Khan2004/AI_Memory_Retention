@@ -1,0 +1,12 @@
+{
+  "epochs": 80,
+  "batch_size": 128,
+  "threads": 2,
+  "lr": 0.005,
+  "seed": 42,
+  "data_seed": 20261227,
+  "width": 16,
+  "hidden": 32,
+  "torch_version": "2.14.1+cu130",
+  "device": "cpu"
+}
