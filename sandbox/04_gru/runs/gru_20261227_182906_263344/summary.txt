@@ -1,0 +1,13 @@
+=== Experiment 04B | reloaded best checkpoint ===
+PyTorch 2.14.1+cu130 CPU | seed 42 | 8,652 parameters
+Best epoch 14 of 14 completed | elapsed 16.9s
+Natural dev: digits 99.987% | overflow 100.00% | whole 998/1000 (99.80%) | final loss 0.02235
+Stress dev: digits 99.975% | overflow 100.00% | whole 498/500 (99.60%) | final loss 0.01420
+Both goals met on best checkpoint. Test sets were not evaluated.
+Examples (padded to 16 input digits):
+128 + 244 -> 372  expected 372  OK
+125 + 244 -> 369  expected 369  OK
+127 + 244 -> 371  expected 371  OK
+999 + 1 -> 1000  expected 1000  OK
+9999999999999999 + 1 -> 10000000000000000  expected 10000000000000000  OK
+9999999999999999 + 9999999999999999 -> 19999999999999998  expected 19999999999999998  OK

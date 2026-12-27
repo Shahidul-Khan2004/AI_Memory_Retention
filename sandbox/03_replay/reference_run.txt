@@ -1,0 +1,36 @@
+Single-column check on CPU: 200/200
+Zero for all 200 inputs (zero-based indices): [7, 8, 17, 29]
+
+128 + 244 = 372  ->  125 + 244 = 369
+Column  Old input    New input    Old sum  New sum  Decision   Hidden values changed
+     0  (8, 4, 0)    (5, 4, 0)         12        9  recompute  21/32
+     1  (2, 4, 1)    (2, 4, 0)          7        6  recompute  22/32
+     2  (1, 2, 0)    (1, 2, 0)          3        3  reuse      0/32
+Edited column alone gives 379. Exact replay gives 369.
+Replay ran 2 of 3 column calls.
+
+128 + 244 = 372  ->  127 + 244 = 371
+Column  Old input    New input    Old sum  New sum  Decision   Hidden values changed
+     0  (8, 4, 0)    (7, 4, 0)         12       11  recompute  20/32
+     1  (2, 4, 1)    (2, 4, 1)          7        7  reuse      0/32
+     2  (1, 2, 0)    (1, 2, 0)          3        3  reuse      0/32
+Edited column alone gives 371. Exact replay gives 371.
+Replay ran 1 of 3 column calls.
+
+0999 + 0000 = 999  ->  0999 + 0001 = 1000
+Column  Old input    New input    Old sum  New sum  Decision   Hidden values changed
+     0  (9, 0, 0)    (9, 1, 0)          9       10  recompute  18/32
+     1  (9, 0, 0)    (9, 0, 1)          9       10  recompute  20/32
+     2  (9, 0, 0)    (9, 0, 1)          9       10  recompute  20/32
+     3  (0, 0, 0)    (0, 0, 1)          0        1  recompute  14/32
+Edited column alone gives 990. Exact replay gives 1000.
+Replay ran 4 of 4 column calls.
+
+Full-width overflow and reverse edit passed (16/16 calls each).
+
+1000 random one-digit edits, width 16, seed 42
+Edited column only (simulated): 344 wrong answers
+Exact replay: 1000/1000 whole answers and traces verified
+Executed 1377/16000 calls (1.377 per edit). Skipped 91.39% relative to fresh execution.
+Counts exclude the original solve. No timing or learned policy was tested.
+Saved outputs/edits.csv in the experiment folder.

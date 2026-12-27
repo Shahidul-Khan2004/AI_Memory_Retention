@@ -1,0 +1,19 @@
+--- a/sandbox/02_training/train.py
++++ b/sandbox/02_training/train.py
+@@ -173,10 +173,13 @@
+         # 5. Update every trainable weight and bias using Adam.
+         optimizer.step()
+ 
+-        # Measure loss and accuracy from this epoch's forward pass (without tracking gradients).
+-        loss_val = float(loss.item())
++        # Measure the same post-update weights that may be saved below.
++        model.eval()
+         with torch.no_grad():
+-            correct, acc = compute_accuracy(logits, targets)
++            updated_logits, _ = model(inputs)
++            loss_val = float(criterion(updated_logits, targets).item())
++            correct, acc = compute_accuracy(updated_logits, targets)
++        model.train()
+ 
+         # Track consecutive epochs at 100% training accuracy for early stopping.
+         if correct == total_examples:
