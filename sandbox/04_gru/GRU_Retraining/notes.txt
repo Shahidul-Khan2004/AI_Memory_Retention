@@ -1,0 +1,13 @@
+cross-entropy loss:
+    training:
+        round1:
+            stopped at 22 epoch
+            98% accuracy
+        round2:
+            stopped at 61 epoch (after achieving 100% accuracy)
+    inference:
+        round1:
+            487 incorrect out of 50k
+        round2:
+            6 incorrect out of 50k
+
