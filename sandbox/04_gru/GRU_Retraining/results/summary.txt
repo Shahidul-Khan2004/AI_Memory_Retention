@@ -1,0 +1,13 @@
+=== Experiment 10 | reloaded best checkpoint ===
+PyTorch 2.16.0+cpu cpu | seed 42 | 8,652 parameters
+Best epoch 61 of 61 completed | elapsed 383.4s
+Natural dev: digits 100.000% | overflow 100.00% | whole 1000/1000 (100.00%) | final loss 0.00121
+Stress dev: digits 100.000% | overflow 100.00% | whole 500/500 (100.00%) | final loss 0.00086
+Both goals met on the selected epoch. Ending streak: 3. Test sets were not evaluated.
+Examples (padded to 16 input digits):
+128 + 244 -> 372  expected 372  OK
+125 + 244 -> 369  expected 369  OK
+127 + 244 -> 371  expected 371  OK
+999 + 1 -> 1000  expected 1000  OK
+9999999999999999 + 1 -> 10000000000000000  expected 10000000000000000  OK
+9999999999999999 + 9999999999999999 -> 19999999999999998  expected 19999999999999998  OK

@@ -1,0 +1,9 @@
+# 28 December 2026 — proposed progress entry
+
+Next lesson — audit the new solver on the RTX 4060 and compare full arithmetic accuracy with agreement after replay. From the extracted folder run `python 11_challenge_gru.py gru_long_carry.pt --device cuda` then `python 08_exact_replay.py gru_long_carry.pt --device cuda`. Rebuild cached predictions and controller labels from the selected checkpoint. No controller training has run.
+
+The student distinguished the proposed binary reuse/recompute stage from future repair and questioned the natural cross-entropy increase after the old zero bias change. Margin fitting and the new replay results remain to be discussed. The intended target is zero-shot controller transfer to a separately trained grid solver. The threshold and feature transformations must freeze before target evaluation.
+
+The CPU baseline originally made the same units error on all 97 matching training cases. The stricter fresh run at epoch 61 passed development but missed six random sums. The selected two-stage checkpoint freezes the original 22-epoch GRU and fits its 330 digit-head parameters with uniform supervised margin training on 93,968 sums. Script 21 and README.md capture the method and evidence. The carry counterexample 425430289696273 + 1574569710303728 = 2000000000000001 failed for script 18 and passed for script 21. The final candidate passed all diagnostics, including a new sample of 24,576 sums. Official test sets remain unscored. No guarantee or speedup claim.
+
+Evidence checked by the assistant — Neural GPUs Learn Algorithms, Table 1, and Extensions and Limitations of the Neural GPU, section 5 and Figure 6. User reading is unconfirmed. Revisit DeltaNAR when designing the cache decision and NAMM when freezing controller features for transfer. Dynamic width, raw digit inputs and repair remain deferred.
