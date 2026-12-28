@@ -1,0 +1,267 @@
+{
+  "epoch": 25,
+  "seed": 42,
+  "probe_seed": 20261228,
+  "torch": "2.16.0+cpu",
+  "device": "cpu",
+  "sha256": "98196f2b56005698759caaa2b777dc6886fecbe09f877cee6a9d525789fc8f71",
+  "metrics": {
+    "natural_dev": {
+      "correct": 1000,
+      "count": 1000,
+      "errors_units_through_overflow": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_true_margin": 0.32764244079589844,
+      "first_errors": []
+    },
+    "stress_dev": {
+      "correct": 500,
+      "count": 500,
+      "errors_units_through_overflow": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_true_margin": 0.32764244079589844,
+      "first_errors": []
+    },
+    "train": {
+      "correct": 10000,
+      "count": 10000,
+      "errors_units_through_overflow": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_true_margin": 0.32764244079589844,
+      "first_errors": []
+    },
+    "all_0_to_99": {
+      "correct": 10000,
+      "count": 10000,
+      "errors_units_through_overflow": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_true_margin": 0.32764244079589844,
+      "first_errors": []
+    },
+    "repeated_digits": {
+      "correct": 100,
+      "count": 100,
+      "errors_units_through_overflow": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_true_margin": 0.32764244079589844,
+      "first_errors": []
+    },
+    "all_nines_plus_one": {
+      "correct": 16,
+      "count": 16,
+      "errors_units_through_overflow": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_true_margin": 1.202193260192871,
+      "first_errors": []
+    },
+    "carry_start_and_length": {
+      "correct": 6800,
+      "count": 6800,
+      "errors_units_through_overflow": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_true_margin": 0.32764244079589844,
+      "first_errors": []
+    },
+    "both_end_zero": {
+      "correct": 4999,
+      "count": 5000,
+      "errors_units_through_overflow": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_true_margin": -0.334625244140625,
+      "first_errors": [
+        {
+          "a": 8058555162282390,
+          "b": 3077084649343680,
+          "predicted": 11135629811626070,
+          "expected": 11135639811626070
+        }
+      ]
+    },
+    "random": {
+      "correct": 49996,
+      "count": 50000,
+      "errors_units_through_overflow": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        1,
+        0
+      ],
+      "min_true_margin": -11.616823196411133,
+      "first_errors": [
+        {
+          "a": 7591251066206622,
+          "b": 4068742768340955,
+          "predicted": 11669993834547577,
+          "expected": 11659993834547577
+        },
+        {
+          "a": 549534011610661,
+          "b": 2542393903631601,
+          "predicted": 3092927915242262,
+          "expected": 3091927915242262
+        },
+        {
+          "a": 1793946844798148,
+          "b": 1593955529479624,
+          "predicted": 4387902374277772,
+          "expected": 3387902374277772
+        },
+        {
+          "a": 1863516131463071,
+          "b": 2529030442472501,
+          "predicted": 4402546573935572,
+          "expected": 4392546573935572
+        }
+      ]
+    }
+  }
+}
