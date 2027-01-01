@@ -1,0 +1,27 @@
+NVIDIA GeForce RTX 4060 | seed 260126 | 192 edits | 5 timed repeats
+Whole = exact mathematical sum. Harm = correct fresh solve made wrong.
+Rows per edit. Saved vs 136. Milliseconds per whole batch including routing.
+Fixed means 0.9 for learned scores or 0.01 for the delta rule. Exact means fallback.
+Method               cut    whole  harm     rows    saved   batch ms
+fresh                    -  192/192     0   256.00        -       1.71
+exact                exact  192/192     0   136.00    0.00%       1.95
+delta                  0.1  192/192     0    97.09   28.61%       6.59
+delta@fixed           0.01  192/192     0   102.79   24.42%       6.58
+A_raw                  0.9  187/192     5    76.50   43.75%      40.88
+B_local                0.9  192/192     0    94.06   30.84%      87.96
+B_summary            exact  192/192     0   136.00    0.00%       1.97
+B_summary@fixed        0.9  192/192     0   136.00    0.00%     102.04
+B_linear             exact  192/192     0   136.00    0.00%       2.10
+B_linear@fixed         0.9  192/192     0   136.00    0.00%      92.13
+C_pool                0.99  192/192     0   102.44   24.68%      53.25
+C_pool@fixed           0.9  178/192    14    88.68   34.79%      52.97
+Correct by group for selected policies (random / cascade / overflow)
+fresh              64/64 / 64/64 / 64/64
+exact              64/64 / 64/64 / 64/64
+delta              64/64 / 64/64 / 64/64
+A_raw              60/64 / 63/64 / 64/64
+B_local            64/64 / 64/64 / 64/64
+B_summary          64/64 / 64/64 / 64/64
+B_linear           64/64 / 64/64 / 64/64
+C_pool             64/64 / 64/64 / 64/64
+No transfer result. Fresh and replay use the same frozen solver.

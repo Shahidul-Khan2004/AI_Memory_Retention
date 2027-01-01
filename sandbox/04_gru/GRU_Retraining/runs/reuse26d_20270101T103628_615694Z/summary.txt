@@ -1,0 +1,37 @@
+26D | NVIDIA GeForce RTX 4060 | torch 2.14.1+cu130 | runs/reuse26d_20270101T103628_615694Z
+Training C_prev only. Original solver, controllers and cuts stay frozen.
+Frozen cutoffs {'delta': 0.1, 'A_raw': 0.9, 'B_local': 0.9, 'B_summary': None, 'B_linear': None, 'C_pool': 0.99, 'C_prev': 0.99}. None = exact fallback. @ rows are diagnostics.
+C_prev schedule check on original pilot only: {'threshold': 0.99, 'original_edits': 192, 'decision_flips': 0, 'max_score_difference': 4.172325134277344e-07, 'equivalent': True, 'median_ms': {'serial': 19.812246000000002, 'grouped': 12.980903000000001}}
+Generating 12,288 new edits after freezing, 4,096 per group.
+Old-solve errors retained: 0. Fresh/exact disagreements: 0.
+New edits only. Harm = fresh correct made wrong. Rows = actual GRU updates per edit.
+method             correct       harm rescue  rows  vs-delta    mistakes random/cascade/overflow
+fresh              12288/12288     0     0 256.00 -164.44%     0/0/0
+exact              12288/12288     0     0 136.00  -40.49%     0/0/0
+delta              12288/12288     0     0  96.81    0.00%     0/0/0
+A_raw              11920/12288   368     0  78.19   19.24%     241/37/90
+B_local            12288/12288     0     0  93.62    3.29%     0/0/0
+B_summary@0.90     12288/12288     0     0 136.00  -40.49%     0/0/0
+B_linear@0.90      12288/12288     0     0 136.00  -40.49%     0/0/0
+C_pool             12263/12288    25     0 101.83   -5.19%     9/16/0
+C_pool@0.90        11684/12288   604     0  89.24    7.81%     174/243/187
+C_prev             12287/12288     1     0 110.47  -14.11%     1/0/0
+C_prev@0.90        11878/12288   410     0  90.08    6.95%     130/165/115
+B_summary=exact    12288/12288     0     0 136.00  -40.49%     0/0/0
+B_linear=exact     12288/12288     0     0 136.00  -40.49%     0/0/0
+At 0.90, C_pool correct -> C_prev wrong: 19 | C_pool wrong -> C_prev correct: 213.
+At 0.99, C_pool correct -> C_prev wrong: 0 | C_pool wrong -> C_prev correct: 24.
+Timing only: median ms per 192 edits cycling the first four batches. Includes routing, excludes preparation, hooks and file I/O.
+fresh              1.739
+exact              2.127
+delta              7.040
+A_raw              33.249
+B_local            14.723
+B_summary@0.90     40.821
+B_linear@0.90      35.637
+C_pool             35.058
+C_pool@0.90        35.333
+C_prev             14.218
+C_prev@0.90        13.982
+Per-group Wilson limits in metrics.csv approximate fresh-correct harm uncertainty under independent sampling.
+One source solver, balanced units edits. No grid or reserved-test scoring.

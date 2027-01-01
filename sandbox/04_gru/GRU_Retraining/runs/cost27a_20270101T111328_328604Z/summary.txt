@@ -1,0 +1,53 @@
+27A | NVIDIA GeForce RTX 4060 | torch 2.14.1+cu130 | runs/cost27a_20270101T111328_328604Z
+Frozen 26D | 12288 reused edits {'random': 4096, 'cascade': 4096, 'overflow': 4096} | batch 192
+Selected {'delta': 0.1, 'A_raw': 0.9, 'B_local': 0.9, 'B_summary': None, 'B_linear': None, 'C_pool': 0.99, 'C_prev': 0.99}. Exact fallbacks: ['B_summary', 'B_linear']. @ rows are diagnostics.
+Replicated GRU, 32 visible channels. Median ms per batch include routing and replication.
+Preparation, original solve, cache build, hooks and I/O excluded. DRIFT means behavior changed.
+PASS | width 32 reproduces 26D per-edit answers and row counts on the timed subset.
+
+Width 32 | old answer changes 0 | fresh/exact mismatches 0
+method            correct harm   rows  ms/batch  vsFresh  vsDelta  flips status
+fresh             12288    0 256.00     1.664    1.000    4.040      0 matched
+exact             12288    0 136.00     2.020    0.824    3.329      0 matched
+delta             12288    0  96.81     6.723    0.248    1.000      0 matched
+A_raw             11920  368  78.19    31.461    0.053    0.214      0 matched
+B_local           12288    0  93.62    14.177    0.117    0.474      0 matched
+B_summary@0.90    12288    0 136.00    38.897    0.043    0.173      0 matched
+B_linear@0.90     12288    0 136.00    33.905    0.049    0.198      0 matched
+C_pool            12263   25 101.83    32.996    0.050    0.204      0 matched
+C_pool@0.90       11684  604  89.24    32.970    0.050    0.204      0 matched
+C_prev            12287    1 110.47    13.516    0.123    0.497      0 matched
+C_prev@0.90       11878  410  90.08    13.489    0.123    0.498      0 matched
+GRU + controller matrix MACs per edit saved by B_local vs delta: -402.8
+
+Width 512 | old answer changes 0 | fresh/exact mismatches 0
+method            correct harm   rows  ms/batch  vsFresh  vsDelta  flips status
+fresh             12288    0 256.00    15.799    1.000    0.662      0 matched
+exact             12288    0 136.00     8.879    1.779    1.178      0 matched
+delta             12288    0  96.81    10.458    1.511    1.000      0 matched
+A_raw             11920  368  78.19    32.890    0.480    0.318      0 matched
+B_local           12288    0  93.62    15.637    1.010    0.669      0 matched
+B_summary@0.90    12288    0 136.00    40.387    0.391    0.259      0 matched
+B_linear@0.90     12288    0 136.00    35.321    0.447    0.296      0 matched
+C_pool            12263   25 101.83    34.205    0.462    0.306      0 matched
+C_pool@0.90       11684  604  89.24    34.110    0.463    0.307      0 matched
+C_prev            12287    1 110.47    15.581    1.014    0.671      0 matched
+C_prev@0.90       11878  410  90.08    14.903    1.060    0.702      0 matched
+GRU + controller matrix MACs per edit saved by B_local vs delta: +2,735,796.0
+
+Width 1024 | old answer changes 0 | fresh/exact mismatches 0
+method            correct harm   rows  ms/batch  vsFresh  vsDelta  flips status
+fresh             12288    0 256.00    50.198    1.000    0.501      0 matched
+exact             12288    0 136.00    28.808    1.743    0.873      0 matched
+delta             12288    0  96.81    25.162    1.995    1.000      0 matched
+A_raw             11920  368  78.19    34.095    1.472    0.738      0 matched
+B_local           12288    0  93.62    26.355    1.905    0.955      0 matched
+B_summary@0.90    12288    0 136.00    42.406    1.184    0.593      0 matched
+B_linear@0.90     12288    0 136.00    39.125    1.283    0.643      0 matched
+C_pool            12263   25 101.83    35.543    1.412    0.708      0 matched
+C_pool@0.90       11684  604  89.24    35.207    1.426    0.715      0 matched
+C_prev            12287    1 110.47    27.918    1.798    0.901      0 matched
+C_prev@0.90       11878  410  90.08    24.470    2.051    1.028      0 matched
+GRU + controller matrix MACs per edit saved by B_local vs delta: +10,512,232.0
+Ratios above 1 mean faster than that baseline. Compare only matched rows on both sides.
+MACs cover GRU and controller matrices only. Timing includes feature calculations. No extra training or transfer.

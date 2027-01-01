@@ -1,0 +1,8 @@
+{
+  "delta": 0.1,
+  "A_raw": 0.9,
+  "B_local": 0.9,
+  "B_summary": null,
+  "B_linear": null,
+  "C_pool": 0.99
+}

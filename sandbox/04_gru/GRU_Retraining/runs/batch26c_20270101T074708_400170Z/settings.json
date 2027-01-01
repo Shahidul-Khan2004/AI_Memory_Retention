@@ -1,0 +1,36 @@
+{
+  "hardware": "NVIDIA GeForce RTX 4060",
+  "torch": "2.14.1+cu130",
+  "seed": 260126,
+  "source_run": "controller26_20270101T064310_106627Z",
+  "sizes": [
+    1,
+    8,
+    32,
+    64,
+    192,
+    384,
+    768,
+    1536
+  ],
+  "cuts": {
+    "delta": 0.1,
+    "A_raw": 0.9,
+    "B_local": 0.9,
+    "B_summary": null,
+    "B_linear": null,
+    "C_pool": 0.99
+  },
+  "warmups": 3,
+  "minimum_timed_batches": 15,
+  "solver": "c6960cc030059428362bde3b1af9eb3e1cff9882c42f90de92a7575d96dacdca",
+  "controller_hashes": {
+    "A_raw": "961bc535b93bc433d2aa59228d48d2624bcacce14e4c8542fd9cd022e7b7b05e",
+    "B_local": "3bccf257e85d1b9121b59ac5d783a8818b0aa43b68a3487978bc39a214ba5ed3",
+    "B_summary": "080174685d7c9866f608b8c5eddde2ff6c060d7795d1f246f8240d298ecf4739",
+    "B_linear": "3521a5faae062071a654efaf3b4d6f9cfc276b88782ba37ceb931f5fd1934292",
+    "C_pool": "e142438e2ee759545227c862ad1c60eb99ecb18dcaa077c87a3ca9f09ffa02ff"
+  },
+  "edits_sha256": "0e5962111fc1f3606c1cc2435cbf69e5ad352e63d7f82925dc9f543d110abc6d",
+  "unique_edits": 192
+}

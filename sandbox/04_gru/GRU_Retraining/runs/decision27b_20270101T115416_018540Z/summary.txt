@@ -1,0 +1,57 @@
+27B | NVIDIA GeForce RTX 4060 | torch 2.14.1+cu130 | runs/decision27b_20270101T115416_018540Z
+Width 1024, 32 visible channels | 12288 saved edits | 64 batches of 192 x 1 passes
+Frozen {'delta': 0.1, 'A_raw': 0.9, 'B_local': 0.9, 'B_summary': None, 'B_linear': None, 'C_pool': 0.99, 'C_prev': 0.99}. Exact fallback: ['B_summary', 'B_linear']. @ entries are diagnostics.
+Previous 27A timings | cost27a_20270101T111328_328604Z | 64 distinct batches
+27A width 32 B_local vs fresh | faster 0/64 | median paired B_local minus fresh +12.5189 ms
+27A width 32 B_local vs delta | faster 0/64 | median paired B_local minus delta +7.4506 ms
+27A width 512 B_local vs fresh | faster 54/64 | median paired B_local minus fresh -0.1873 ms
+27A width 512 B_local vs delta | faster 0/64 | median paired B_local minus delta +5.1963 ms
+27A width 1024 B_local vs fresh | faster 64/64 | median paired B_local minus fresh -23.8703 ms
+27A width 1024 B_local vs delta | faster 13/64 | median paired B_local minus delta +1.2932 ms
+PASS | all original paths reproduced each edit's 26D answer and GRU row count.
+PASS | every control matched its policy on 1,671,168 decisions, answers and row counts. The RMS optimization is live.
+Synchronized ms per batch. Cache construction, input encoding, recording and checks excluded.
+method                 median     mean      p95    harm   rows/edit   role
+fresh                   50.683   50.745   52.358       0    256.000   original
+exact                   27.787   27.747   28.538       0    136.000   original
+delta                   23.883   23.915   24.734       0     96.807   original
+A_raw                   33.243   33.270   33.553     368     78.185   original
+B_local                 25.501   25.732   26.822       0     93.619   original
+B_summary@0.90          41.430   41.477   41.717       0    136.000   diagnostic cutoff
+B_linear@0.90           38.521   38.553   38.876       0    136.000   diagnostic cutoff
+C_pool                  35.064   35.058   35.346      25    101.833   original
+C_pool@0.90             34.684   34.676   34.906     604     89.243   diagnostic cutoff
+C_prev                  27.817   27.891   28.504       1    110.465   original
+C_prev@0.90             24.399   24.383   24.751     410     90.075   diagnostic cutoff
+B_local.live            25.798   25.790   26.298       0     93.619   live
+B_local.mask            21.321   21.361   21.877       0     93.619   offline control
+B_local.index           19.813   19.832   20.537       0     93.619   offline control
+B_local.features        26.150   26.389   27.549       0     93.619   offline control
+B_local.reuse_rms       25.816   25.941   27.116       0     93.619   live
+delta.live              23.153   23.279   24.252       0     96.807   live
+delta.mask              21.933   22.068   22.968       0     96.807   offline control
+delta.index             20.113   20.276   21.377       0     96.807   offline control
+B_summary               27.787   27.747   28.538       0    136.000   fallback=exact
+B_linear                27.787   27.747   28.538       0    136.000   fallback=exact
+
+Paired ms per batch. Gaps = B_local minus delta. Positive rms_gain means faster.
+term                            mean    median   positive/total
+original_gap                    +1.818    +1.644   64/64
+schedule_residual               -0.694    -0.734   12/64
+common_gap                      +2.511    +2.646   64/64
+extra_decision                  +3.218    +3.296   64/64
+mask_gap                        -0.707    -0.616   4/64
+index_build_difference          -0.263    -0.348   17/64
+indexed_gap                     -0.444    -0.500   20/64
+local_decision                  +4.429    +4.451   64/64
+rule_decision                   +1.211    +1.113   64/64
+local_features                  +5.028    +5.077   64/64
+local_head_and_cut              -0.599    -0.579   16/64
+rms_gain                        -0.151    -0.193   30/64
+improved_vs_delta               +2.662    +2.603   64/64
+improved_vs_original_delta      +2.027    +1.960   64/64
+Mean original_gap = schedule_residual + extra_decision + mask_gap.
+Mean mask_gap = index_build_difference + indexed_gap. Medians need not add.
+extra_decision compares live vs saved masks for BOTH policies using common routing.
+The offline controls require decisions made earlier. Only live paths can claim speed.
+These are timing contrasts with scheduling effects, not isolated kernel times.
