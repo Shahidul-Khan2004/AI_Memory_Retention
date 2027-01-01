@@ -1,0 +1,5 @@
+case,truth,safe_alone_count,unsafe_alone_count,joint_answer,joint_correct,joint_gru_rows
+same_carry,371,120,16,371,1,16
+changed_carry,369,105,31,369,1,31
+cascade,1000,106,30,1000,1,30
+overflow,10000000000000000,81,55,10099999999999000,0,55
