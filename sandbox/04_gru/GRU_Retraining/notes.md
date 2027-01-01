@@ -30,3 +30,4 @@ $$
 
 - **Round 1**
   - 100% accuracy on 50k random problems
+  - 81.81% accuracy on length generalization (16, 32, 64, 128)
