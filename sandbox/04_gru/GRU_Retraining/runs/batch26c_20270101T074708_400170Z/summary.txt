@@ -1,0 +1,132 @@
+26C | NVIDIA GeForce RTX 4060 | torch 2.14.1+cu130 | seed 260126 | 192 unique edits
+Thresholds {'delta': 0.1, 'A_raw': 0.9, 'B_local': 0.9, 'B_summary': None, 'B_linear': None, 'C_pool': 0.99} | None = exact alias | @fixed = 0.90 diagnostic
+Only B_local groups same-round decisions. B_local_serial measures its original schedule.
+Batch size 1 takes longer because each edit runs separately for every method.
+Time includes routing. Inputs and old cache are ready. Hooks, checks and I/O are excluded.
+Small batches cover all edits. Larger batches tile the same 192. No new test cases.
+Correct is for 192 distinct edits. Drift counts include every slot in one pass.
+ms/batch is the median. us/edit and time ratios use full-pass means. Lower is better.
+PASS | 192-edit reference reproduced from the saved audit. Serial and grouped masks match.
+
+Batch 1 | 192 timed batches per executed method
+method             correct    rows  ms/batch   us/edit   /delta   /fresh  drift*
+fresh              192/192  256.00     1.755   1715.31     0.25     1.00  
+exact              192/192  136.00     1.942   1896.01     0.27     1.11  
+delta              192/192   97.09     7.061   6959.87     1.00     4.06  
+A_raw              187/192   76.50    43.827  42714.93     6.14    24.90  
+B_local            192/192   94.06    14.454  14179.33     2.04     8.27  
+B_local_serial     192/192   94.06    86.056  84019.85    12.07    48.98  
+B_summary@fixed    192/192  136.00   102.537 100035.19    14.37    58.32  
+B_linear@fixed     192/192  136.00    97.558  95139.81    13.67    55.47  
+C_pool             192/192  102.44    52.877  51530.09     7.40    30.04  
+C_pool@fixed       178/192   88.68    52.814  51409.18     7.39    29.97  
+B_summary=exact    192/192  136.00     1.942   1896.01     0.27     1.11  
+B_linear=exact     192/192  136.00     1.942   1896.01     0.27     1.11  
+
+Batch 8 | 24 timed batches per executed method
+method             correct    rows  ms/batch   us/edit   /delta   /fresh  drift*
+fresh              192/192  256.00     1.682    210.72     0.25     1.00  
+exact              192/192  136.00     1.990    253.10     0.30     1.20  
+delta              192/192   97.09     6.594    833.07     1.00     3.95  
+A_raw              187/192   76.50    39.854   5040.46     6.05    23.92  
+B_local            192/192   94.06    13.464   1701.44     2.04     8.07  
+B_local_serial     192/192   94.06    79.194   9967.65    11.96    47.30  
+B_summary@fixed    192/192  136.00    93.877  11787.99    14.15    55.94  
+B_linear@fixed     192/192  136.00    89.404  11216.40    13.46    53.23  
+C_pool             192/192  102.44    52.426   6570.67     7.89    31.18  
+C_pool@fixed       178/192   88.68    52.293   6592.59     7.91    31.29  
+B_summary=exact    192/192  136.00     1.990    253.10     0.30     1.20  
+B_linear=exact     192/192  136.00     1.990    253.10     0.30     1.20  
+
+Batch 32 | 18 timed batches per executed method
+method             correct    rows  ms/batch   us/edit   /delta   /fresh  drift*
+fresh              192/192  256.00     1.679     52.52     0.25     1.00  
+exact              192/192  136.00     2.017     64.68     0.31     1.23  
+delta              192/192   97.09     6.627    211.28     1.00     4.02  
+A_raw              187/192   76.50    40.617   1272.82     6.02    24.24  
+B_local            192/192   94.06    13.651    431.68     2.04     8.22  
+B_local_serial     192/192   94.06    80.607   2528.03    11.97    48.14  
+B_summary@fixed    192/192  136.00    95.591   3004.36    14.22    57.21  
+B_linear@fixed     192/192  136.00    90.451   2833.30    13.41    53.95  
+C_pool             192/192  102.44    53.136   1668.74     7.90    31.77  
+C_pool@fixed       178/192   88.68    53.077   1670.31     7.91    31.80  
+B_summary=exact    192/192  136.00     2.017     64.68     0.31     1.23  
+B_linear=exact     192/192  136.00     2.017     64.68     0.31     1.23  
+
+Batch 64 | 15 timed batches per executed method
+method             correct    rows  ms/batch   us/edit   /delta   /fresh  drift*
+fresh              192/192  256.00     1.609     25.34     0.24     1.00  
+exact              192/192  136.00     2.003     31.42     0.30     1.24  
+delta              192/192   97.09     6.654    104.62     1.00     4.13  
+A_raw              187/192   76.50    40.613    635.97     6.08    25.10  
+B_local            192/192   94.06    13.715    216.47     2.07     8.54  
+B_local_serial     192/192   94.06    80.690   1262.25    12.06    49.82  
+B_summary@fixed    192/192  136.00    95.659   1495.39    14.29    59.02  
+B_linear@fixed     192/192  136.00    90.497   1416.90    13.54    55.92  
+C_pool             192/192  102.44    53.113    830.52     7.94    32.78  
+C_pool@fixed       178/192   88.68    52.983    830.38     7.94    32.78  
+B_summary=exact    192/192  136.00     2.003     31.42     0.30     1.24  
+B_linear=exact     192/192  136.00     2.003     31.42     0.30     1.24  
+
+Batch 192 | 15 timed batches per executed method
+method             correct    rows  ms/batch   us/edit   /delta   /fresh  drift*
+fresh              192/192  256.00     1.623      8.46     0.24     1.00  
+exact              192/192  136.00     1.985     10.36     0.30     1.22  
+delta              192/192   97.09     6.682     34.77     1.00     4.11  
+A_raw              187/192   76.50    41.133    215.16     6.19    25.44  
+B_local            192/192   94.06    13.842     72.53     2.09     8.58  
+B_local_serial     192/192   94.06    81.569    427.06    12.28    50.49  
+B_summary@fixed    192/192  136.00    97.034    506.72    14.57    59.91  
+B_linear@fixed     192/192  136.00    91.796    478.85    13.77    56.62  
+C_pool             192/192  102.44    53.982    283.31     8.15    33.50  
+C_pool@fixed       178/192   88.68    53.812    281.87     8.11    33.33  
+B_summary=exact    192/192  136.00     1.985     10.36     0.30     1.22  
+B_linear=exact     192/192  136.00     1.985     10.36     0.30     1.22  
+
+Batch 384 | 15 timed batches per executed method
+method             correct    rows  ms/batch   us/edit   /delta   /fresh  drift*
+fresh              192/192  256.00     1.638      4.28     0.24     1.00  
+exact              192/192  136.00     1.982      5.20     0.29     1.21  
+delta              192/192   97.09     6.735     17.61     1.00     4.12  
+A_raw              187/192   76.50    41.325    108.08     6.14    25.25  
+B_local            192/192   94.06    13.957     36.49     2.07     8.53  
+B_local_serial     192/192   94.06    82.496    215.76    12.25    50.41  
+B_summary@fixed    192/192  136.00    97.418    254.38    14.44    59.43  
+B_linear@fixed     192/192  136.00    92.248    240.25    13.64    56.13  
+C_pool             192/192  102.44    54.025    141.00     8.01    32.94  
+C_pool@fixed       178/192   88.68    54.088    141.34     8.03    33.02  
+B_summary=exact    192/192  136.00     1.982      5.20     0.29     1.21  
+B_linear=exact     192/192  136.00     1.982      5.20     0.29     1.21  
+
+Batch 768 | 15 timed batches per executed method
+method             correct    rows  ms/batch   us/edit   /delta   /fresh  drift*
+fresh              192/192  256.00     1.633      2.13     0.24     1.00  
+exact              192/192  136.00     1.968      2.56     0.29     1.20  
+delta              192/192   97.09     6.809      8.87     1.00     4.16  
+A_raw              187/192   76.50    42.032     54.75     6.17    25.69  
+B_local            192/192   94.06    13.955     18.18     2.05     8.53  
+B_local_serial     192/192   94.06    82.825    107.98    12.17    50.68  
+B_summary@fixed    192/192  136.00    98.033    127.78    14.40    59.97  
+B_linear@fixed     192/192  136.00    92.928    121.02    13.64    56.79  
+C_pool             192/192  102.44    54.815     71.37     8.04    33.49  
+C_pool@fixed       178/192   88.68    54.712     71.23     8.03    33.43  
+B_summary=exact    192/192  136.00     1.968      2.56     0.29     1.20  
+B_linear=exact     192/192  136.00     1.968      2.56     0.29     1.20  
+
+Batch 1536 | 15 timed batches per executed method
+method             correct    rows  ms/batch   us/edit   /delta   /fresh  drift*
+fresh              192/192  256.00     4.645      3.00     0.58     1.00  
+exact              192/192  136.00     3.056      1.99     0.38     0.66  
+delta              192/192   97.09     7.949      5.18     1.00     1.72  
+A_raw              187/192   76.50    41.669     27.16     5.25     9.05  
+B_local            192/192   94.06    15.701     10.23     1.98     3.41  
+B_local_serial     192/192   94.06    83.327     54.32    10.49    18.10  
+B_summary@fixed    192/192  136.00    98.471     64.21    12.40    21.39  
+B_linear@fixed     192/192  136.00    93.470     60.81    11.75    20.26  
+C_pool             192/192  102.44    54.766     35.68     6.89    11.89  
+C_pool@fixed       178/192   88.68    54.648     35.58     6.87    11.85  
+B_summary=exact    192/192  136.00     3.056      1.99     0.38     0.66  
+B_linear=exact     192/192  136.00     3.056      1.99     0.38     0.66  
+
+* Execution differs from B=192. Inspect drift.csv before comparing times.
+Fallback rows share the exact measurement. @fixed may be unsafe. No training or transfer.
